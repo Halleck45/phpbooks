@@ -21,7 +21,7 @@ cherry clafoutis
 
 Chercher `apple` ne trouve que la ligne en minuscules, parce que `str_contains()` ne replie pas la casse. Écrivez, sous forme de test, le comportement que vous voulez à la place : **un `GrepOptions` avec l'insensibilité à la casse activée doit trouver à la fois `"Apple pie recipe"` et `"apple sauce for the win"`.**
 
-```php
+```php,norun
 <?php
 // tests/SearchTest.php
 declare(strict_types=1);
@@ -117,7 +117,7 @@ final class GrepOptions
 
 `fromArgv()` passe un `false` en dur pour l'instant. Laisser l'utilisateur le piloter, c'est le travail de la section suivante. Apprenez ensuite à `search()` à respecter le drapeau :
 
-```php
+```php,norun
 <?php
 // src/search.php
 declare(strict_types=1);
@@ -160,7 +160,7 @@ OK (1 test, 1 assertion)
 
 Vert. Rouge, puis vert, puis, traditionnellement, refactoring, même s'il n'y a pas grand-chose à remodeler ici pour l'instant. Tant que vous êtes dans le fichier, ajoutez un test de plus, pour figer le comportement que vous ne changez *pas* :
 
-```php
+```php,norun
 <?php
 
 public function testSearchIsCaseSensitiveByDefault(): void

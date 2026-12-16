@@ -91,7 +91,7 @@ Static analysers understand this: PHPStan and Psalm both report a `match` over a
 
 The subject of a `match` does not have to be an enum. Any value works, and the `match (true)` idiom turns it into a condition ladder that yields a value:
 
-```php
+```php,norun
 $size = match (true) {
     $bytes < 1024 => 'small',
     $bytes < 1024 * 1024 => 'medium',
@@ -111,7 +111,7 @@ The nullsafe operator `?->` (PHP 8.0) short-circuits a chain when the left side 
 
 `throw` is an expression (PHP 8.0), so it can sit on the right of `??`, in a ternary, or in a `match` arm:
 
-```php
+```php,norun
 $status = Status::tryFrom($input) ?? throw new \InvalidArgumentException("Unknown status: $input");
 
 $handler = match ($status) {

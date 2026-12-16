@@ -125,7 +125,7 @@ There is a second change, small and easy to miss: `(int)` in front of `trim(fget
 
 Right now, the game ends after one guess, win or lose. The drawing has an arrow going back up. In PHP, that arrow is a loop:
 
-```php
+```php,norun
 <?php
 
 $secretNumber = random_int(1, 100);
@@ -155,7 +155,7 @@ while (true) {
 
 One rough edge remains. Type `banana` instead of a number, and `(int) "banana"` silently becomes `0`. No error, no warning, just a wrong guess that counts. Let's check the input before trusting it:
 
-```php
+```php,norun
 <?php
 
 $secretNumber = random_int(1, 100);

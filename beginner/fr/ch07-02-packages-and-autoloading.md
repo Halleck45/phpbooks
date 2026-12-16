@@ -6,7 +6,7 @@
 
 Imaginez PHP sans lui. Une classe `Cart` dans un fichier, une classe `Product` dans un autre, et un script qui a besoin des deux :
 
-```php
+```php,norun
 <?php
 
 require 'Product.php';
@@ -25,7 +25,7 @@ Deux classes, deux lignes `require`, synchronisées à la main. Gérable. Imagin
 
 PHP a un crochet intégré pour exactement ce cas. **`spl_autoload_register()` confie à PHP une fonction à appeler la première fois qu'il rencontre un nom de classe qu'il ne connaît pas.** Au lieu d'échouer sur-le-champ, PHP laisse à votre fonction une chance d'aller chercher le fichier et de le charger :
 
-```php
+```php,norun
 <?php
 
 spl_autoload_register(function (string $className): void {

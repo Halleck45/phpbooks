@@ -80,7 +80,7 @@ final class TypedCollection
 
 Avec l'annotation `@var` correspondante au point d'utilisation :
 
-```php
+```php,norun
 <?php
 
 /** @var TypedCollection<Product> $products */

@@ -29,7 +29,7 @@ Une fonction dans un espace de noms n'est pas une classe, donc PSR-4 ne peut pas
 
 Le même test, PHPUnit d'abord :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -66,7 +66,7 @@ final class SlugifyTest extends TestCase
 
 Puis Pest :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -97,7 +97,7 @@ La couverture n'est pas intégrée au langage et demande une extension qui obser
 
 PHP vérifie les types à l'exécution, un appel à la fois, et il ne vous dira donc jamais qu'une fonction située trois fichiers plus loin peut renvoyer `null` sans que vous le gériez. **PHPStan et Psalm jouent le rôle du compilateur que PHP n'a pas** : ils lisent toute la base de code, suivent chaque type à travers chaque appel, et signalent ce qui échouerait avant que quoi que ce soit ne s'exécute, comme mypy le fait pour Python ou le vérificateur de types de `tsc` pour TypeScript.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -137,7 +137,7 @@ Les deux outils lisent les docblocks pour ce que le langage ne sait pas exprimer
 
 PHP-CS-Fixer réécrit les fichiers pour respecter un jeu de règles. PHP_CodeSniffer signale les violations avec `phpcs` et corrige ce qu'il peut avec `phpcbf`. Les deux acceptent PER en une ligne de configuration. Pour PHP-CS-Fixer, `.php-cs-fixer.dist.php` :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -165,7 +165,7 @@ Choisissez-en un et lancez-le en CI, ce qui met fin aux discussions sur le place
 
 **Rector réécrit votre code vers une version plus récente de PHP, ou d'un framework, automatiquement.** Il sait que `Foo $x = null` doit devenir `?Foo $x = null`, qu'un `switch` qui renvoie une valeur est un `match`, qu'un constructeur qui affecte des propriétés peut les promouvoir. Donnez-lui une version cible et il fait la partie mécanique d'une migration :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

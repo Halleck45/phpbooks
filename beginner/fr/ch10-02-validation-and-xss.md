@@ -6,7 +6,7 @@ Envoyez `<script>alert('hello from your own guestbook')</script>` comme message.
 
 Le remède n'est pas d'interdire les chevrons. C'est de s'assurer que tout texte venu d'un utilisateur est *échappé* avant d'atterrir dans le HTML, pour que le navigateur l'affiche comme du texte au lieu de le lire comme du balisage. L'outil de PHP pour ça s'appelle `htmlspecialchars()`. Il convertit les quelques caractères qui intéressent un analyseur HTML (`<`, `>`, `&` et les guillemets) en leurs entités (`&lt;`, `&gt;`, `&amp;` et ainsi de suite), que le navigateur affiche comme les caractères d'origine sans agir dessus :
 
-```php
+```php,norun
 <?php if ($submitted) { ?>
     <p>Thanks, <?= htmlspecialchars($name) ?>. You wrote: <?= htmlspecialchars($message) ?></p>
 <?php } ?>

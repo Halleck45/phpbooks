@@ -37,7 +37,7 @@ PHP 7 introduced `Error` to fix this, and PHP 8 sharpened it further. **Nearly e
 
 The question is not whether PHP can hand you the problem as an object. Since PHP 8, it almost always can. The question is whether catching it fixes anything. Compare:
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

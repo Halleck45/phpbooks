@@ -92,7 +92,7 @@ class Cart
 
 With that layout in place, an entry-point script (say `public/index.php`, or a one-off command you run with `php run.php`) imports what it needs and gets on with it:
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

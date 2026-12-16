@@ -91,7 +91,7 @@ Les analyseurs statiques comprennent cette règle, et PHPStan comme Psalm signal
 
 Le sujet d'un `match` n'est pas forcément une énumération. Toute valeur convient, et l'idiome `match (true)` en fait une échelle de conditions qui produit une valeur :
 
-```php
+```php,norun
 $size = match (true) {
     $bytes < 1024 => 'small',
     $bytes < 1024 * 1024 => 'medium',
@@ -109,7 +109,7 @@ Deux opérateurs se marient naturellement avec `match` et les énumérations. L'
 
 `throw` est une expression (PHP 8.0), donc il peut se placer à droite d'un `??`, dans un ternaire ou dans une branche de `match` :
 
-```php
+```php,norun
 $status = Status::tryFrom($input) ?? throw new \InvalidArgumentException("Unknown status: $input");
 
 $handler = match ($status) {

@@ -16,7 +16,7 @@ Four lines, two of them about apples, one with a capital letter and one without.
 
 **PHP's `file()` function reads a file straight into an array, one element per line**, exactly the shape a line-by-line search needs:
 
-```php
+```php,norun
 <?php
 
 $lines = file($options->filename, FILE_IGNORE_NEW_LINES);

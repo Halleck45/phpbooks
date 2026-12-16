@@ -121,7 +121,7 @@ Inside a class, a closure keeps `$this` automatically, which is what you expect.
 
 A function containing `yield` returns a `Generator` without running its body. Each `foreach` step runs it to the next `yield`. This is Python's generator, nearly line for line:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

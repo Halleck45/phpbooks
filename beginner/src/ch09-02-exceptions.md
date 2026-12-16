@@ -56,7 +56,7 @@ The split is what lets a `catch` be precise. **`catch (\Exception $e)` catches e
 
 A single `catch` can list several types separated by `|`, when you want to handle them the same way:
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

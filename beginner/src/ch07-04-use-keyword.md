@@ -68,7 +68,7 @@ It means exactly the same as three separate `use` lines. Some teams like the com
 
 `use` is not only for classes. A namespaced helper function or constant (rarer than a namespaced class, as the previous section said, but it happens) is imported with `use function` and `use const`:
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

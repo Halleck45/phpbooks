@@ -29,7 +29,7 @@ A namespaced function is not a class, so PSR-4 cannot find it: the file goes in 
 
 The same test, PHPUnit first:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -66,7 +66,7 @@ final class SlugifyTest extends TestCase
 
 Then Pest:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -97,7 +97,7 @@ Coverage is not built in. It needs an extension that watches which lines execute
 
 PHP checks types at runtime, one call at a time. It will not tell you that a function three files away can return `null` and you never handle it. **PHPStan and Psalm are the compiler PHP does not have.** They read the whole codebase, follow every type through every call, and report what would fail before anything runs. Think mypy for Python, or the type checker inside TypeScript's `tsc`.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -137,7 +137,7 @@ Both tools read docblocks for what the language cannot express: `@param list<int
 
 PHP-CS-Fixer rewrites files to match a rule set. PHP_CodeSniffer reports violations with `phpcs` and fixes what it can with `phpcbf`. Both accept PER as a one-line configuration. For PHP-CS-Fixer, `.php-cs-fixer.dist.php`:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -165,7 +165,7 @@ Pick one, run it in CI, and stop discussing brace placement in code review.
 
 **Rector rewrites your code to a newer PHP version, or to a newer version of a framework, automatically.** It knows that `Foo $x = null` must become `?Foo $x = null`, that a `switch` returning a value is a `match`, that a constructor assigning promoted-looking properties can be promoted. Point it at a target version and it does the mechanical part of a migration:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

@@ -37,7 +37,7 @@ PHP 7 a introduit `Error` pour corriger cela, et PHP 8 a affûté le mécanisme.
 
 La question n'est pas de savoir si PHP peut vous tendre le problème sous forme d'objet. Depuis PHP 8, il le peut presque toujours. La question est de savoir si l'attraper répare quoi que ce soit. Comparez :
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

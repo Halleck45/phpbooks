@@ -20,7 +20,7 @@ The error message landed *inside* `results.txt`. Whatever reads that file next (
 
 PHP exposes standard error as the constant `STDERR`, and `fwrite()` writes to it directly, bypassing `echo`:
 
-```php
+```php,norun
 <?php
 // phpgrep.php
 declare(strict_types=1);

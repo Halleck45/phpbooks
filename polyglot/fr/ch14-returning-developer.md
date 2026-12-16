@@ -10,7 +10,7 @@ Ce chapitre est une liste de paires qui met en regard ce dont vous vous souvenez
 
 Vous vous souvenez d'avoir assemblé du SQL à la main pour le passer à `mysql_query()`. **Les fonctions `mysql_*` ont été supprimées en PHP 7.0**, si bien que le code qui les appelle ne tourne sur aucune version encore maintenue du langage. Le remplaçant est PDO avec des requêtes préparées, ce qui referme au passage la faille d'injection que l'ancien style ouvrait :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -36,7 +36,7 @@ Composer a aussi remplacé l'habitude de copier une bibliothèque dans son proje
 
 Ce sont de petits changements, mais vous les verrez sur chaque ligne.
 
-```php
+```php,norun
 // then
 $list = array(1, 2, 3);
 $name = isset($_GET['n']) ? $_GET['n'] : 'anon';
@@ -47,7 +47,7 @@ $callback = array($obj, 'method');
 call_user_func_array($callback, array(1));
 ```
 
-```php
+```php,norun
 // now
 $list = [1, 2, 3];
 $name = $_GET['n'] ?? 'anon';

@@ -10,7 +10,7 @@ A namespace is a prefix on a class name. `namespace App\Billing;` at the top of 
 
 The autoload hook is the piece that makes the first two useful. **When PHP meets a class it has not seen, it calls a function you registered, passing the class name, and that function is expected to `require` the right file.** After that PHP retries.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

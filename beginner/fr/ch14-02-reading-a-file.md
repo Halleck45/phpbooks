@@ -16,7 +16,7 @@ Quatre lignes, dont deux parlent de pommes, l'une avec une majuscule et l'autre 
 
 **La fonction `file()` de PHP lit un fichier directement dans un tableau, un élément par ligne**, exactement la forme qu'attend une recherche ligne par ligne :
 
-```php
+```php,norun
 <?php
 
 $lines = file($options->filename, FILE_IGNORE_NEW_LINES);

@@ -125,7 +125,7 @@ Le [chapitre 3](ch03-00-common-programming-concepts.md) reviendra sur cette idé
 
 Pour l'instant, la partie s'arrête après une seule proposition, gagnée ou perdue. Sur le dessin, une flèche remonte. En PHP, cette flèche s'appelle une boucle :
 
-```php
+```php,norun
 <?php
 
 $secretNumber = random_int(1, 100);
@@ -155,7 +155,7 @@ while (true) {
 
 Il reste une aspérité. Tapez `banana` à la place d'un nombre, et `(int) "banana"` devient `0` sans un mot. Pas d'erreur, pas d'avertissement, juste une mauvaise proposition qui compte comme les autres. Vérifions l'entrée avant de lui faire confiance :
 
-```php
+```php,norun
 <?php
 
 $secretNumber = random_int(1, 100);

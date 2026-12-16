@@ -92,7 +92,7 @@ Array `+` is not array merging; see [Chapter 8](ch08-00-common-collections.md) f
 | `??=` | Null coalescing assignment |
 | `?->` | Nullsafe method/property access |
 
-```php
+```php,norun
 <?php
 
 $name = $user->name ?? 'Anonymous';   // fall back if null

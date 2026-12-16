@@ -31,7 +31,7 @@ echo 'Every other URL lands here: ', htmlspecialchars($path, ENT_QUOTES);
 
 The request lives in superglobals, arrays that PHP fills before the first line of your code runs. `$_GET` holds the query string, `$_POST` the fields of a submitted form, `$_COOKIE` the cookies, `$_FILES` the uploads, and `$_SERVER` everything else: `REQUEST_METHOD`, `REQUEST_URI`, and each HTTP header as `HTTP_` plus its upper-cased name, so `Accept-Language` becomes `$_SERVER['HTTP_ACCEPT_LANGUAGE']`.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

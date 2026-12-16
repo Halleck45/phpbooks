@@ -54,7 +54,7 @@ From there you have three ways to move. Step **over** a line runs it and stops a
 
 The validation code from [Chapter 10](ch10-02-validation-and-xss.md) is a good place to practice: small enough to hold in your head, with a real branch worth watching.
 
-```php
+```php,norun
 if ($name === '') {
     $errors[] = 'Name cannot be empty.';
 } elseif (mb_strlen($name) > 60) {

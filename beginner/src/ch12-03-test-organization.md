@@ -23,7 +23,7 @@ tests/
 
 <img src="images/ch12-unit-vs-integration.png" alt="On the left, a single gear tested alone on a workbench with a fast stopwatch; on the right, several gears meshed with a database and a file, with a slower stopwatch" width="600">
 
-```php
+```php,norun
 <?php
 
 use PHPUnit\Framework\TestCase;

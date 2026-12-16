@@ -68,7 +68,7 @@ C'est exactement équivalent à trois lignes `use` séparées. Certaines équipe
 
 `use` ne sert pas qu'aux classes. Une fonction utilitaire ou une constante placée dans un espace de noms (plus rare qu'une classe, la section précédente l'a dit, mais ça arrive) s'importe avec `use function` et `use const` :
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

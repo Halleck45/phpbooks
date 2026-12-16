@@ -54,7 +54,7 @@ De là, vous avez trois façons d'avancer. Le pas **par-dessus** (step over) ex�
 
 Le code de validation du [chapitre 10](ch10-02-validation-and-xss.md) est un bon terrain d'entraînement : assez petit pour tenir dans la tête, avec une vraie branche qui vaut le coup d'œil.
 
-```php
+```php,norun
 if ($name === '') {
     $errors[] = 'Name cannot be empty.';
 } elseif (mb_strlen($name) > 60) {

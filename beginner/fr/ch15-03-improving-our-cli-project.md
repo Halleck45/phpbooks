@@ -71,7 +71,7 @@ Cette exception cache une subtilité, qui mérite une explication franche. Comme
 
 Le script principal change à peine : il boucle toujours sur ce que la recherche lui donne et affiche chaque ligne. Mais le `try`/`catch` doit désormais entourer la boucle, pas seulement l'appel :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

@@ -18,7 +18,7 @@ Le motif est une expression régulière comparée au nom de la méthode, donc `-
 
 Pour découper plus large qu'un test à la fois, étiquetez les tests avec un groupe, soit par l'ancienne annotation en docblock, soit par l'attribut moderne :
 
-```php
+```php,norun
 <?php
 
 use PHPUnit\Framework\Attributes\Group;

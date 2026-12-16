@@ -72,7 +72,7 @@ Back in the view, `<?= ... ?>` is shorthand for `<?php echo ... ?>`, and `$title
 
 Update `router.php` to dispatch to controller methods instead of inline closures:
 
-```php
+```php,norun
 <?php
 
 require __DIR__ . '/render.php';

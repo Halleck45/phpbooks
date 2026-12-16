@@ -10,7 +10,7 @@ Un espace de noms est un préfixe sur un nom de classe. `namespace App\Billing;`
 
 Le crochet d'autoloading est la pièce qui rend les deux premières utiles. **Quand PHP rencontre une classe qu'il n'a jamais vue, il appelle une fonction que vous avez enregistrée, en lui passant le nom de la classe, et cette fonction est censée faire un `require` du bon fichier**, après quoi PHP réessaie.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

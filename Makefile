@@ -7,6 +7,7 @@
 #   make lint               syntax-check the code blocks of every book
 #   make clean              remove all build output
 #   make phpnet-links       refresh <book>/theme/phpnet-links.js (php.net function links)
+#   make php-runner         rebuild site/php-runner.js, the Run button of the PHP blocks (needs npm)
 #   make site               serve the landing page with the built books (site/)
 #   make dist               assemble the landing page and every book into _site/
 #   make pdf                print the books that have a PDF edition, into _site/ too
@@ -18,13 +19,16 @@ BOOKS = beginner polyglot pragmatic skeptic engineering
 PDF_BOOKS = beginner polyglot pragmatic skeptic engineering
 DIST = _site
 
-.PHONY: build lint clean phpnet-links site dist pdf epub $(foreach b,$(BOOKS),$(b)-%)
+.PHONY: build lint clean phpnet-links php-runner site dist pdf epub $(foreach b,$(BOOKS),$(b)-%)
 
 build lint clean:
 	@for b in $(BOOKS); do $(MAKE) -C $$b $@; done
 
 phpnet-links:
 	python3 scripts/build-phpnet-links.py
+
+php-runner:
+	cd scripts/php-runner && npm ci && npm run build
 
 site: dist
 	$(MAKE) -C site serve
