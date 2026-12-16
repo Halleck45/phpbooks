@@ -12,7 +12,7 @@ There are no threads in userland. A `parallel` extension exists for thread-safe 
 
 There is also no built-in scheduler. **Fibers (PHP 8.1) are stackful coroutines: a function can suspend itself, and whoever holds the fiber can resume it later.** That is all. Nothing decides when to resume, nothing multiplexes sockets. A fiber is a building block, and async libraries build on it so that ordinary-looking code can yield in the middle of a blocking call.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -47,7 +47,7 @@ The request has thirty seconds and a response to send. Anything longer, or anyth
 
 Cron covers the scheduled case. The CLI has the rest of the toolbox: `proc_open()` runs a subprocess with pipes, `pcntl_fork()` forks the current one (CLI only, never under FPM), and `curl_multi_exec()` performs parallel HTTP requests with no library at all:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

@@ -92,7 +92,7 @@ Le `+` des tableaux n'est pas une fusion. Le [chapitre 8](ch08-00-common-collect
 | `??=` | Affectation par coalescence |
 | `?->` | Accès nullsafe à une méthode ou une propriété |
 
-```php
+```php,norun
 <?php
 
 $name = $user->name ?? 'Anonymous';   // fall back if null

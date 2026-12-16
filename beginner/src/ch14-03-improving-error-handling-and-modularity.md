@@ -24,7 +24,7 @@ That is the entire class. It adds no behavior, and it does not need to. **Its wh
 
 Now pull the reading and matching out of the script and into a function with a real name and a real contract: it takes a `GrepOptions`, returns the matching lines, and throws if the file cannot be read:
 
-```php
+```php,norun
 <?php
 // src/search.php
 declare(strict_types=1);
@@ -81,7 +81,7 @@ final class GrepOptions
 
 With `GrepOptions` and `search()` in `src/`, `phpgrep.php` shrinks to what it should have been all along: the part that talks to the outside world, and nothing else.
 
-```php
+```php,norun
 <?php
 // phpgrep.php
 declare(strict_types=1);

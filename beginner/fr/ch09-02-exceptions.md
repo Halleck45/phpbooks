@@ -56,7 +56,7 @@ Cette séparation est ce qui permet à un `catch` d'être précis. **`catch (\Ex
 
 Un seul `catch` peut lister plusieurs types séparés par `|`, quand vous voulez les traiter de la même façon :
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

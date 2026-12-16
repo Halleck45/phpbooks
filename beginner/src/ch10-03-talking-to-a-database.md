@@ -34,7 +34,7 @@ The second line deserves a habit. **Set `PDO::ATTR_ERRMODE` to `PDO::ERRMODE_EXC
 
 Before writing the insert, look at the version to avoid:
 
-```php
+```php,norun
 // Don't do this.
 $pdo->exec("INSERT INTO entries (name, message, created_at) VALUES ('$name', '$message', '" . date('c') . "')");
 ```
@@ -47,7 +47,7 @@ PDO's answer is the **prepared statement**. The query goes to the database first
 
 <img src="images/ch10-prepared-statement.png" alt="A prepared statement in two steps: first the query skeleton with empty :name and :message slots is handed to the database, then the values arrive separately in sealed envelopes and are dropped into the slots without ever being read as SQL" width="600">
 
-```php
+```php,norun
 if ($submitted && !$errors) {
     $statement = $pdo->prepare(
         'INSERT INTO entries (name, message, created_at) VALUES (:name, :message, :created_at)'

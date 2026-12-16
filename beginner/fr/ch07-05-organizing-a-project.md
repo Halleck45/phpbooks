@@ -92,7 +92,7 @@ class Cart
 
 Avec cette organisation en place, un script d'entrée (disons `public/index.php`, ou une commande ponctuelle que vous lancez avec `php run.php`) importe ce dont il a besoin et passe à l'action :
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

@@ -23,7 +23,7 @@ tests/
 
 <img src="images/ch12-unit-vs-integration.png" alt="À gauche, un engrenage seul testé sur un établi avec un chronomètre rapide ; à droite, plusieurs engrenages engrenés avec une base de données et un fichier, avec un chronomètre plus lent" width="600">
 
-```php
+```php,norun
 <?php
 
 use PHPUnit\Framework\TestCase;

@@ -78,7 +78,7 @@ Tests raise the stakes. Had `printSummary()` type-hinted `InvoiceLine` directly,
 
 Occasionally you need to ask, at runtime, whether an object satisfies an interface:
 
-```php
+```php,norun
 <?php
 
 if ($item instanceof Formattable) {

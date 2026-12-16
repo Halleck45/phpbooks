@@ -121,7 +121,7 @@ Dans une classe, une closure conserve `$this` automatiquement, comme vous vous y
 
 Une fonction qui contient `yield` renvoie un `Generator` sans exécuter son corps, et chaque tour de `foreach` la fait avancer jusqu'au `yield` suivant. Si vous connaissez les générateurs de Python, vous les retrouvez ici presque ligne pour ligne :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

@@ -50,7 +50,7 @@ Deux choses apparaissent. Un répertoire `vendor/` contient le code télécharg�
 
 Utilisons-le maintenant :
 
-```php
+```php,norun
 <?php
 
 require 'vendor/autoload.php';

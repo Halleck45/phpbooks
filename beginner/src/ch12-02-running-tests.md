@@ -18,7 +18,7 @@ The pattern is a regular expression matched against the method name, so `--filte
 
 For a coarser cut than one test at a time, tag tests with a group, using either the older docblock annotation or the modern attribute:
 
-```php
+```php,norun
 <?php
 
 use PHPUnit\Framework\Attributes\Group;

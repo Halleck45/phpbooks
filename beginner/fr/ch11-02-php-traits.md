@@ -71,7 +71,7 @@ Parce que ces classes n'ont rien d'autre en commun. Forcer `PaymentProcessor` et
 
 Une classe peut `use` plusieurs traits à la fois. Si deux d'entre eux définissent une méthode du même nom, PHP ne devinera pas laquelle vous vouliez. Il lève une erreur fatale tant que vous n'avez pas tranché vous-même :
 
-```php
+```php,norun
 <?php
 
 class Report

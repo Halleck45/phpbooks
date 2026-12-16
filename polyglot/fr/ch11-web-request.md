@@ -31,7 +31,7 @@ echo 'Every other URL lands here: ', htmlspecialchars($path, ENT_QUOTES);
 
 La requête vit dans les superglobales, des tableaux que PHP remplit avant la première ligne de votre code. `$_GET` contient la chaîne de requête, `$_POST` les champs d'un formulaire soumis, `$_COOKIE` les cookies, `$_FILES` les fichiers envoyés, et `$_SERVER` tout le reste : `REQUEST_METHOD`, `REQUEST_URI`, et chaque en-tête HTTP sous la forme `HTTP_` suivi de son nom en majuscules, de sorte que `Accept-Language` devient `$_SERVER['HTTP_ACCEPT_LANGUAGE']`.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

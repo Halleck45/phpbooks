@@ -40,7 +40,7 @@ function compoundInterest(float $principal, float $rate, int $years): float {
 
 Moins que vous ne le pensez. Une fonction bien nommée, avec des paramètres bien typés, s'explique toute seule. Un commentaire qui répète ce que dit déjà le code vous donne deux endroits à garder synchronisés, et PHP n'en vérifie qu'un.
 
-```php
+```php,norun
 <?php
 
 // Bad: says what, which the code already says

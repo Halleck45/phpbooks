@@ -50,7 +50,7 @@ Two things appear. A `vendor/` directory holds the downloaded code. A `composer.
 
 Now use it:
 
-```php
+```php,norun
 <?php
 
 require 'vendor/autoload.php';

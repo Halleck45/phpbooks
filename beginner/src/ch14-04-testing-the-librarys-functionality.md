@@ -21,7 +21,7 @@ cherry clafoutis
 
 Searching for `apple` finds only the lowercase line, because `str_contains()` does not fold case. Write down, as a test, the behavior you want instead: **a `GrepOptions` with case-insensitivity turned on should match both `"Apple pie recipe"` and `"apple sauce for the win"`.**
 
-```php
+```php,norun
 <?php
 // tests/SearchTest.php
 declare(strict_types=1);
@@ -117,7 +117,7 @@ final class GrepOptions
 
 `fromArgv()` passes a hardcoded `false` for now. Letting the user control it is the next section's job. Then teach `search()` to honor the flag:
 
-```php
+```php,norun
 <?php
 // src/search.php
 declare(strict_types=1);
@@ -160,7 +160,7 @@ OK (1 test, 1 assertion)
 
 Green. Red, then green, then, traditionally, refactor, though there is not much worth reshaping here yet. While you are in the file, add one more test, to pin down the behavior you are *not* changing:
 
-```php
+```php,norun
 <?php
 
 public function testSearchIsCaseSensitiveByDefault(): void

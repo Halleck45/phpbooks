@@ -72,7 +72,7 @@ De retour dans la vue, `<?= ... ?>` est le raccourci de `<?php echo ... ?>`, et 
 
 Modifiez `router.php` pour qu'il aiguille vers des méthodes de contrôleurs au lieu de closures :
 
-```php
+```php,norun
 <?php
 
 require __DIR__ . '/render.php';

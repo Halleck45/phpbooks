@@ -6,7 +6,7 @@ Submit `<script>alert('hello from your own guestbook')</script>` as a message. T
 
 The fix is not to ban angle brackets. It is to make sure any user-supplied text that ends up inside HTML is *escaped* first, so the browser shows it as text instead of reading it as markup. PHP's tool for this is `htmlspecialchars()`. It converts the few characters an HTML parser cares about (`<`, `>`, `&`, and quotes) into their entity equivalents (`&lt;`, `&gt;`, `&amp;`, and so on), which the browser displays as the original characters without acting on them:
 
-```php
+```php,norun
 <?php if ($submitted) { ?>
     <p>Thanks, <?= htmlspecialchars($name) ?>. You wrote: <?= htmlspecialchars($message) ?></p>
 <?php } ?>

@@ -6,7 +6,7 @@ La syntaxe de `try` et `catch`, c'est la partie facile. La partie difficile, cel
 
 L'erreur la plus fréquente que je rencontre, c'est de lancer une exception pour quelque chose qui n'a rien d'exceptionnel, juste une issue normale que l'appelant doit gérer. Chercher un utilisateur par un identifiant qui n'existe pas n'est pas une crise. Cela arrive toute la journée, aussi banalement que n'importe quelle autre branche de votre code :
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

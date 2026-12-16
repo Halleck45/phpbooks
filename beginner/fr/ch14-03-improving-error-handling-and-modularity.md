@@ -24,7 +24,7 @@ C'est toute la classe. Elle n'ajoute aucun comportement, et elle n'en a pas beso
 
 Sortez maintenant la lecture et la comparaison du script pour les mettre dans une fonction avec un vrai nom et un vrai contrat : elle prend un `GrepOptions`, renvoie les lignes qui correspondent, et lance une exception si le fichier ne peut pas être lu :
 
-```php
+```php,norun
 <?php
 // src/search.php
 declare(strict_types=1);
@@ -81,7 +81,7 @@ final class GrepOptions
 
 Avec `GrepOptions` et `search()` dans `src/`, `phpgrep.php` se réduit à ce qu'il aurait toujours dû être : la partie qui parle au monde extérieur, et rien d'autre.
 
-```php
+```php,norun
 <?php
 // phpgrep.php
 declare(strict_types=1);

@@ -29,7 +29,7 @@ Première surprise, si vous n'avez jamais croisé `$argv` : `$argv[0]` n'est pas
 
 La façon la plus directe de les attraper :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

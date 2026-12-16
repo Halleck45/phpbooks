@@ -59,7 +59,7 @@ echo $name, PHP_EOL; // anonymous
 
 The rule of thumb: return `null` when absence is normal, throw when it is not. And since `throw` is an expression (PHP 8.0), the two combine in one line:
 
-```php
+```php,norun
 $user = findUser($id) ?? throw new RuntimeException("No user $id");
 ```
 
@@ -99,7 +99,7 @@ try {
 
 The `previous` argument is how you chain. **Catch a low-level exception, wrap it in one that means something to your caller, and pass the original as `previous`.** `getPrevious()` walks the chain back, and every logger prints it, so nothing is lost.
 
-```php
+```php,norun
 try {
     $pdo->query($sql);
 } catch (PDOException $e) {

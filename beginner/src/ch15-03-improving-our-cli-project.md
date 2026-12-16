@@ -71,7 +71,7 @@ That exception hides a subtlety, and it deserves a straight explanation. Because
 
 The main script barely changes: it still loops over what the search gives it and prints each line. But the `try`/`catch` must now wrap the loop, not just the call:
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

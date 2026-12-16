@@ -8,4 +8,4 @@ description = "What the data says about PHP in 2026, factually: footprint, perfo
 default-theme = "light"
 preferred-dark-theme = "ayu"
 additional-css = ["theme/book.css"]
-additional-js = ["theme/phpnet-links.js", "theme/site-bar.js"]
+additional-js = ["theme/phpnet-links.js", "theme/site-bar.js", "theme/php-runner.js"]

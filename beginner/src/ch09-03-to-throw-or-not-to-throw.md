@@ -6,7 +6,7 @@ The syntax of `try` and `catch` is the easy part. The hard part, the one that se
 
 The most common mistake I see is throwing for something that is not exceptional at all, just a normal outcome the caller needs to handle. Looking up a user by an ID that does not exist is not a crisis. It happens all day, as routinely as any other branch in your code:
 
-```php
+```php,norun
 <?php
 
 declare(strict_types=1);

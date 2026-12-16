@@ -45,7 +45,7 @@ Nothing new: a readonly class, two properties, two methods. The question a test 
 
 **A test is a class that extends PHPUnit's `TestCase`, with methods whose names start with `test`.** Each method sets up a situation, then makes a claim about the result:
 
-```php
+```php,norun
 <?php
 // tests/RectangleTest.php
 
@@ -89,7 +89,7 @@ Try it: change `56.0` to `57.0` and run again. The dot becomes an `F`, and PHPUn
 
 PHP 8 attributes ([Chapter 20](ch20-00-advanced-features.md) covers them properly) give PHPUnit a second way to mark a method as a test, with no naming constraint:
 
-```php
+```php,norun
 <?php
 
 use PHPUnit\Framework\Attributes\Test;
@@ -111,7 +111,7 @@ Either style is fine; pick one per project and stick to it. This book keeps the 
 
 ## More assertions: `assertTrue`, and `assertEquals` vs. `assertSame`
 
-```php
+```php,norun
 <?php
 
 final class RectangleTest extends TestCase

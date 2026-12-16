@@ -6,7 +6,7 @@
 
 Picture PHP without it. A `Cart` class in one file, a `Product` class in another, and a script that needs both:
 
-```php
+```php,norun
 <?php
 
 require 'Product.php';
@@ -25,7 +25,7 @@ Two classes, two `require` lines, kept in sync by hand. Manageable. Now picture 
 
 PHP has a built-in hook for exactly this. **`spl_autoload_register()` hands PHP a function to call the first time it meets a class name it does not know.** Instead of failing on the spot, PHP gives your function a chance to go find the file and load it:
 
-```php
+```php,norun
 <?php
 
 spl_autoload_register(function (string $className): void {

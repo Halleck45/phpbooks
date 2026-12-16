@@ -12,7 +12,7 @@ Il n'y a pas de threads côté utilisateur. Une extension `parallel` existe pour
 
 Il n'y a pas non plus d'ordonnanceur intégré. **Les Fibers (PHP 8.1) sont des coroutines à pile : une fonction peut se suspendre, et celui qui détient la fiber peut la reprendre plus tard, sans que rien dans le langage ne décide du moment de la reprise ni ne multiplexe les sockets.** Une fiber est une brique de base, et les bibliothèques asynchrones s'en servent pour qu'un code d'apparence ordinaire puisse céder la main au milieu d'un appel bloquant.
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 
@@ -47,7 +47,7 @@ Une requête dispose de trente secondes et doit envoyer une réponse, donc tout 
 
 Cron couvre le cas planifié. La CLI a le reste de la boîte à outils : `proc_open()` lance un sous-processus avec des tubes, `pcntl_fork()` duplique le processus courant (CLI seulement, jamais sous FPM), et `curl_multi_exec()` effectue des requêtes HTTP en parallèle sans la moindre bibliothèque :
 
-```php
+```php,norun
 <?php
 declare(strict_types=1);
 

@@ -78,7 +78,7 @@ Les tests font monter les enjeux. Si `printSummary()` avait exigé une `InvoiceL
 
 De temps en temps, vous devez demander, à l'exécution, si un objet satisfait une interface :
 
-```php
+```php,norun
 <?php
 
 if ($item instanceof Formattable) {

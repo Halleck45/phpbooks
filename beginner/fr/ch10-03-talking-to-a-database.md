@@ -34,7 +34,7 @@ La deuxième ligne mérite de devenir un réflexe. **Mettez `PDO::ATTR_ERRMODE` 
 
 Avant d'écrire l'insertion, regardez la version à éviter :
 
-```php
+```php,norun
 // Don't do this.
 $pdo->exec("INSERT INTO entries (name, message, created_at) VALUES ('$name', '$message', '" . date('c') . "')");
 ```
@@ -47,7 +47,7 @@ La réponse de PDO, c'est la **requête préparée**. La requête part d'abord v
 
 <img src="images/ch10-prepared-statement.png" alt="Une requête préparée en deux temps : d'abord le squelette de la requête avec ses cases :name et :message vides est remis à la base, puis les valeurs arrivent séparément dans des enveloppes scellées et sont déposées dans les cases sans jamais être lues comme du SQL" width="600">
 
-```php
+```php,norun
 if ($submitted && !$errors) {
     $statement = $pdo->prepare(
         'INSERT INTO entries (name, message, created_at) VALUES (:name, :message, :created_at)'
