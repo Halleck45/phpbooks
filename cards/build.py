@@ -211,7 +211,7 @@ def home(cards, root, opened=None):
 <section class="hero wrap">
     <div class="pitch">
         <h1>Someone just said it again.</h1>
-        <p>The next time someone at work tells you PHP is slow, look for the card and send them the link. The back has the answer and the numbers behind it, and each number links to where it came from.</p>
+        <p>Someone at work says PHP is slow? Send them the card.</p>
     </div>
     <div class="fan">{fan}</div>
 </section>
