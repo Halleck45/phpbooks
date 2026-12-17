@@ -200,8 +200,7 @@ def page(title, body, root, *, description, url, image, extra_head="", body_clas
 </header>
 {body}
 <footer class="wrap">
-    <p class="umbrella"><a href="https://thephp.foundation/"><img src="{root}images/php-foundation.svg" alt="" width="40" height="40">Written under the umbrella of The PHP Foundation</a></p>
-    <p>The numbers come from <a href="{root}../{BOOK}">PHP in 2026, the Facts</a>, with their sources. If a card is wrong, <a href="https://github.com/Halleck45/phpbooks/issues">tell me</a>.</p>
+    <p>The books are written under the umbrella of the <a href="https://thephp.foundation/">PHP Foundation</a>. This page is a draft for discussion, not an official PHP page. The manual lives on <a href="https://www.php.net/manual/en/">php.net</a>, the books and this page on <a href="https://github.com/Halleck45/phpbooks">GitHub</a>.</p>
 </footer>
 <script src="{root}cards.js" defer></script>
 </body>
@@ -224,15 +223,9 @@ def index(cards):
     <div class="fan">{fan}</div>
 </section>
 <section class="deck wrap" aria-label="The cards">
-    <div class="finder">
-        <label for="q" class="sr-only">What did they say?</label>
-        <input id="q" type="search" placeholder="What did they say? Try &ldquo;slow&rdquo;" autocomplete="off" spellcheck="false">
-        <span class="count" aria-live="polite"></span>
-    </div>
     <ul class="cards">
 {deck}
     </ul>
-    <p class="empty" hidden>No card for that one yet. <a href="https://github.com/Halleck45/phpbooks/issues">Suggest it on GitHub</a>, with a source.</p>
 </section>
 <dialog class="viewer" aria-label="Card">
     <button type="button" class="close" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>

@@ -197,9 +197,8 @@
     });
 
     function step(by) {
-        var visible = deck.filter(function (card) { return !card.hidden; });
-        var i = visible.findIndex(function (card) { return card.id === current; });
-        var next = visible[(i + by + visible.length) % visible.length];
+        var i = deck.findIndex(function (card) { return card.id === current; });
+        var next = deck[(i + by + deck.length) % deck.length];
         if (served) history.replaceState({ card: next.id }, '', cardUrl(next.id, base));
         else history.replaceState(null, '', '#' + next.id);
         show(next.id, false);
@@ -212,29 +211,4 @@
 
     // index.html#<slug> opens that card, for links made before the card pages.
     if (location.hash.length > 1) show(decodeURIComponent(location.hash.slice(1)), false);
-
-    // The finder: type what was said, keep the cards that match.
-    var finder = document.getElementById('q');
-    var count = document.querySelector('.count');
-    var empty = document.querySelector('.empty');
-    var norm = function (s) {
-        return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9.]+/g, ' ');
-    };
-    var texts = deck.map(function (card) {
-        return { claim: norm(card.querySelector('.claim').textContent), all: norm(card.textContent) };
-    });
-    finder.addEventListener('input', function () {
-        var words = norm(finder.value).split(' ').filter(Boolean);
-        var shown = 0;
-        deck.forEach(function (card, i) {
-            // A word in the claim counts; the rest of the card only for longer words.
-            var hit = words.every(function (w) {
-                return texts[i].claim.indexOf(w) !== -1 || (w.length > 3 && texts[i].all.indexOf(w) !== -1);
-            });
-            card.hidden = !hit;
-            if (hit) shown++;
-        });
-        count.textContent = words.length ? (shown === 1 ? '1 card' : shown + ' cards') : '';
-        empty.hidden = shown !== 0;
-    });
 })();
