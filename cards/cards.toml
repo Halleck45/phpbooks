@@ -1,0 +1,545 @@
+# The deck. One [[card]] per claim, in the order the site deals them.
+#
+#   slug     the card's URL, /cards/<slug>/
+#   verdict  false | outdated | half | true
+#   stamp    optional: the words on the stamp, when the verdict needs nuance
+#   claim    what someone just said, front of the card
+#   retort   what you would answer across the table, top of the back
+#   answer   the evidence, 48 words at most so it fits the printed card
+#   read     the chapter of skeptic/ that develops it
+#   sources  every figure on the card has its source here, and in
+#            skeptic/src/appendix-01-sources.md
+#   chart    the picture on the back, see below
+#
+# Charts read their numbers from skeptic/charts/data/<data>.json whenever the
+# book has the file, so a figure is never typed twice. `rows` picks rows by key
+# or by label, or as "<data file>:<key>" to mix files, `labels` renames them for the small card, `hi` marks the PHP
+# rows. Inline `values` are only for figures the book states in its prose.
+#
+#   bars        horizontal bars          data + rows, or values
+#   line        one or two sparklines    data + series, or lines
+#   stack       one 100 percent bar      data + row
+#   support     PHP support windows      data + rows
+#   milestones  dated steps              steps
+#   code        a few lines of PHP       code
+#   figure      one big number           number + label
+#   vote        an RFC vote              yes + no
+#   workers     a PHP-FPM pool           (drawn, no data)
+#   columns     two lists of names       left + right
+#
+# Same rules as skeptic/WRITING.md: no figure without a source, no superlative,
+# frameworks in alphabetical order, and the deck says where PHP loses.
+
+[[card]]
+slug = "php-is-slow"
+verdict = "half"
+stamp = "Not your bottleneck"
+claim = "PHP is slow."
+retort = "With a framework it runs in the league of Django and Rails, and your app is waiting on the database anyway."
+answer = "Laravel and Symfony under PHP-FPM serve 16,000 to 26,000 requests per second on a page with one query, a little below Django and Rails. A worker runtime triples Symfony's figure. Both are more traffic than most applications will ever receive."
+read = "ch03-throughput-and-latency"
+sources = [
+  { title = "TechEmpower Round 23, Fortunes", url = "https://www.techempower.com/benchmarks/#hw=ph&test=fortune&section=data-r23" },
+]
+[card.chart]
+kind = "bars"
+rows = [
+  "ch03-techempower-fortunes:express",
+  "ch03-runtime-effect:sf-fk",
+  "ch03-techempower-fortunes:rails",
+  "ch03-techempower-fortunes:django",
+  "ch03-techempower-fortunes:symfony",
+  "ch03-techempower-fortunes:laravel",
+]
+labels = { "express" = "Express", "sf-fk" = "Symfony, FrankenPHP", "rails" = "Rails", "django" = "Django", "symfony" = "Symfony", "laravel" = "Laravel" }
+hi = ["sf-fk", "symfony", "laravel"]
+suffix = "k"
+caption = "Frameworks, requests per second, Fortunes test, TechEmpower 2025"
+
+[[card]]
+slug = "php-mixes-code-and-html"
+verdict = "outdated"
+claim = "PHP mixes code and HTML."
+retort = "It still can, but a project started today keeps its HTML in templates."
+answer = "PHP began in 1995 as a way to drop dynamic bits into HTML, and that still works. A modern project keeps its classes in files with no HTML at all and renders pages with a template engine such as Blade or Twig, which escapes output by default."
+read = "ch06-ecosystem"
+sources = [
+  { title = "php.net, History of PHP", url = "https://www.php.net/manual/en/history.php.php" },
+  { title = "Twig, escaping", url = "https://twig.symfony.com/doc/3.x/api.html#escaper-extension" },
+]
+[card.chart]
+kind = "code"
+code = """
+{# templates/article.html.twig #}
+<h1>{{ article.title }}</h1>
+<p>{{ article.body }}</p>
+"""
+caption = "A template: no PHP inside, output escaped"
+
+[[card]]
+slug = "php-is-dying"
+verdict = "half"
+claim = "PHP is dying."
+retort = "Its share of the web is shrinking, while the amount of PHP being built keeps growing."
+answer = "PHP ran 80.6 percent of the websites whose language can be detected in 2015, and 69.9 percent in September 2026. Over the same years, Composer installs grew from 2 billion a year to 36 billion."
+read = "ch01-footprint"
+sources = [
+  { title = "W3Techs, historical trends", url = "https://w3techs.com/technologies/history_overview/programming_language/ms/y" },
+  { title = "Packagist statistics", url = "https://packagist.org/statistics" },
+]
+[card.chart]
+kind = "line"
+lines = [
+  { data = "ch01-server-side-trend", series = "php", label = "Share of websites", unit = "%" },
+  { data = "ch06-packagist-installs", series = "installs", label = "Composer installs a year", unit = "bn" },
+]
+caption = "W3Techs, 1 January each year; Packagist"
+
+[[card]]
+slug = "php-has-no-types"
+verdict = "outdated"
+claim = "PHP has no types."
+retort = "It has had type declarations since 2015, checked every time the code runs."
+answer = "Parameters, return values, properties and class constants are typed, with union types, enums and readonly classes. Add declare(strict_types=1) to a file and passing a string where an int is expected throws a TypeError."
+read = "ch05-the-language"
+sources = [
+  { title = "php.net, release history", url = "https://www.php.net/releases/" },
+  { title = "php.net, type declarations", url = "https://www.php.net/manual/en/language.types.declarations.php" },
+]
+[card.chart]
+kind = "milestones"
+steps = [
+  { year = "2015", text = "PHP 7.0, scalar and return types" },
+  { year = "2019", text = "7.4, typed properties" },
+  { year = "2020", text = "8.0, union types" },
+  { year = "2021", text = "8.1, enums" },
+  { year = "2022", text = "8.2, readonly classes" },
+  { year = "2023", text = "8.3, typed class constants" },
+]
+
+[[card]]
+slug = "php-has-no-generics"
+verdict = "true"
+claim = "PHP has no generics."
+retort = "That one is true, and static analysers fill most of the gap."
+answer = "You cannot write list<Order> in a signature: the engine only sees array. PHPStan and Psalm read the type from a docblock and enforce it in your editor and in CI. It is a substitute, and you should weigh it as one."
+read = "ch05-the-language"
+sources = [
+  { title = "PHPStan, generics in PHP", url = "https://phpstan.org/blog/generics-in-php-using-phpdocs" },
+  { title = "Psalm, templated annotations", url = "https://psalm.dev/docs/annotating_code/templated_annotations/" },
+]
+[card.chart]
+kind = "code"
+code = """
+/** @param list<Order> $orders */
+function total(array $orders): int
+"""
+caption = "The analyser checks list<Order>, the engine checks array"
+
+[[card]]
+slug = "php-is-insecure"
+verdict = "half"
+claim = "PHP is insecure."
+retort = "The interpreter rarely is. The old versions still running everywhere are another story."
+answer = "The interpreter had 13 CVEs published in 2025, and composer audit checks your dependencies against known advisories. The exposure is elsewhere: on the web, more than a third of PHP sites run PHP 5 or 7, which get no security fixes."
+read = "ch08-cost"
+sources = [
+  { title = "NVD, product php:php", url = "https://nvd.nist.gov/" },
+  { title = "W3Techs, PHP versions", url = "https://w3techs.com/technologies/details/pl-php" },
+]
+[card.chart]
+kind = "stack"
+data = "ch08-php-versions-in-use"
+row = "Websites (W3Techs)"
+caption = "PHP versions on the web, W3Techs, September 2026"
+
+[[card]]
+slug = "php-does-not-scale"
+verdict = "false"
+claim = "PHP doesn't scale."
+retort = "Wikipedia runs on it."
+answer = "MediaWiki is a PHP application, moved to PHP 8.3 in November 2025. Most page views come from cache and the rest reach PHP-FPM. A PHP request shares nothing with the next, so adding capacity means adding a copy behind the load balancer."
+read = "ch01-footprint"
+sources = [
+  { title = "Wikimedia audited financial statements, 2024", url = "https://upload.wikimedia.org/wikipedia/foundation/f/f6/Wikimedia_Foundation_2024_Audited_Financial_Statements.pdf" },
+  { title = "Wikimedia Phabricator T360995", url = "https://phabricator.wikimedia.org/T360995" },
+]
+[card.chart]
+kind = "figure"
+number = "19.4 billion"
+label = "page views a month across Wikipedia and its sister projects"
+
+[[card]]
+slug = "facebook-runs-on-php"
+verdict = "false"
+claim = "Facebook runs on PHP."
+retort = "Facebook moved to Hack, a language of its own, and Slack followed."
+answer = "Hack runs on HHVM, which stopped running PHP in 2019. Slack maintains about five million lines of Hack. Both codebases started in PHP, and neither tells you anything about the PHP interpreter today."
+read = "ch01-footprint"
+sources = [
+  { title = "HHVM, end of PHP support", url = "https://hhvm.com/blog/2018/09/12/end-of-php-support-future-of-hack.html" },
+  { title = "Slack Engineering, Hakana", url = "https://slack.engineering/hakana-taking-hack-seriously/" },
+]
+[card.chart]
+kind = "milestones"
+steps = [
+  { year = "2011", text = "Facebook builds HHVM to run its PHP" },
+  { year = "2014", text = "Facebook announces Hack" },
+  { year = "2019", text = "HHVM drops PHP, runs Hack only" },
+]
+
+[[card]]
+slug = "php-is-just-wordpress"
+verdict = "half"
+claim = "PHP is just WordPress."
+retort = "WordPress is the biggest PHP application, far from the only one."
+answer = "WordPress alone runs four websites in ten, so the claim has a point. The rest is Wikipedia, Moodle, Nextcloud, Drupal for the European Commission, TYPO3 for German federal authorities, and the custom applications that no survey counts."
+read = "ch01-footprint"
+sources = [
+  { title = "W3Techs, content management systems", url = "https://w3techs.com/technologies/overview/content_management" },
+]
+[card.chart]
+kind = "bars"
+data = "ch01-cms"
+rows = ["WordPress", "Shopify", "Wix", "Joomla", "Drupal", "TYPO3"]
+hi = ["WordPress", "Joomla", "Drupal", "TYPO3"]
+suffix = "%"
+caption = "Share of all websites, W3Techs 2026; violet is PHP"
+
+[[card]]
+slug = "php-8-is-three-times-faster"
+verdict = "false"
+claim = "PHP 8 is three times faster."
+retort = "Only on synthetic benchmarks. On a WordPress site, the JIT gained about three percent."
+answer = "The three times figure is the JIT on synthetic benchmarks. php.net itself says typical application performance is on par with PHP 7.4. The big jump came earlier, with PHP 7.0 in 2015."
+read = "ch02-runtime"
+sources = [
+  { title = "php.net, PHP 8.0 release", url = "https://www.php.net/releases/8.0/en.php" },
+  { title = "RFC JIT", url = "https://wiki.php.net/rfc/jit" },
+]
+[card.chart]
+kind = "bars"
+values = [
+  { label = "JIT on", value = 326, hi = true },
+  { label = "JIT off", value = 315 },
+]
+caption = "WordPress, requests per second, measured in the JIT RFC"
+
+[[card]]
+slug = "php-cannot-do-websockets"
+verdict = "outdated"
+claim = "PHP can't hold a WebSocket."
+retort = "Laravel ships its own WebSocket server, written in PHP."
+answer = "PHP-FPM is the wrong tool for it: an open connection holds a whole process. A server with an event loop is the right one, and Reverb, AMPHP, ReactPHP and Swoole all provide it. The catch is that most libraries were written for blocking code."
+read = "ch04-concurrency"
+sources = [
+  { title = "Laravel documentation, Reverb", url = "https://laravel.com/docs/reverb" },
+  { title = "RFC Fibers", url = "https://wiki.php.net/rfc/fibers" },
+]
+[card.chart]
+kind = "code"
+code = """
+composer require laravel/reverb
+php artisan reverb:install
+php artisan reverb:start
+"""
+caption = "A WebSocket server in three commands"
+
+[[card]]
+slug = "the-standard-library-is-a-mess"
+verdict = "true"
+claim = "The standard library is a mess."
+retort = "Yes, and the argument order of strpos will outlive us all."
+answer = "Some functions take the needle first, others the haystack, and that history is not going away. Since PHP 8.0, new functions follow one naming scheme and bad input throws a TypeError instead of quietly returning false."
+read = "ch05-the-language"
+sources = [
+  { title = "php.net, PHP 8.0 release", url = "https://www.php.net/releases/8.0/en.php" },
+  { title = "RFC Consistent type errors", url = "https://wiki.php.net/rfc/consistent_type_errors" },
+]
+[card.chart]
+kind = "code"
+code = """
+strpos($haystack, $needle);
+in_array($needle, $haystack);
+"""
+caption = "Two functions, two argument orders"
+
+[[card]]
+slug = "php-is-a-fractal-of-bad-design"
+verdict = "outdated"
+claim = "PHP is a fractal of bad design."
+retort = "That article dates from 2012, when PHP 5.4 was new."
+answer = "Much of it was fair then. Since PHP 7 and 8, most fatal errors are exceptions, types are enforced and match compares strictly. Some of the list still stands, the function names first. Reread it with PHP 8.5 open beside it."
+read = "ch05-the-language"
+sources = [
+  { title = "The 2012 article", url = "https://eev.ee/blog/2012/04/09/php-a-fractal-of-bad-design/" },
+  { title = "RFC Saner string to number comparisons", url = "https://wiki.php.net/rfc/string_to_number_comparison" },
+]
+[card.chart]
+kind = "code"
+code = """
+var_dump(0 == "foo");
+// PHP 7: bool(true)
+// PHP 8: bool(false)
+"""
+caption = "One of the classic complaints, fixed in 2020"
+
+[[card]]
+slug = "nobody-wants-to-write-php"
+verdict = "half"
+claim = "Nobody wants to write PHP."
+retort = "Occasional users would rather move on. People who write it every day mostly stay."
+answer = "Among developers who used PHP last year, 38.9 percent want to keep using it, the lowest of the mainstream languages. Among developers whose main language is PHP, 58 percent have no plan to switch."
+read = "ch08-cost"
+sources = [
+  { title = "Stack Overflow Developer Survey 2025", url = "https://survey.stackoverflow.co/2025/technology" },
+  { title = "JetBrains, State of PHP 2025", url = "https://blog.jetbrains.com/phpstorm/2025/10/state-of-php-2025/" },
+]
+[card.chart]
+kind = "bars"
+data = "ch08-admired"
+rows = ["Rust", "Python", "JavaScript", "Java", "PHP"]
+hi = ["PHP"]
+suffix = "%"
+caption = "Used it last year and want to keep using it, Stack Overflow 2025"
+
+[[card]]
+slug = "you-cannot-hire-php-developers"
+verdict = "false"
+claim = "You'll never find PHP developers."
+retort = "One professional developer in five wrote PHP last year."
+answer = "That puts PHP a few points ahead of Go in the largest developer survey. Its median salary there is the second lowest of fifty languages: hiring is cheap, and keeping people is the question to plan for."
+read = "ch08-cost"
+sources = [
+  { title = "Stack Overflow Developer Survey 2025", url = "https://survey.stackoverflow.co/2025/technology" },
+  { title = "Stack Overflow 2024, top paying technologies", url = "https://survey.stackoverflow.co/2024/technology#top-paying-technologies" },
+]
+[card.chart]
+kind = "bars"
+data = "ch08-developer-usage"
+rows = ["JavaScript", "Python", "Java", "PHP", "Go", "Rust"]
+hi = ["PHP"]
+suffix = "%"
+caption = "Professional developers who used it last year, Stack Overflow 2025"
+
+[[card]]
+slug = "php-recompiles-every-request"
+verdict = "outdated"
+claim = "PHP re-reads your code on every request."
+retort = "OPcache has kept compiled code in memory since 2013."
+answer = "A file is compiled once per deploy, not once per request. What PHP-FPM still repeats is your framework's boot, and worker runtimes such as FrankenPHP or Swoole keep the application booted between requests."
+read = "ch02-runtime"
+sources = [
+  { title = "php.net, OPcache", url = "https://www.php.net/manual/en/book.opcache.php" },
+  { title = "TechEmpower Round 23, Fortunes", url = "https://www.techempower.com/benchmarks/#hw=ph&test=fortune&section=data-r23" },
+]
+[card.chart]
+kind = "bars"
+data = "ch03-runtime-effect"
+rows = ["sf-fpm", "sf-fk", "sf-swoole"]
+labels = { "sf-fpm" = "PHP-FPM", "sf-fk" = "FrankenPHP", "sf-swoole" = "Swoole" }
+hi = ["sf-fk", "sf-swoole"]
+suffix = "k"
+caption = "The same Symfony code, requests per second, TechEmpower 2025"
+
+[[card]]
+slug = "php-has-no-package-manager"
+verdict = "outdated"
+claim = "PHP has no real package manager."
+retort = "It has Composer, and nobody argues about which package manager to use."
+answer = "Composer resolves versions, pins every dependency in a lock file and writes the autoloader. Packagist, its registry, lists 468,099 packages. There is no second tool, and no lock file format war."
+read = "ch06-ecosystem"
+sources = [
+  { title = "Packagist statistics", url = "https://packagist.org/statistics" },
+  { title = "getcomposer.org", url = "https://getcomposer.org/" },
+]
+[card.chart]
+kind = "line"
+lines = [
+  { data = "ch06-packagist-installs", series = "installs", label = "Composer installs a year", unit = "bn" },
+]
+caption = "Packagist, 2016 to 2025"
+
+[[card]]
+slug = "nobody-maintains-php"
+verdict = "half"
+claim = "Nobody is paid to maintain PHP."
+retort = "The PHP Foundation pays thirteen engineers, on less than a million dollars a year."
+answer = "The foundation was created in 2021 by ten companies. Two sponsors gave about 37 percent of everything it has received, and every contribution and expense is on its public ledger."
+read = "ch07-governance"
+sources = [
+  { title = "The PHP Foundation, impact report 2025", url = "https://thephp.foundation/blog/2026/05/27/impact-and-transparency-report-2025/" },
+  { title = "Open Collective, PHP Foundation", url = "https://opencollective.com/phpfoundation" },
+]
+[card.chart]
+kind = "figure"
+number = "42%"
+label = "of the interpreter's commits in 2025 came from Foundation engineers"
+
+[[card]]
+slug = "upgrades-break-everything"
+verdict = "false"
+claim = "Every PHP upgrade breaks everything."
+retort = "Upgrades come once a year, and anything removed was deprecated first."
+answer = "Each version is supported for four years. Static analysers list the deprecations and Rector applies the mechanical rewrites. On a tested codebase an upgrade takes days, on an untested one weeks, and your framework's major versions usually cost more than PHP's."
+read = "ch08-cost"
+sources = [
+  { title = "php.net, supported versions", url = "https://www.php.net/supported-versions.php" },
+  { title = "RFC Release cycle update", url = "https://wiki.php.net/rfc/release_cycle_update" },
+]
+[card.chart]
+kind = "support"
+data = "ch07-support-timeline"
+rows = ["8.2", "8.3", "8.4", "8.5", "8.6"]
+caption = "Active support, then security fixes only; the line is September 2026"
+
+[[card]]
+slug = "php-is-fine-for-everything"
+verdict = "false"
+claim = "PHP is fine for everything."
+retort = "It isn't, and the evidence says exactly where."
+answer = "Number crunching, where it sits with Python and Ruby. Thousands of open connections. Anything that runs outside a server. Codebases where the compiler must guarantee the types. Use something else there, and keep PHP for the web part."
+read = "ch09-wrong-choice"
+sources = [
+  { title = "Benchmarks Game, n-body", url = "https://benchmarksgame-team.pages.debian.net/benchmarksgame/performance/nbody.html" },
+]
+[card.chart]
+kind = "bars"
+data = "ch03-cpu-bound"
+rows = ["Rust", "Go", "Node.js", "Ruby", "PHP", "Python"]
+hi = ["PHP"]
+suffix = " s"
+caption = "n-body, seconds, lower is better, Benchmarks Game"
+
+[[card]]
+slug = "upgrading-php-makes-it-faster"
+verdict = "outdated"
+claim = "Upgrade PHP and your app gets faster."
+retort = "The last big speed jump came with PHP 7, in 2015."
+answer = "Since PHP 8.0 speed has been flat on web work: a hosting vendor measured WordPress at 146 requests per second on PHP 8.2 and 148 on 8.5. Upgrade for security and features. Speed comes from your runtime and your code."
+read = "ch03-throughput-and-latency"
+sources = [
+  { title = "OpenBenchmarking, PHPBench 5.6 to 8.0", url = "https://openbenchmarking.org/result/2002269-VE-PHPBENCHM24" },
+  { title = "Kinsta, PHP benchmarks", url = "https://kinsta.com/blog/php-benchmarks/" },
+]
+[card.chart]
+kind = "bars"
+data = "ch03-engine-progression"
+rows = ["5.6", "7.0", "7.2", "7.4", "8.0"]
+labels = { "5.6" = "PHP 5.6", "7.0" = "PHP 7.0", "7.2" = "PHP 7.2", "7.4" = "PHP 7.4", "8.0" = "PHP 8.0" }
+hi = ["7.0"]
+suffix = "k"
+caption = "PHPBench score, same machine, OpenBenchmarking 2020"
+
+[[card]]
+slug = "php-is-not-really-object-oriented"
+verdict = "outdated"
+claim = "PHP isn't really object-oriented."
+retort = "It has had classes, interfaces and exceptions since PHP 5, in 2004."
+answer = "Since then came traits, enums and readonly classes. PHP 8.4 added property hooks and asymmetric visibility, which remove most of the getters a Java developer expects to write."
+read = "ch05-the-language"
+sources = [
+  { title = "php.net, History of PHP", url = "https://www.php.net/manual/en/history.php.php" },
+  { title = "php.net, PHP 8.4 release", url = "https://www.php.net/releases/8.4/en.php" },
+]
+[card.chart]
+kind = "milestones"
+steps = [
+  { year = "2004", text = "PHP 5, the object model" },
+  { year = "2012", text = "5.4, traits" },
+  { year = "2021", text = "8.1, enums" },
+  { year = "2022", text = "8.2, readonly classes" },
+  { year = "2024", text = "8.4, property hooks" },
+]
+
+[[card]]
+slug = "one-slow-request-blocks-everyone"
+verdict = "half"
+claim = "One slow request blocks everyone."
+retort = "One slow request holds up only itself. A hundred of them fill the pool, and then everyone waits."
+answer = "PHP-FPM hands each request to a worker from a fixed pool, so a query that waits holds one worker while the others carry on. When a slow dependency ties up every worker at once, new requests queue. Size the pool and set timeouts."
+read = "ch02-runtime"
+sources = [
+  { title = "php.net, FPM configuration", url = "https://www.php.net/manual/en/install.fpm.configuration.php" },
+]
+[card.chart]
+kind = "workers"
+caption = "Four PHP-FPM workers; one slow request, the others carry on"
+
+[[card]]
+slug = "one-company-controls-php"
+verdict = "false"
+claim = "One company decides what goes into PHP."
+retort = "Changes need two thirds of the voters, and popular ideas still get turned down."
+answer = "Every change to the language is a public RFC, discussed for two weeks, then voted for two weeks. Auto-capturing closures won a majority in 2022 and were declined anyway. Each vote is public, by name."
+read = "ch07-governance"
+sources = [
+  { title = "PHP wiki, voting process", url = "https://wiki.php.net/rfc/voting" },
+  { title = "RFC Short closures 2.0", url = "https://wiki.php.net/rfc/auto-capture-closure" },
+]
+[card.chart]
+kind = "vote"
+yes = 27
+no = 16
+caption = "Short closures 2.0, July 2022: a majority, still declined"
+
+[[card]]
+slug = "everyone-is-leaving-php"
+verdict = "half"
+claim = "Everyone is leaving PHP."
+retort = "A few companies left when they split their monolith into services, and others stayed."
+answer = "Those that left went to Go, Java or TypeScript, the way companies leave Ruby or Python at the same stage. Those that stayed say so in their own engineering pages and job postings."
+read = "ch01-footprint"
+sources = [
+  { title = "trivago tech blog, 2022", url = "https://tech.trivago.com/post/2022-05-16-warp-a-web-application-rewrite-project" },
+  { title = "Etsy engineering careers", url = "https://careers.etsy.com/engineering" },
+  { title = "Wikimedia Phabricator T360995", url = "https://phabricator.wikimedia.org/T360995" },
+]
+[card.chart]
+kind = "columns"
+left_title = "Moved away"
+left = ["BlaBlaCar", "Dailymotion", "Trivago", "Zalando"]
+right_title = "Still on PHP"
+right = ["Etsy", "Mailchimp", "Wikimedia"]
+
+[[card]]
+slug = "php-developers-do-not-write-tests"
+verdict = "half"
+claim = "PHP developers don't write tests."
+retort = "About a third admit it, which leaves two thirds who do."
+answer = "Every category has two maintained tools, Pest and PHPUnit for tests, PHPStan and Psalm for analysis. Whether a team uses them says more about the team than about the language."
+read = "ch06-ecosystem"
+sources = [
+  { title = "JetBrains, State of PHP 2025", url = "https://blog.jetbrains.com/phpstorm/2025/10/state-of-php-2025/" },
+]
+[card.chart]
+kind = "bars"
+data = "ch06-tooling-adoption"
+rows = ["PHPUnit", "PHPStan", "Pest", "writes no tests"]
+labels = { "writes no tests" = "No tests" }
+hi = ["writes no tests"]
+suffix = "%"
+caption = "PHP developers, JetBrains State of PHP 2025"
+
+[[card]]
+slug = "no-serious-organisation-runs-php"
+verdict = "false"
+claim = "No serious organisation runs PHP."
+retort = "The White House, the European Commission and Etsy would like a word."
+answer = "Each of them says so in its own documents. The White House runs WordPress under a FedRAMP Moderate authorisation, and German federal authorities share one TYPO3 platform for more than 250 websites."
+read = "ch01-footprint"
+sources = [
+  { title = "WordPress VIP, FedRAMP Moderate", url = "https://wpvip.com/blog/fedramp-moderate/" },
+  { title = "ITZBund, Government Site Builder", url = "https://www.itzbund.de/DE/itloesungen/standardloesungen/gsb/gsb.html" },
+  { title = "Etsy engineering careers", url = "https://careers.etsy.com/engineering" },
+  { title = "Wikimedia Phabricator T360995", url = "https://phabricator.wikimedia.org/T360995" },
+]
+[card.chart]
+kind = "columns"
+pairs = [
+  ["The White House", "WordPress"],
+  ["European Commission", "Drupal"],
+  ["German federal sites", "TYPO3"],
+  ["Etsy", "PHP and JavaScript"],
+  ["Wikipedia", "MediaWiki"],
+]
