@@ -11,7 +11,6 @@ fronts then backs, for double-sided printing.
 """
 
 import html
-import json
 import shutil
 import sys
 import tomllib
@@ -210,13 +209,20 @@ def page(title, body, root, *, description, url, image, extra_head="", body_clas
 """
 
 
-def index(cards):
+HOME_TITLE = "Says who? Things people say about PHP"
+
+
+def home(cards, root, opened=None):
+    """The deck. On a card's own page the same deck, with that card open over it."""
     fan = "".join(
-        f'<a class="fan-card card v-{c["verdict"]}" href="{c["slug"]}/" tabindex="-1" aria-hidden="true">{front(c)}</a>'
+        f'<a class="fan-card card v-{c["verdict"]}" href="{root}{c["slug"]}/" tabindex="-1" aria-hidden="true">{front(c)}</a>'
         for c in cards[2::-1]
     )
-    deck = "\n".join(card(c, "") for c in cards)
-    body = f"""<main>
+    deck = "\n".join(card(c, root) for c in cards)
+    # Without JavaScript the opened card still shows, prerendered in the viewer.
+    slot = card(opened, root, "div").replace(f' id="{opened["slug"]}"', "", 1) if opened else ""
+    state = f' data-open="{opened["slug"]}"' if opened else ""
+    return f"""<main data-base="{root}" data-home-title="{e(HOME_TITLE)}"{state}>
 <section class="hero wrap">
     <div class="pitch">
         <h1>Someone just said it again.</h1>
@@ -229,21 +235,24 @@ def index(cards):
 {deck}
     </ul>
 </section>
-<dialog class="viewer" aria-label="Card">
-    <button type="button" class="close" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<dialog class="viewer" aria-label="Card"{" open" if opened else ""}>
+    <a class="close" href="{root}" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     <button type="button" class="step prev" aria-label="Previous card" data-go="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-    <div class="stage"><div class="slot"></div>
+    <div class="stage"><div class="slot">{slot}</div>
         <div class="actions">
             <button type="button" class="action primary" data-share>Share</button>
-            <a class="action" data-page href="">Card page</a>
+            <button type="button" class="action" data-deal>Deal another</button>
         </div>
     </div>
     <button type="button" class="step next" aria-label="Next card" data-go="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </dialog>
 </main>"""
+
+
+def index(cards):
     return page(
-        "Says who? Things people say about PHP",
-        body, "",
+        HOME_TITLE,
+        home(cards, ""), "",
         description="Someone said PHP is slow. Here is the card to send them: the claim on the front, the evidence on the back, a source for every figure.",
         url=BASE_URL,
         image=BASE_URL + "images/og/index.png",
@@ -253,26 +262,13 @@ def index(cards):
 
 def single(cards, i):
     c = cards[i]
-    prev_c, next_c = cards[i - 1], cards[(i + 1) % len(cards)]
-    body = f"""<main class="single wrap">
-    <a class="step prev" href="../{prev_c["slug"]}/" rel="prev" aria-label="Previous card: {e(prev_c["claim"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
-    <div class="stage">
-        {card(c, "../", "div")}
-        <div class="actions">
-            <button type="button" class="action primary" data-share>Share</button>
-            <a class="action" href="../" data-deal>Deal another</a>
-        </div>
-    </div>
-    <a class="step next" href="../{next_c["slug"]}/" rel="next" aria-label="Next card: {e(next_c["claim"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-</main>
-<script>window.DECK = {json.dumps([x["slug"] for x in cards])};</script>"""
     return page(
         f'\u201c{c["claim"]}\u201d Says who?',
-        body, "../",
+        home(cards, "../", c), "../",
         description=f'{c.get("stamp", VERDICTS[c["verdict"]])}. {c["retort"]}',
         url=f'{BASE_URL}{c["slug"]}/',
         image=f'{BASE_URL}images/og/{c["slug"]}.png',
-        body_class="one",
+        body_class="home",
     )
 
 

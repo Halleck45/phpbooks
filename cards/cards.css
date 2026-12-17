@@ -270,7 +270,6 @@ h1 {
 .pairs b { font-weight: 600; color: var(--violet); text-align: right; }
 
 /* The page of one card */
-.single { flex: 1; display: grid; grid-template-columns: auto minmax(0, 440px) auto; justify-content: center; align-items: center; gap: 40px; padding: 28px 0 52px; }
 .stage { display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .stage .card { width: min(440px, 100%); }
 .step { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--muted); border: 1px solid var(--line); background: var(--surface); transition: color 0.15s, border-color 0.15s; }
@@ -295,6 +294,7 @@ h1 {
 .viewer::backdrop { background: rgba(24, 22, 38, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .viewer .stage .card { width: min(440px, 86vw, calc((100dvh - 150px) * 0.6)); }
 .viewer .close {
+    text-decoration: none;
     position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 46px; height: 46px;
     border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer;
 }
@@ -332,7 +332,6 @@ footer a:hover { color: var(--ink); border-color: var(--ink); }
     :root { --gutter: 20px; }
     .top nav { gap: 18px; }
     .fan { display: none; }
-    .single { grid-template-columns: 1fr; gap: 20px; }
     .viewer[open] { grid-template-columns: auto; }
     .step { display: none; }
     .cards { grid-template-columns: minmax(0, 360px); justify-content: center; }

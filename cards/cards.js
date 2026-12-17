@@ -1,6 +1,6 @@
-// Says who? Turning cards over, opening one in large, sharing it. The pages
-// work without this file: both faces are in the markup, and every card has its
-// own page at <slug>/, which is the link people share.
+// Says who? Turning cards over, opening one in large, sharing it. Without this
+// file the pages still work: both faces are in the markup, and a card's own
+// page at <slug>/ shows it prerendered over the deck.
 (function () {
     'use strict';
 
@@ -78,52 +78,23 @@
         });
     });
 
-    function cardUrl(slug, base) {
-        return new URL(slug + '/', base).href;
-    }
 
-    // The page of one card.
-    var single = document.querySelector('.one .stage .card');
-    if (single) {
-        if (!/[?&]front\b/.test(location.search)) deal(single);
-        single.addEventListener('click', function (event) {
-            if (event.target.closest('.turn')) { turn(single); single.dataset.touched = '1'; }
-        });
-
-        document.addEventListener('keydown', function (event) {
-            if (event.altKey || event.ctrlKey || event.metaKey) return;
-            var rel = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
-            if (rel) {
-                var link = document.querySelector('a[rel=' + rel + ']');
-                if (link) location.href = link.href;
-            }
-        });
-
-        var shareButton = document.querySelector('.one [data-share]');
-        shareButton.addEventListener('click', function () {
-            share(shareButton, location.origin + location.pathname, single.querySelector('.claim').textContent);
-        });
-
-        var dealButton = document.querySelector('[data-deal]');
-        if (dealButton && window.DECK) {
-            dealButton.addEventListener('click', function (event) {
-                var here = single.dataset.slug;
-                var others = window.DECK.filter(function (slug) { return slug !== here; });
-                event.preventDefault();
-                location.href = '../' + others[Math.floor(Math.random() * others.length)] + '/';
-            });
-        }
-        return;
-    }
-
-    // The deck.
+    // The deck. A card's own page is the same deck with that card already
+    // open, so a shared link and a click show the same thing.
+    var main = document.querySelector('main[data-base]');
+    if (!main) return;
     var deck = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
-    if (!deck.length) return;
-    var base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+    var base = new URL(main.dataset.base || './', location.href).href;
+    var homeTitle = main.dataset.homeTitle;
     var viewer = document.querySelector('.viewer');
     var slot = viewer.querySelector('.slot');
     var current = null;
     var opener = null;
+
+    function cardUrl(slug) { return new URL(slug + '/', base).href; }
+    function go(url, slug, replace) {
+        if (served) history[replace ? 'replaceState' : 'pushState']({ card: slug || null }, '', url);
+    }
 
     deck.forEach(function (card) {
         var button = card.querySelector('.front .turn');
@@ -131,9 +102,9 @@
         button.setAttribute('aria-haspopup', 'dialog');
     });
 
-    function show(slug, push) {
+    function show(slug, autoTurn) {
         var source = document.getElementById(slug);
-        if (!source) return;
+        if (!source) return false;
         current = slug;
         var card = document.createElement('div');
         card.className = source.className.replace(/\bis-turned\b/, '');
@@ -142,17 +113,13 @@
         card.querySelector('.front').inert = false;
         card.querySelector('.back').inert = true;
         slot.replaceChildren(card);
-        viewer.querySelector('[data-page]').href = slug + '/';
         var menu = viewer.querySelector('.share-menu');
         if (menu) menu.hidden = true;
         if (!viewer.open) viewer.showModal();
         viewer.querySelector('[data-share]').focus({ preventScroll: true });
-        deal(card);
-        if (push) {
-            if (served) history.pushState({ card: slug }, '', cardUrl(slug, base));
-            else history.replaceState(null, '', '#' + slug);
-        }
+        if (autoTurn !== false) deal(card);
         document.title = '\u201c' + source.querySelector('.claim').textContent + '\u201d Says who?';
+        return true;
     }
 
     function hide(push) {
@@ -160,20 +127,16 @@
         viewer.close();
         current = null;
         document.title = homeTitle;
-        if (push) {
-            if (served) history.pushState(null, '', base);
-            else history.replaceState(null, '', location.pathname + location.search);
-        }
+        if (push) go(base, null, false);
         if (opener) opener.focus({ preventScroll: true });
     }
-
-    var homeTitle = document.title;
 
     document.querySelector('.cards').addEventListener('click', function (event) {
         var button = event.target.closest('.front .turn');
         if (!button) return;
         opener = button;
-        show(button.closest('.card').id, true);
+        var slug = button.closest('.card').id;
+        if (show(slug)) go(cardUrl(slug), slug, false);
     });
 
     slot.addEventListener('click', function (event) {
@@ -183,12 +146,28 @@
         turn(card);
     });
 
+    function step(by) {
+        var i = deck.findIndex(function (card) { return card.id === current; });
+        var next = deck[(i + by + deck.length) % deck.length];
+        show(next.id);
+        go(cardUrl(next.id), next.id, true);
+    }
+
     viewer.addEventListener('click', function (event) {
-        if (event.target === viewer || event.target.closest('[data-close]')) return hide(true);
-        var go = event.target.closest('[data-go]');
-        if (go) return step(Number(go.dataset.go));
+        if (event.target === viewer || event.target.closest('[data-close]')) {
+            event.preventDefault();
+            return hide(true);
+        }
+        var stepButton = event.target.closest('[data-go]');
+        if (stepButton) return step(Number(stepButton.dataset.go));
+        if (event.target.closest('[data-deal]')) {
+            var others = deck.filter(function (card) { return card.id !== current; });
+            var pick = others[Math.floor(Math.random() * others.length)].id;
+            show(pick);
+            return go(cardUrl(pick), pick, true);
+        }
         var shareButton = event.target.closest('[data-share]');
-        if (shareButton) share(shareButton, cardUrl(current, base), slot.querySelector('.claim').textContent);
+        if (shareButton) share(shareButton, cardUrl(current), slot.querySelector('.claim').textContent);
     });
     viewer.addEventListener('cancel', function (event) { event.preventDefault(); hide(true); });
     viewer.addEventListener('keydown', function (event) {
@@ -196,19 +175,18 @@
         if (event.key === 'ArrowRight') step(1);
     });
 
-    function step(by) {
-        var i = deck.findIndex(function (card) { return card.id === current; });
-        var next = deck[(i + by + deck.length) % deck.length];
-        if (served) history.replaceState({ card: next.id }, '', cardUrl(next.id, base));
-        else history.replaceState(null, '', '#' + next.id);
-        show(next.id, false);
-    }
-
     window.addEventListener('popstate', function (event) {
-        if (event.state && event.state.card) show(event.state.card, false);
+        if (event.state && event.state.card) show(event.state.card);
         else hide(false);
     });
 
-    // index.html#<slug> opens that card, for links made before the card pages.
-    if (location.hash.length > 1) show(decodeURIComponent(location.hash.slice(1)), false);
+    // Arriving on a card's page: the server already put the card in the
+    // viewer; reopen it as a modal so it behaves like one opened by a click.
+    var opened = main.dataset.open || (location.hash.length > 1 && decodeURIComponent(location.hash.slice(1)));
+    if (opened && document.getElementById(opened)) {
+        if (viewer.open) viewer.close();
+        show(opened, !/[?&]front\b/.test(location.search));
+        go(location.href, opened, true);
+        opener = document.getElementById(opened).querySelector('.front .turn');
+    }
 })();
