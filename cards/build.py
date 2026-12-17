@@ -199,8 +199,10 @@ def page(title, body, root, *, description, url, image, extra_head="", body_clas
     </nav>
 </header>
 {body}
-<footer class="wrap">
-    <p>The books are written under the umbrella of the <a href="https://thephp.foundation/">PHP Foundation</a>. This page is a draft for discussion, not an official PHP page. The manual lives on <a href="https://www.php.net/manual/en/">php.net</a>, the books and this page on <a href="https://github.com/Halleck45/phpbooks">GitHub</a>.</p>
+<footer>
+    <div class="wrap">
+        <p>The books are written under the umbrella of the <a href="https://thephp.foundation/">PHP Foundation</a>. This page is a draft for discussion, not an official PHP page. The manual lives on <a href="https://www.php.net/manual/en/">php.net</a>, the books and this page on <a href="https://github.com/Halleck45/phpbooks">GitHub</a>.</p>
+    </div>
 </footer>
 <script src="{root}cards.js" defer></script>
 </body>
