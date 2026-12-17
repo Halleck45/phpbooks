@@ -27,13 +27,6 @@ MAX_WORDS = 48     # beyond this the back of a printed card overflows
 PER_SHEET = 6      # 3 x 2 cards of 66 x 110 mm on A4
 COLS = 3
 
-SUITS = {
-    "speed": ("Speed", '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
-    "language": ("Language", '<path d="M8 3C6 3 5 4 5 6v3c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v3c0 2 1 3 3 3M16 3c2 0 3 1 3 3v3c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v3c0 2-1 3-3 3"/>'),
-    "ecosystem": ("Ecosystem", '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>'),
-    "people": ("People", '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a7 7 0 0 0-4-6.3"/>'),
-}
-
 VERDICTS = {
     "false": "False",
     "outdated": "Outdated",
@@ -84,14 +77,12 @@ def load():
     chapters = {p.stem for p in (HERE.parent / "skeptic" / "src").glob("ch*.md")}
     for c in cards:
         name = c.get("slug", "?")
-        for key in ("slug", "suit", "verdict", "claim", "retort", "answer", "read", "sources"):
+        for key in ("slug", "verdict", "claim", "retort", "answer", "read", "sources"):
             if not c.get(key):
                 errors.append(f"{name}: missing {key}")
         if name in seen:
             errors.append(f"{name}: duplicate slug")
         seen.add(name)
-        if c.get("suit") not in SUITS:
-            errors.append(f"{name}: unknown suit {c.get('suit')}")
         if c.get("verdict") not in VERDICTS:
             errors.append(f"{name}: unknown verdict {c.get('verdict')}")
         if c.get("read") not in chapters:
@@ -111,15 +102,9 @@ def load():
     return cards
 
 
-def suit_svg(suit, cls="suit"):
-    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SUITS[suit][1]}</svg>')
-
-
 def front(c, turn=""):
     return (
         f'<div class="face front">{turn}'
-        f'{suit_svg(c["suit"], "suit tl")}{suit_svg(c["suit"], "suit br")}'
         f'<p class="claim">{e(c["claim"])}</p>'
         f'<span class="mascot" aria-hidden="true"></span>'
         f'<p class="mark">Says who?</p>'
@@ -142,7 +127,7 @@ def back(c, root, mode, turn="", attrs=""):
         foot = f'<p class="foot url">php-books.net/cards/{c["slug"]}</p>'
     return (
         f'<div class="face back"{attrs}>{turn}'
-        f'<div class="head"><p class="stamp">{e(c.get("stamp", VERDICTS[c["verdict"]]))}</p>{suit_svg(c["suit"], "suit")}</div>'
+        f'<div class="head"><p class="stamp">{e(c.get("stamp", VERDICTS[c["verdict"]]))}</p></div>'
         f'<p class="retort">{e(c["retort"])}</p>'
         f'{c["chart_html"]}'
         f'<p class="answer">{e(c["answer"]).replace("PHP-FPM", "PHP\u2011FPM")}</p>'
@@ -215,7 +200,7 @@ HOME_TITLE = "Says who? Things people say about PHP"
 def home(cards, root, opened=None):
     """The deck. On a card's own page the same deck, with that card open over it."""
     fan = "".join(
-        f'<a class="fan-card card v-{c["verdict"]}" href="{root}{c["slug"]}/" tabindex="-1" aria-hidden="true">{front(c)}</a>'
+        f'<a class="fan-card card v-{c["verdict"]}" href="{root}{c["slug"]}/" data-slug="{c["slug"]}" tabindex="-1" aria-hidden="true">{front(c)}</a>'
         for c in cards[2::-1]
     )
     deck = "\n".join(card(c, root) for c in cards)

@@ -139,6 +139,16 @@
         if (show(slug)) go(cardUrl(slug), slug, false);
     });
 
+    // The fan in the hero links to the card pages; with the script it opens the
+    // card in place instead of loading the page again.
+    document.querySelector('.fan').addEventListener('click', function (event) {
+        var link = event.target.closest('a[data-slug]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+        event.preventDefault();
+        opener = null;
+        if (show(link.dataset.slug)) go(cardUrl(link.dataset.slug), link.dataset.slug, false);
+    });
+
     slot.addEventListener('click', function (event) {
         if (!event.target.closest('.turn')) return;
         var card = slot.querySelector('.card');

@@ -152,9 +152,6 @@ h1 {
     content: "\201C"; position: absolute; left: -1.5cqi; top: -0.72em; font: italic 500 2.3em/1 var(--serif);
     color: var(--amber);
 }
-.front .suit { position: absolute; width: 7cqi; height: 7cqi; color: var(--amber); }
-.front .suit.tl { top: 9cqi; right: 9cqi; }
-.front .suit.br { display: none; }
 /* The skeptical elephant (images/logo.png), cream lines rising from the bottom edge. */
 .mascot {
     position: absolute; right: 3cqi; bottom: -6cqi; width: 62cqi; aspect-ratio: 1; pointer-events: none;
@@ -170,7 +167,6 @@ h1 {
 .back { color: var(--cream-ink); background: var(--cream); padding: 8cqi 8cqi 6.5cqi; }
 .back::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.4cqi; background: var(--v); }
 .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5cqi; }
-.head .suit { width: 5.6cqi; height: 5.6cqi; color: var(--cream-muted); }
 .stamp {
     margin: 0; padding: 1.3cqi 3cqi 1.4cqi;
     font: 600 3.8cqi/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--v);

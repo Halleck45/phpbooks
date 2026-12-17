@@ -1,7 +1,6 @@
 # The deck. One [[card]] per claim, in the order the site deals them.
 #
 #   slug     the card's URL, /cards/<slug>/
-#   suit     speed | language | ecosystem | people
 #   verdict  false | outdated | half | true
 #   stamp    optional: the words on the stamp, when the verdict needs nuance
 #   claim    what someone just said, front of the card
@@ -33,7 +32,6 @@
 
 [[card]]
 slug = "php-is-slow"
-suit = "speed"
 verdict = "half"
 stamp = "Not your bottleneck"
 claim = "PHP is slow."
@@ -60,7 +58,6 @@ caption = "Frameworks, requests per second, Fortunes test, TechEmpower 2025"
 
 [[card]]
 slug = "php-mixes-code-and-html"
-suit = "language"
 verdict = "outdated"
 claim = "PHP mixes code and HTML."
 retort = "It still can, but a project started today keeps its HTML in templates."
@@ -81,7 +78,6 @@ caption = "A template: no PHP inside, output escaped"
 
 [[card]]
 slug = "php-is-dying"
-suit = "people"
 verdict = "half"
 claim = "PHP is dying."
 retort = "Its share of the web is shrinking, while the amount of PHP being built keeps growing."
@@ -101,7 +97,6 @@ caption = "W3Techs, 1 January each year; Packagist"
 
 [[card]]
 slug = "php-has-no-types"
-suit = "language"
 verdict = "outdated"
 claim = "PHP has no types."
 retort = "It has had type declarations since 2015, checked every time the code runs."
@@ -124,7 +119,6 @@ steps = [
 
 [[card]]
 slug = "php-has-no-generics"
-suit = "language"
 verdict = "true"
 claim = "PHP has no generics."
 retort = "That one is true, and static analysers fill most of the gap."
@@ -144,7 +138,6 @@ caption = "The analyser checks list<Order>, the engine checks array"
 
 [[card]]
 slug = "php-is-insecure"
-suit = "ecosystem"
 verdict = "half"
 claim = "PHP is insecure."
 retort = "The interpreter rarely is. The old versions still running everywhere are another story."
@@ -162,7 +155,6 @@ caption = "PHP versions on the web, W3Techs, September 2026"
 
 [[card]]
 slug = "php-does-not-scale"
-suit = "speed"
 verdict = "false"
 claim = "PHP doesn't scale."
 retort = "Wikipedia runs on it."
@@ -179,7 +171,6 @@ label = "page views a month across Wikipedia and its sister projects"
 
 [[card]]
 slug = "facebook-runs-on-php"
-suit = "people"
 verdict = "false"
 claim = "Facebook runs on PHP."
 retort = "Facebook moved to Hack, a language of its own, and Slack followed."
@@ -199,7 +190,6 @@ steps = [
 
 [[card]]
 slug = "php-is-just-wordpress"
-suit = "ecosystem"
 verdict = "half"
 claim = "PHP is just WordPress."
 retort = "WordPress is the biggest PHP application, far from the only one."
@@ -218,7 +208,6 @@ caption = "Share of all websites, W3Techs 2026; violet is PHP"
 
 [[card]]
 slug = "php-8-is-three-times-faster"
-suit = "speed"
 verdict = "false"
 claim = "PHP 8 is three times faster."
 retort = "Only on synthetic benchmarks. On a WordPress site, the JIT gained about three percent."
@@ -238,7 +227,6 @@ caption = "WordPress, requests per second, measured in the JIT RFC"
 
 [[card]]
 slug = "php-cannot-do-websockets"
-suit = "speed"
 verdict = "outdated"
 claim = "PHP can't hold a WebSocket."
 retort = "Laravel ships its own WebSocket server, written in PHP."
@@ -259,7 +247,6 @@ caption = "A WebSocket server in three commands"
 
 [[card]]
 slug = "the-standard-library-is-a-mess"
-suit = "language"
 verdict = "true"
 claim = "The standard library is a mess."
 retort = "Yes, and the argument order of strpos will outlive us all."
@@ -279,7 +266,6 @@ caption = "Two functions, two argument orders"
 
 [[card]]
 slug = "php-is-a-fractal-of-bad-design"
-suit = "language"
 verdict = "outdated"
 claim = "PHP is a fractal of bad design."
 retort = "That article dates from 2012, when PHP 5.4 was new."
@@ -300,7 +286,6 @@ caption = "One of the classic complaints, fixed in 2020"
 
 [[card]]
 slug = "nobody-wants-to-write-php"
-suit = "people"
 verdict = "half"
 claim = "Nobody wants to write PHP."
 retort = "Occasional users would rather move on. People who write it every day mostly stay."
@@ -320,7 +305,6 @@ caption = "Used it last year and want to keep using it, Stack Overflow 2025"
 
 [[card]]
 slug = "you-cannot-hire-php-developers"
-suit = "people"
 verdict = "false"
 claim = "You'll never find PHP developers."
 retort = "One professional developer in five wrote PHP last year."
@@ -340,7 +324,6 @@ caption = "Professional developers who used it last year, Stack Overflow 2025"
 
 [[card]]
 slug = "php-recompiles-every-request"
-suit = "speed"
 verdict = "outdated"
 claim = "PHP re-reads your code on every request."
 retort = "OPcache has kept compiled code in memory since 2013."
@@ -361,7 +344,6 @@ caption = "The same Symfony code, requests per second, TechEmpower 2025"
 
 [[card]]
 slug = "php-has-no-package-manager"
-suit = "ecosystem"
 verdict = "outdated"
 claim = "PHP has no real package manager."
 retort = "It has Composer, and nobody argues about which package manager to use."
@@ -380,7 +362,6 @@ caption = "Packagist, 2016 to 2025"
 
 [[card]]
 slug = "nobody-maintains-php"
-suit = "people"
 verdict = "half"
 claim = "Nobody is paid to maintain PHP."
 retort = "The PHP Foundation pays thirteen engineers, on less than a million dollars a year."
@@ -397,7 +378,6 @@ label = "of the interpreter's commits in 2025 came from Foundation engineers"
 
 [[card]]
 slug = "upgrades-break-everything"
-suit = "ecosystem"
 verdict = "false"
 claim = "Every PHP upgrade breaks everything."
 retort = "Upgrades come once a year, and anything removed was deprecated first."
@@ -415,7 +395,6 @@ caption = "Active support, then security fixes only; the line is September 2026"
 
 [[card]]
 slug = "php-is-fine-for-everything"
-suit = "ecosystem"
 verdict = "false"
 claim = "PHP is fine for everything."
 retort = "It isn't, and the evidence says exactly where."
@@ -434,7 +413,6 @@ caption = "n-body, seconds, lower is better, Benchmarks Game"
 
 [[card]]
 slug = "upgrading-php-makes-it-faster"
-suit = "speed"
 verdict = "outdated"
 claim = "Upgrade PHP and your app gets faster."
 retort = "The last big speed jump came with PHP 7, in 2015."
@@ -455,7 +433,6 @@ caption = "PHPBench score, same machine, OpenBenchmarking 2020"
 
 [[card]]
 slug = "php-is-not-really-object-oriented"
-suit = "language"
 verdict = "outdated"
 claim = "PHP isn't really object-oriented."
 retort = "It has had classes, interfaces and exceptions since PHP 5, in 2004."
@@ -477,7 +454,6 @@ steps = [
 
 [[card]]
 slug = "one-slow-request-blocks-everyone"
-suit = "speed"
 verdict = "half"
 claim = "One slow request blocks everyone."
 retort = "One slow request holds up only itself. A hundred of them fill the pool, and then everyone waits."
@@ -492,7 +468,6 @@ caption = "Four PHP-FPM workers; one slow request, the others carry on"
 
 [[card]]
 slug = "one-company-controls-php"
-suit = "people"
 verdict = "false"
 claim = "One company decides what goes into PHP."
 retort = "Changes need two thirds of the voters, and popular ideas still get turned down."
@@ -510,7 +485,6 @@ caption = "Short closures 2.0, July 2022: a majority, still declined"
 
 [[card]]
 slug = "everyone-is-leaving-php"
-suit = "people"
 verdict = "half"
 claim = "Everyone is leaving PHP."
 retort = "A few companies left when they split their monolith into services, and others stayed."
@@ -530,7 +504,6 @@ right = ["Etsy", "Mailchimp", "Wikimedia"]
 
 [[card]]
 slug = "php-developers-do-not-write-tests"
-suit = "ecosystem"
 verdict = "half"
 claim = "PHP developers don't write tests."
 retort = "About a third admit it, which leaves two thirds who do."
@@ -550,7 +523,6 @@ caption = "PHP developers, JetBrains State of PHP 2025"
 
 [[card]]
 slug = "no-serious-organisation-runs-php"
-suit = "people"
 verdict = "false"
 claim = "No serious organisation runs PHP."
 retort = "The White House, the European Commission and Etsy would like a word."
