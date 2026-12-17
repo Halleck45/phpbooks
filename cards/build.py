@@ -136,7 +136,7 @@ def back(c, root, mode, turn="", attrs=""):
     if mode == "web":
         foot = (
             f'<p class="foot"><a href="{root}../{BOOK}{c["read"]}.html">Read the chapter</a>'
-            f'<a href="{root}{c["slug"]}/" class="share">Card link</a></p>'
+            f'</p>'
         )
     else:
         foot = f'<p class="foot url">php-books.net/cards/{c["slug"]}</p>'
