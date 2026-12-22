@@ -1,6 +1,6 @@
 # Laravel Nova ($): The Official, Supported Alternative to Filament
 
-Nova is the admin panel built and maintained by the Laravel team itself. Feature for feature it overlaps heavily with [Filament](ch05-01-laravel-filament.md): resources generated from Eloquent models, searchable and filterable tables, custom fields and actions. **The difference is who answers when something breaks or a new Laravel version ships.**
+Nova is the admin panel built and maintained by the Laravel team itself. Feature for feature it overlaps heavily with [Filament](ch05-01-laravel-filament.md): resources generated from Eloquent models, searchable and filterable tables, custom fields and actions. **The main difference is that you pay the Laravel team to support it.**
 
 ```bash
 composer require laravel/nova
@@ -33,6 +33,6 @@ Teams or agencies that want a support contract behind their admin panel, or that
 
 ## When it's the wrong fit
 
-A tight budget, or a team happy to rely on Filament's open-source community. From the outside, most projects cannot tell the two panels apart.
+A tight budget, or a team happy to rely on Filament's open-source community. For most projects, the two panels do the same job.
 
-> **Under the hood:** Being a paid product changes nothing about how Nova integrates with Laravel. It installs through Composer like anything else, with the same service provider and package discovery mechanism as a free package. The license is a business decision layered on top of ordinary PHP package architecture.
+> **Under the hood:** Nova is an ordinary Composer package. It uses the same service provider and package discovery mechanism as a free package, and you need your license credentials to download it.

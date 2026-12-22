@@ -14,15 +14,13 @@ var_dump($original); // array(3) { [0]=> int(1) [1]=> int(2) [2]=> int(3) }
 var_dump($copy);     // array(4) { [0]=> int(1) [1]=> int(2) [2]=> int(3) [3]=> int(4) }
 ```
 
-`$original` still has three elements. **Copying an array gives you an independent array**: change the copy all you want, the original does not move. Picture `$copy = $original` as PHP walking through the array and duplicating every element into a fresh box. That picture is the one to keep, and for most day-to-day PHP it is all you need.
+`$original` still has three elements. **Copying an array gives you an independent array**: change the copy all you want, the original does not move. Picture `$copy = $original` as PHP walking through the array and duplicating every element into a fresh box. For most day-to-day PHP, that is all you need to know.
 
-> Copy an array, change the copy: the original stays put.
+## When PHP makes the copy
 
-## But it doesn't actually copy on the spot
+If PHP duplicated every array as soon as you assigned it, it would often do so for nothing, because many arrays are never modified. **PHP waits, and only copies the array when you change one of the two.** This is called copy-on-write.
 
-Here is what really happens, even though it rarely changes how you write code. Duplicating an array the instant it is assigned would be wasteful: plenty of arrays get passed around and never modified at all, so the copy would be work for nothing. **PHP waits, and only copies the array the moment one side tries to change it.** The strategy is called copy-on-write.
-
-The assignment `$copy = $original` makes both names point at the same array data, and PHP keeps a small count of how many variables share it. Reading through either name costs nothing. The first write through one of them (`$copy[] = 4` above) is the moment PHP steps in: it makes a real, separate copy and applies the change to that copy alone.
+The assignment `$copy = $original` makes both names point at the same array data, and PHP keeps a small count of how many variables share it. As long as you only read, they keep sharing it. On the first write through one of them (`$copy[] = 4` above), PHP makes a separate copy and applies the change to that copy alone.
 
 <img src="images/ch04-copy-on-write.png" alt="Before the write, $original and $copy are two labels on the same box of values. The first write through $copy makes PHP duplicate the box, and only then do the two variables have their own array" width="600">
 
@@ -39,7 +37,7 @@ foreach ($copy as $fruit) {
 $copy[] = "cherry"; // *now* PHP actually duplicates the array
 ```
 
-None of this is visible from inside your program. No function to call, no delay, nothing that behaves differently depending on whether the copy has "really" happened yet. It is purely an optimization the engine performs for you. The word is still worth knowing, because "copy-on-write" shows up in PHP performance discussions, in RFC text and in the odd profiler output, and it helps to know it is nothing exotic. It is PHP being lazy about a copy it was always going to give you.
+Your program gives the same results either way: this is only an optimization. You will meet the term "copy-on-write" when you read about PHP performance.
 
 ## Why this matters for functions
 
@@ -64,8 +62,8 @@ var_dump($cart);     // unchanged: book => 10.00, pen => 2.00
 var_dump($withTax);  // book => 12.00, pen => 2.40
 ```
 
-`addTax()` rewrites `$prices` freely, and none of it leaks back to `$cart`. **A function that takes an array cannot reach back and rewrite the caller's data**, unless the caller explicitly allows it. That is usually exactly what you want: you hand data to a function, it hands data back, and what you were holding is still what you were holding. Try it: add `$prices["hat"] = 5.00;` just before the `return` and dump `$cart` again. Still two items.
+`addTax()` changes `$prices`, and `$cart` stays the same. **A function that takes an array cannot reach back and rewrite the caller's data**, unless the caller explicitly allows it. That is usually what you want. Try it: add `$prices["hat"] = 5.00;` just before the `return` and dump `$cart` again. Still two items.
 
-Sometimes you do want a function to modify the caller's array in place. Copy-on-write cannot give you that. References can, and they are the subject of the [next section](ch04-02-references.md).
+Sometimes you do want a function to modify the caller's array in place. You need a reference for that, which is the subject of the [next section](ch04-02-references.md).
 
-One thing to flag before you get there: everything above is about arrays. Assign an object to another variable and you do not get an independent copy, lazy or otherwise. That contrast deserves its own careful treatment, right after the `&`.
+Everything above is about arrays. When you assign an object to another variable, you do not get an independent copy. The next section explains this too.

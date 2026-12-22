@@ -1,6 +1,6 @@
 # Control Flow
 
-Strip the guessing game down to its skeleton and two words remain: `if` and `while`. One decides, the other repeats. **Everything a program does beyond running top to bottom comes from those two moves**, and PHP has a few variations on each.
+In the guessing game, you used `if` to decide and `while` to repeat. **With decisions and loops, you control which lines PHP runs, and how many times.** PHP has a few variations on each.
 
 ## `if` / `elseif` / `else`
 
@@ -18,15 +18,15 @@ if ($temperature > 30) {
 }
 ```
 
-Same shape as the comparison in the game: PHP runs the first block whose condition is true and skips the rest, or falls back to `else`. It is `elseif`, one word. `else if`, two words, works too, but only `elseif` is a single token to PHP, so it is the convention worth adopting.
+Same shape as the comparison in the game: PHP runs the first block whose condition is true and skips the rest, or falls back to `else`. It is `elseif`, one word. `else if`, two words, works too, but `elseif` is the usual convention.
 
-**The condition does not have to be a boolean, but write it as if it did.** PHP converts whatever you hand it: `0`, `""`, `null` and `[]` all count as false, everything else as true. Leaning on that is exactly the kind of type juggling [Data Types](ch03-02-data-types.md) warned you about. Prefer an explicit comparison whenever the value is not already obviously a boolean.
+**The condition does not have to be a boolean, but write it as if it did.** PHP converts whatever you hand it: `0`, `""`, `null` and `[]` all count as false, everything else as true. This is the type juggling from [Data Types](ch03-02-data-types.md), so write an explicit comparison whenever the value is not a boolean.
 
-An `if`/`elseif` chain is at its best when each branch tests something different, the way `$temperature > 30` and `$temperature > 15` do. When you catch yourself writing several branches that all compare the same value against a list of possibilities, that repetition is a signal to reach for the next tool.
+When several branches all compare the same value against a list of possibilities, use `match` instead.
 
 ## `match`
 
-PHP 8 added `match`, and once you have used it, `switch` starts to feel like a relic:
+PHP 8 added `match`, which you can use in most places where older code uses `switch`:
 
 ```php
 <?php
@@ -45,7 +45,7 @@ echo $message; // Client error
 
 <img src="images/ch03-match-arms.png" alt="A value entering a match block drawn as a railway switch: several arms with a condition each, and only one arm lit up, leading to the single result that comes out" width="520">
 
-**`match` is an expression: it produces a value**, which you assign, as above, instead of a statement you branch inside of. Two more things make it a real upgrade over `switch`. Its comparisons are strict, `===`, so no juggling sneaks a wrong branch through. And it has no fallthrough, so there is no `break` to forget. [Chapter 6](ch06-00-enums.md) pairs `match` with enums, and the two turn out to be made for each other.
+**`match` is an expression: it produces a value**, which you can assign, as above. It has two other advantages over `switch`: it compares with `===`, so PHP does not convert the values, and it only runs one arm, so you do not need `break`. In [Chapter 6](ch06-00-enums.md), you use `match` with enums.
 
 ## Loops
 
@@ -88,7 +88,7 @@ for ($i = 0; $i < 5; $i++) {
 
 Start value, condition, step, all on one line: `$i` starts at 0, the body runs while `$i < 5`, and `$i++` adds one after every pass.
 
-**`foreach` walks a collection directly, no counter to maintain**, and it is the loop you will reach for constantly once arrays arrive in [Chapter 8](ch08-00-common-collections.md):
+**`foreach` walks a collection directly, no counter to maintain**. You will use it constantly with the arrays of [Chapter 8](ch08-00-common-collections.md):
 
 ```php
 <?php
@@ -106,9 +106,9 @@ foreach ($prices as $name => $price) {
 }
 ```
 
-The second form, `as $name => $price`, pulls out the key and the value in one go. It appears so often in real PHP code that you may as well commit it to memory right now.
+The second form, `as $name => $price`, gives you both the key and the value.
 
-## `break` and `continue`, one more time
+## `break` and `continue`
 
 You met both in the game: **`break` leaves the loop at once, `continue` skips to the next round.**
 
@@ -129,8 +129,6 @@ foreach ([1, 2, 3, 4, 5] as $n) {
 // prints 1, 2, 4
 ```
 
-Both accept an optional number: `break 2` leaves two nested loops at once. Reach for it only when it reads clearer than restructuring the loops. Nested break levels are obvious while you write them and baffling a month later.
+Both accept an optional number: `break 2` leaves two nested loops at once. Use it rarely, because it is hard to follow when you read the code again a month later.
 
-Try it: rewrite the game's three-way comparison as a `match (true)` that produces the message, then print it. The `break` has to stay outside the `match`, since a `match` produces a value and does nothing else. That small friction is the difference between an expression and a statement, felt in your own fingers.
-
-Branch, repeat, steer. The rest of the book never adds a new kind of move, only bigger shapes made of these.
+Try it: rewrite the game's three-way comparison as a `match (true)` that produces the message, then print it. The `break` has to stay outside the `match`, since each arm of a `match` must be an expression, and `break` is a statement.

@@ -1,6 +1,6 @@
 # Laravel: Prism and the OpenAI/Anthropic PHP Clients
 
-Prism is a Laravel-native package for talking to large language models (OpenAI, Anthropic and others) behind one API. **A feature built against one provider is not locked to it.**
+Prism is a Laravel-native package for talking to large language models (OpenAI, Anthropic and others) behind one API. **You can change provider without rewriting the feature.**
 
 ```bash
 composer require prism-php/prism
@@ -18,13 +18,13 @@ $response = Prism::text()
 echo $response->text;
 ```
 
-Comparing cost or quality between providers for the same feature is a one-line change:
+To compare cost or quality between providers, change one line:
 
 ```php
 Prism::text()->using(Provider::OpenAI, 'gpt-4o')->withPrompt($prompt)->generate();
 ```
 
-When the result has to go back into your database rather than onto a screen, ask for structured output. You give a schema instead of parsing text by hand:
+When you want to store the result in your database, ask for structured output. You give a schema instead of parsing text by hand:
 
 ```php
 $response = Prism::structured()
@@ -44,6 +44,6 @@ A specific, bounded feature (summarisation, classification, a support chatbot, c
 
 ## When it's the wrong fit
 
-A feature where the model must act on live, private data at request time, which an API call alone cannot provide. That usually points to a retrieval step first (search your own data, then put it in the prompt), not to a reason to avoid the approach.
+A feature where the model must act on live, private data at request time, which an API call alone cannot provide. You then need a retrieval step first: search your own data, and put the results in the prompt.
 
-> **Under the hood:** Prism's provider abstraction is a PHP interface, the same pattern behind [Flysystem's storage adapters](ch02-06-league-flysystem-standalone.md): one contract, several interchangeable implementations, so your application code depends on the contract rather than a specific vendor's SDK.
+> **Under the hood:** Prism's provider abstraction is a PHP interface, the same pattern behind [Flysystem's storage adapters](ch02-06-league-flysystem-standalone.md). Your application code depends on that interface, and each provider has its own implementation of it.

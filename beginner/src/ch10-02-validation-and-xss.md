@@ -1,10 +1,10 @@
 # Validating Input and Preventing Cross-Site Scripting
 
-Submit `<script>alert('hello from your own guestbook')</script>` as a message. The browser runs it. A guestbook that prints `$_POST` values straight into HTML lets any visitor put any markup on the page, and markup includes scripts. **That is cross-site scripting, XSS for short: an attacker gets their own JavaScript to run in your page, in your visitors' browsers, with your site's trust behind it.** A guestbook that stores messages and shows them to everyone is the textbook place for it, which makes it the right place to learn to stop it.
+Submit `<script>alert('hello from your own guestbook')</script>` as a message. The browser runs it. A guestbook that prints `$_POST` values straight into HTML lets any visitor add scripts to the page. **This is called cross-site scripting, or XSS: an attacker runs their own JavaScript in your page, in your visitors' browsers.** The risk is high in a guestbook, because you store the messages and show them to everyone.
 
 ## Escaping output
 
-The fix is not to ban angle brackets. It is to make sure any user-supplied text that ends up inside HTML is *escaped* first, so the browser shows it as text instead of reading it as markup. PHP's tool for this is `htmlspecialchars()`. It converts the few characters an HTML parser cares about (`<`, `>`, `&`, and quotes) into their entity equivalents (`&lt;`, `&gt;`, `&amp;`, and so on), which the browser displays as the original characters without acting on them:
+To prevent this, *escape* any text from a user before you put it inside HTML, so that the browser shows it as text. In PHP, you do this with `htmlspecialchars()`. It converts the characters that have a meaning in HTML (`<`, `>`, `&`, and quotes) into their entity equivalents (`&lt;`, `&gt;`, `&amp;`, and so on), which the browser displays as the original characters:
 
 ```php,norun
 <?php if ($submitted) { ?>
@@ -14,15 +14,13 @@ The fix is not to ban angle brackets. It is to make sure any user-supplied text 
 
 <img src="images/ch10-escaping.png" alt="Before and after escaping: the text <b>hi</b> printed raw is rendered by the browser as bold text, while the same text passed through htmlspecialchars() becomes &lt;b&gt;hi&lt;/b&gt; and is displayed as the literal characters" width="600">
 
-Submit the `<script>` message again. The page now shows the literal text `<script>alert('hello from your own guestbook')</script>`, and nothing runs. Since PHP 8.1, `htmlspecialchars()` escapes quotes as well as angle brackets by default, which is what you want almost every time.
+Submit the `<script>` message again. The page now shows the literal text `<script>alert('hello from your own guestbook')</script>`, and nothing runs. Since PHP 8.1, `htmlspecialchars()` escapes quotes as well as angle brackets by default.
 
-The rule is short. **Any value that came from outside your script, printed anywhere inside HTML, goes through `htmlspecialchars()` first.** No exception for values that are "probably" safe: a name field looks harmless right up until someone tests it with a `<script>` tag.
+**Pass every value that came from outside your script through `htmlspecialchars()` before you print it inside HTML.** Do it even for values that look safe, such as a name: someone can type a `<script>` tag there too.
 
-> Escape on the way out. Every value, every time.
+## Validating the input
 
-## Validating before you trust the data at all
-
-Escaping protects the output. Validation is a separate question: is this input even acceptable? A name of two thousand characters, or a message made of nothing but spaces, is not dangerous, just wrong, and the script should say so before doing anything with it. Expand the form handling to check for problems and collect them:
+You also need to check that the input is acceptable. A name of two thousand characters, or a message made only of spaces, is not dangerous, but you should refuse it. Expand the form handling to check for problems and collect them:
 
 ```php
 <?php
@@ -52,11 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 ```
 
-`trim()` strips whitespace from both ends, so a message made only of spaces does not slip past the empty check. `mb_strlen()` rather than `strlen()` counts characters instead of bytes, which matters the moment a name contains anything outside plain ASCII, the same UTF-8 concern [Chapter 8](ch08-02-strings.md) covered for strings in general. And errors accumulate in an array instead of stopping at the first one, so a visitor sees every problem at once rather than discovering them one submission at a time.
+`trim()` removes whitespace from both ends, so a message made only of spaces counts as empty. `mb_strlen()` counts characters, where `strlen()` counts bytes, as explained in [Chapter 8](ch08-02-strings.md). The errors are collected in an array, so the visitor sees all of them at once.
 
 <img src="images/ch10-validate-escape.png" alt="A PHP script drawn as a house with two doors: at the entrance, validation checks the incoming data and turns bad input away; at the exit, escaping wraps every value before it leaves for the browser" width="600">
 
-Show the errors, and put the submitted values back into the form (escaped, as always), so nobody retypes a long message because their name was too short:
+Show the errors, and put the submitted values back into the form (escaped, as always), so that visitors do not have to type a long message again:
 
 ```php
 <?php if ($errors) { ?>
@@ -76,10 +74,10 @@ Show the errors, and put the submitted values back into the form (escaped, as al
 </form>
 ```
 
-Look at `value="<?= htmlspecialchars($name) ?>"` inside the `<input>` tag. **Escaping matters inside an HTML attribute just as much as in the page body**: an unescaped `"` in the value would let a visitor close the attribute early and write their own.
+Look at `value="<?= htmlspecialchars($name) ?>"` inside the `<input>` tag. **You also need to escape values inside an HTML attribute**: an unescaped `"` in the value would let a visitor close the attribute early and write their own.
 
-## A related risk worth naming
+## A related risk: CSRF
 
-XSS is a visitor's browser running an attacker's script inside your page. Its cousin is **CSRF**, cross-site request forgery: another site tricks a visitor's browser into submitting a form to *your* site on their behalf, using whatever session they are already logged into. The usual defense, a hidden token generated per form and checked on submission, is more than this small guestbook needs. Keep the name in mind for the day you build something where a forged submission would actually cost something.
+Another common attack is **CSRF**, cross-site request forgery: another site tricks a visitor's browser into submitting a form to *your* site on their behalf, using whatever session they are already logged into. The usual defense, a hidden token generated per form and checked on submission, is more than this small guestbook needs. You will need it as soon as users can log in to your site.
 
-The guestbook now behaves for a single request: it validates what comes in and escapes what goes out. What it still cannot do is remember. Reload the page and every message is gone, because nothing was ever stored. That is next.
+The guestbook now validates its input and escapes its output, but it does not store anything yet: when you reload the page, the message is gone. The next section fixes that.

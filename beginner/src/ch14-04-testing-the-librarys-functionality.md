@@ -1,6 +1,6 @@
 # Adding Functionality with Test-Driven Development
 
-`search()` and `GrepOptions` now live in files that do not read `$argv`, do not `echo`, and do not `exit`. That was the point of the last section, and it pays off now: for the first time in this project, a PHPUnit test can call them directly, the way [Chapter 12](ch12-00-testing.md) taught. Let's use that to add a real feature, case-insensitive search, test first.
+You can now call `search()` and `GrepOptions` from a PHPUnit test, as in [Chapter 12](ch12-00-testing.md). In this section, you add a feature, case-insensitive search, and you write the test first.
 
 Set up PHPUnit the same way you did there:
 
@@ -8,7 +8,7 @@ Set up PHPUnit the same way you did there:
 $ composer require --dev phpunit/phpunit
 ```
 
-## Red: write the test you wish already passed
+## Red: write a test that fails
 
 Back to `fruits.txt`:
 
@@ -19,7 +19,7 @@ Banana bread is better
 cherry clafoutis
 ```
 
-Searching for `apple` finds only the lowercase line, because `str_contains()` does not fold case. Write down, as a test, the behavior you want instead: **a `GrepOptions` with case-insensitivity turned on should match both `"Apple pie recipe"` and `"apple sauce for the win"`.**
+Searching for `apple` finds only the lowercase line, because `str_contains()` is case-sensitive. Write a test for the behavior you want instead: **a `GrepOptions` with case-insensitivity turned on should match both `"Apple pie recipe"` and `"apple sauce for the win"`.**
 
 ```php,norun
 <?php
@@ -66,7 +66,7 @@ final class SearchTest extends TestCase
 }
 ```
 
-`setUp()` and `tearDown()` are PHPUnit hooks that run before and after *every* test method in the class. Here they build a fresh temporary file per test and delete it afterward, so no test ever depends on what a previous run left behind.
+`setUp()` and `tearDown()` are PHPUnit hooks that run before and after *every* test method in the class. Here they build a fresh temporary file per test and delete it afterward, so each test starts from the same file.
 
 Run it:
 
@@ -82,7 +82,7 @@ Time: 00:00.014, Memory: 6.00 MB
 Error: Unknown named parameter $ignoreCase
 ```
 
-Red, and for exactly the right reason. `GrepOptions` has no `ignoreCase` property yet, so PHP cannot even build the object the test asks for. This is the whole rhythm of test-driven development in one step: **write the test for the behavior you want before the code exists, watch it fail, and let the failure tell you what to build next.**
+The test fails because `GrepOptions` has no `ignoreCase` property yet. In test-driven development, you work in this order: **write the test for the behavior you want before the code exists, check that it fails, then write the code that makes it pass.**
 
 <img src="images/ch14-red-green.png" alt="The test-driven development loop: write a failing test (red light), write just enough code to make it pass (green light), tidy the code, and around again" width="480">
 
@@ -115,7 +115,7 @@ final class GrepOptions
 }
 ```
 
-`fromArgv()` passes a hardcoded `false` for now. Letting the user control it is the next section's job. Then teach `search()` to honor the flag:
+`fromArgv()` passes a hardcoded `false` for now. Letting the user control it is the next section's job. Then use the property in `search()`:
 
 ```php,norun
 <?php
@@ -145,7 +145,7 @@ function search(GrepOptions $options): array
 }
 ```
 
-When `ignoreCase` is on, both the query and the line are lowercased for the *comparison*. Notice what gets pushed into `$matches`, though: the original `$line`, untouched. **We want case-insensitive matching, not case-mangled output.**
+When `ignoreCase` is on, both the query and the line are lowercased for the *comparison*. **`$matches` still receives the original `$line`**, so the output keeps its capital letters.
 
 ```console
 $ vendor/bin/phpunit tests
@@ -158,7 +158,7 @@ Time: 00:00.013, Memory: 6.00 MB
 OK (1 test, 1 assertion)
 ```
 
-Green. Red, then green, then, traditionally, refactor, though there is not much worth reshaping here yet. While you are in the file, add one more test, to pin down the behavior you are *not* changing:
+The test passes. The usual next step is to refactor, but there is not much to improve here yet. Add one more test, for the behavior you did *not* want to change:
 
 ```php,norun
 <?php
@@ -175,4 +175,4 @@ public function testSearchIsCaseSensitiveByDefault(): void
 }
 ```
 
-It passes at once. It tests nothing new; it guards the old behavior against a future regression. Both tests earn their place: the first proves the feature works, the second proves that adding it did not quietly break what was already there.
+It passes at once. The first test checks the new feature, and the second checks that the default search still works as before.

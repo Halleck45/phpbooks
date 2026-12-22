@@ -1,7 +1,7 @@
 # 🐘 Ship It With PHP
 
 [🐘 Ship It With PHP](title-page.md)
-[Foreword: You Don't Need to Love the Engine to Drive the Car](foreword.md)
+[Foreword](foreword.md)
 [How This Book Works](ch00-00-how-this-book-works.md)
 
 - [Choosing Your Stack in Five Minutes](ch01-00-choosing-your-stack.md)
@@ -12,9 +12,9 @@
   - [Command-Line Tools: Symfony/Console](ch02-01-symfony-console-standalone.md)
   - [Talking to Other APIs: Guzzle](ch02-02-guzzle-http-client.md)
   - [Templating Without a Framework: League/Plates](ch02-03-league-plates-standalone.md)
-  - [Logging That Just Works: Monolog](ch02-04-monolog-standalone.md)
+  - [Logging: Monolog](ch02-04-monolog-standalone.md)
   - [Validating Input: Respect/Validation](ch02-05-respect-validation.md)
-  - [File Storage Without Buying Into a Framework: League/Flysystem](ch02-06-league-flysystem-standalone.md)
+  - [File Storage Without a Framework: League/Flysystem](ch02-06-league-flysystem-standalone.md)
 
 - [Shipping a Content Site](ch03-00-shipping-a-content-site.md)
   - [WordPress: Block Themes and the Site Editor](ch03-01-wordpress-block-themes.md)
@@ -46,7 +46,7 @@
   - [Pusher ($): Managed WebSockets Without Running Your Own Server](ch07-04-pusher-managed-websockets.md)
 
 - [Shipping File Storage and Collaboration](ch08-00-shipping-file-storage.md)
-  - [Nextcloud: A Ready-Made Drive, Not a DIY Project](ch08-01-nextcloud-ready-made-drive.md)
+  - [Nextcloud: A Ready-Made Drive](ch08-01-nextcloud-ready-made-drive.md)
   - [Laravel: Filesystem Abstraction and S3-Compatible Storage](ch08-02-laravel-filesystem-s3.md)
   - [WordPress: The Media Library at Scale](ch08-03-wordpress-media-library.md)
 
@@ -55,7 +55,7 @@
   - [Sylius: A Symfony-Based E-Commerce Framework](ch09-02-sylius.md)
   - [Laravel: Cashier and Stripe ($) for Custom Checkouts](ch09-03-laravel-cashier-stripe.md)
 
-- [Shipping Search That Feels Instant](ch10-00-shipping-search.md)
+- [Shipping Search](ch10-00-shipping-search.md)
   - [Laravel: Scout With Meilisearch or Algolia ($)](ch10-01-laravel-scout-meilisearch.md)
   - [TYPO3: Solr and Elasticsearch Integration](ch10-02-typo3-solr-elasticsearch.md)
   - [WordPress: Search Plugins and When to Reach for Elasticsearch](ch10-03-wordpress-search-plugins.md)
@@ -71,11 +71,11 @@
   - [WordPress: AI Plugins and When to Call an API Instead](ch12-03-wordpress-ai-plugins.md)
 
 - [Shipping Multi-Language, Multi-Site](ch13-00-shipping-multi-language-multi-site.md)
-  - [TYPO3: Multilingual Content Trees Done Properly](ch13-01-typo3-multilingual-trees.md)
+  - [TYPO3: Multilingual Content Trees](ch13-01-typo3-multilingual-trees.md)
   - [WordPress: Multisite and WPML](ch13-02-wordpress-multisite-wpml.md)
   - [Symfony: The Translation Component](ch13-03-symfony-translation-component.md)
 
-- [Shipping Confidence](ch14-00-shipping-confidence.md)
+- [Shipping Tests and Checks](ch14-00-shipping-confidence.md)
   - [Laravel: Pest, Larastan, and `composer audit`](ch14-01-laravel-pest-larastan.md)
   - [Symfony: PHPUnit, PHPStan/Psalm, and Rector](ch14-02-symfony-phpunit-phpstan-rector.md)
   - [WordPress: PHPUnit, PHPCS/WPCS, and WPScan](ch14-03-wordpress-phpunit-phpcs-wpscan.md)
@@ -86,13 +86,13 @@
   - [FrankenPHP and Laravel Octane: Worker Mode Performance](ch15-01-frankenphp-laravel-octane.md)
   - [TYPO3: The Built-In Caching Framework](ch15-02-typo3-caching-framework.md)
   - [Nextcloud: Scaling a Self-Hosted Platform](ch15-03-nextcloud-scaling.md)
-  - [Blackfire ($): Finding the Actual Bottleneck](ch15-04-blackfire-profiling.md)
+  - [Blackfire ($): Finding the Bottleneck](ch15-04-blackfire-profiling.md)
 
 - [Shipping to Production](ch16-00-shipping-to-production.md)
   - [Laravel: Forge and Vapor ($)](ch16-01-laravel-forge-vapor.md)
-  - [Cloud Hosting: AWS, GCP, and Azure the Pragmatic Way](ch16-02-cloud-hosting-aws-gcp-azure.md)
-  - [Platform.sh ($): One Deploy Story for Several Frameworks](ch16-03-platform-sh.md)
-  - [WordPress: Managed Hosting Done Right (Kinsta, WP Engine $)](ch16-04-wordpress-managed-hosting.md)
+  - [Cloud Hosting: AWS, GCP, and Azure](ch16-02-cloud-hosting-aws-gcp-azure.md)
+  - [Platform.sh ($): One Deployment Setup for Several Frameworks](ch16-03-platform-sh.md)
+  - [WordPress: Managed Hosting (Kinsta, WP Engine $)](ch16-04-wordpress-managed-hosting.md)
   - [Nextcloud: All-in-One Docker Deployment](ch16-05-nextcloud-aio-docker.md)
 
 - [Where to Go From There](ch17-00-where-to-go-from-there.md)

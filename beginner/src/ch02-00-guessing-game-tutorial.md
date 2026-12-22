@@ -6,9 +6,9 @@ The rules are simple. **The computer secretly picks a number between 1 and 100. 
 
 <img src="images/ch02-game-rules.png" alt="The rules of the guessing game as a three-panel comic: the computer thinks of a number, the player guesses, the computer answers too small or too big" width="600">
 
-Small as it is, this game contains most of what real programs are made of: input, output, a decision, a loop, and a bit of cleaning up of what the user typed. That is why it comes before any theory.
+To write it, you need input, output, a decision, a loop, and a bit of cleaning up of what the user typed. You will use all of these in larger programs too.
 
-**You will meet a few words you do not fully understand yet. That is normal, and it is the point.** You get to see PHP in motion first, and [Chapter 3](ch03-00-common-programming-concepts.md) goes back and explains each piece properly.
+**You will meet a few words you do not fully understand yet, and that is normal.** You see the program work first, and [Chapter 3](ch03-00-common-programming-concepts.md) goes back and explains each piece.
 
 ## The game on one drawing
 
@@ -16,9 +16,7 @@ Before typing anything, here is the whole program as a drawing. Every box will b
 
 <img src="images/ch02-flowchart.png" alt="Flowchart of the guessing game: pick a secret number, ask for a guess, read it, check it is a number, compare it to the secret, answer too small, too big, or you win, and loop back until the win" width="520">
 
-Read it once from top to bottom. Pick a secret. Ask. Read the answer. Is it even a number? If not, ask again. Compare it to the secret. Too small, too big, or found. If found, stop.
-
-> Pick a secret. Ask. Read. Check. Compare. Answer. Loop back. That is the whole plan.
+Read it once from top to bottom. The program picks a secret, asks for a guess, and reads the answer. If it is not a number, it asks again. Otherwise, it compares it to the secret and answers "too small", "too big", or "you win". It stops when the guess is right.
 
 Now let's build it, one box at a time.
 
@@ -53,15 +51,13 @@ The first two lines you already know: `echo` prints text. The interesting line i
 
 <img src="images/ch02-stdin-trim.png" alt="Keyboard input travelling through the STDIN channel into the program as the text 42 followed by a newline character, which trim() cuts off" width="600">
 
-There is a catch: the line you get includes the Enter key itself, as an invisible newline character at the end. You almost never want it, so **`trim()` cuts it off**. `trim()` removes spaces and line breaks from both ends of a text, and wrapping it around `fgets(STDIN)` is such a common pair that you will soon type it on reflex.
+The line you get also includes the Enter key itself, as an invisible newline character at the end. You almost never want it, so **`trim()` cuts it off**. `trim()` removes spaces and line breaks from both ends of a text, and wrapping it around `fgets(STDIN)` is very common.
 
-Finally, `$guess = ...` stores the result. **`$guess` is a variable: a labeled box where the program keeps a value to use later.** In PHP every variable name starts with `$`. There is nothing to declare and no type to announce: you put something in the box, and the box exists.
+Finally, `$guess = ...` stores the result. **`$guess` is a variable: a labeled box where the program keeps a value to use later.** In PHP every variable name starts with `$`. You do not have to declare it first or give its type: the variable exists as soon as you put something in it.
 
 <img src="images/ch02-variable-box.png" alt="A box labeled $guess with the text 42 inside it" width="300">
 
-> A variable is a labeled box. Put something in it, and the box exists.
-
-The last line shows the box's content back to the player. Inside double quotes, `{$guess}` is replaced with whatever the variable holds. The curly braces are optional for a simple name like this one, but they make it obvious where the name ends, and that clarity pays off later with longer expressions.
+The last line shows the box's content back to the player. Inside double quotes, `{$guess}` is replaced with whatever the variable holds. The curly braces are optional for a simple name like this one, but they show clearly where the name ends, and you will need them for longer expressions.
 
 ## Step 2: picking a secret number
 
@@ -81,10 +77,10 @@ $guess = trim(fgets(STDIN));
 echo "You guessed: {$guess}\n";
 ```
 
-**`random_int(1, 100)` returns a random whole number between 1 and 100**, both included, and we tuck it into a second box, `$secretNumber`.
+**`random_int(1, 100)` returns a random whole number between 1 and 100**, both included, and we store it in a second box, `$secretNumber`.
 
 > [!TIP]
-> `random_int()` is a high-quality random generator, more than a game needs. It is also the right one to reach for whenever you need randomness in PHP, so you may as well learn the good habit now.
+> You can also use `random_int()` where security matters, for example to generate a code, so use it whenever you need a random number in PHP.
 
 Run the program a few times. The secret changes each time, but you cannot tell yet, because nothing compares it to your guess. Let's fix that.
 
@@ -115,11 +111,9 @@ There is a second change, small and easy to miss: `(int)` in front of `trim(fget
 
 <img src="images/ch02-string-vs-int.png" alt="The text 42, drawn as two separate characters in quotes, next to the number 42, with (int) as the arrow converting one into the other" width="480">
 
-**Everything that comes from the keyboard arrives as text.** When the player types 42, the program receives the two characters "4" and "2", not the number forty-two. PHP is often willing to compare text and numbers anyway, and it usually guesses right, but "usually" is not a word you want in a comparison. **`(int)` converts the text into a real integer**, explicitly, so both sides of `<` are numbers and there is nothing left to guess.
+**Everything that comes from the keyboard arrives as text.** When the player types 42, the program receives the two characters "4" and "2", not the number forty-two. PHP can compare text and numbers, but the result is sometimes surprising. **`(int)` converts the text into an integer**, so both sides of `<` are numbers.
 
-> "42" is text. 42 is a number. `(int)` turns the first into the second, and says so out loud.
-
-[Chapter 3](ch03-00-common-programming-concepts.md) returns to this idea, called type juggling, and to why being explicit about it is a good reflex.
+[Chapter 3](ch03-00-common-programming-concepts.md) returns to this idea, called type juggling.
 
 ## Step 4: trying again
 
@@ -147,13 +141,13 @@ while (true) {
 }
 ```
 
-**`while (true)` means "repeat this block forever".** That sounds dangerous, and it would be, without an exit. **The exit is `break`**: the moment PHP runs it, it leaves the loop and carries on after the closing brace. We put `break` in the winning branch only, so the loop keeps asking until the player finds the number, then stops.
+**`while (true)` means "repeat this block forever".** You need a way out of it. **The exit is `break`**: when PHP runs it, it leaves the loop and carries on after the closing brace. We put `break` in the winning branch only, so the loop keeps asking until the player finds the number, then stops.
 
 <img src="images/ch02-loop-track.png" alt="A running track drawn as a loop, with a door marked break leading out and a shortcut marked continue leading back to the start line" width="520">
 
 ## Step 5: dealing with nonsense
 
-One rough edge remains. Type `banana` instead of a number, and `(int) "banana"` silently becomes `0`. No error, no warning, just a wrong guess that counts. Let's check the input before trusting it:
+If you type `banana` instead of a number, `(int) "banana"` becomes `0` without any error or warning, and the game treats it as a guess. Let's check the input first:
 
 ```php,norun
 <?php
@@ -186,7 +180,7 @@ while (true) {
 
 **`is_numeric()` answers a yes-or-no question: does this text look like a number?** The `!` in front flips the answer, so the `if` reads "if the input is not numeric". In that case we print a friendly message and hit `continue`.
 
-**`continue` is the other door in the drawing.** Where `break` leaves the loop, `continue` jumps straight back to the top for another round, skipping everything below it. A typo costs the player nothing: the game simply asks again.
+**`continue` is the other door in the drawing.** Where `break` leaves the loop, `continue` jumps straight back to the top for another round, skipping everything below it. When the player makes a typo, the game asks again.
 
 > `break` leaves the loop. `continue` starts the next round.
 
@@ -194,7 +188,7 @@ while (true) {
 
 Run the game and win it. Then look back at the drawing: every box is now in your file. Picking the secret, asking, reading, checking, comparing, answering, looping back.
 
-Thirty lines, and the program already:
+In about thirty lines, the program:
 
 - **reads input** from the keyboard, with `fgets()` and `trim()`,
 - **makes decisions**, with `if`, `elseif`, and `else`,
@@ -202,4 +196,4 @@ Thirty lines, and the program already:
 - **converts text to numbers**, with `(int)`,
 - **refuses bad data** politely, with `is_numeric()`.
 
-Keep the file. You will recognize its shape in every program you write, and by [Chapter 14](ch14-00-a-cli-project.md) you will be building command line tools a good deal more serious than a guessing game.
+Keep the file: you will use it again in Chapter 3. In [Chapter 14](ch14-00-a-cli-project.md), you will build a larger command line tool.

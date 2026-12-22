@@ -1,6 +1,6 @@
 # The `match` Expression
 
-`match` made a brief appearance in [Control Flow](ch03-05-control-flow.md) as `match(true)`, testing one condition after another against an HTTP status code. That was a useful trick, not `match` at its best. **`match` shines when one value is compared against a small, known set of possibilities**, and an enum is exactly that set.
+You saw `match` in [Control Flow](ch03-05-control-flow.md) as `match(true)`, testing one condition after another against an HTTP status code. **More often, you use `match` to compare one value against a small, known set of possibilities**, such as the cases of an enum.
 
 ## Matching directly on an enum case
 
@@ -27,11 +27,11 @@ function nextAction(Status $status): string
 echo nextAction(Status::Pending); // Pack the order
 ```
 
-No `true`, no comparison operator, no range check. `match ($status)` compares the value in the parentheses with each arm using strict `===` comparison, and returns whatever stands right of the arrow on the first arm that fits. Read from top to bottom, the function is a table: one row per case, one answer per row.
+`match ($status)` compares the value in the parentheses with each arm using strict `===` comparison, and returns whatever stands right of the arrow on the first arm that fits. You can read the function as a table, with one row per case and one answer per row.
 
 <img src="images/ch06-match-table.png" alt="The value Status::Pending arriving at a two-column lookup table, where the row for Pending is highlighted and its answer, Pack the order, comes out on the right" width="560">
 
-Notice the `return` in front of `match`. **`match` is an expression: it produces a value** you can return or assign, where `switch` and `if` only run code. That is why the whole function body fits in a single statement.
+Notice the `return` in front of `match`. **`match` is an expression: it produces a value** you can return or assign, where `switch` and `if` only run code.
 
 ## Multiple conditions per arm
 
@@ -54,11 +54,11 @@ var_dump(isFinal(Status::Cancelled)); // true
 var_dump(isFinal(Status::Pending));   // false
 ```
 
-`Status::Shipped, Status::Cancelled => true` reads as "either of these, same answer". It beats writing the arm twice, and it beats an `||` tucked inside a `match(true)`.
+`Status::Shipped, Status::Cancelled => true` reads as "either of these, same answer".
 
-## Exhaustiveness is enforced
+## Every case must be handled
 
-Here is what makes `match` more than a tidier `switch`. **Every possible value has to be handled, by name or through a `default` arm. If none fits, `match` throws.** Suppose the shop starts accepting returns:
+**If no arm fits the value and there is no `default` arm, PHP throws an error.** Suppose the shop starts accepting returns:
 
 ```php
 <?php
@@ -85,14 +85,12 @@ function nextAction(Status $status): string
 nextAction(Status::Returned); // UnhandledMatchError: Unhandled match case Status::Returned
 ```
 
-The enum grew, the `match` did not, and the first time a returned order reaches `nextAction()` PHP raises an `UnhandledMatchError` on that exact line.
+You added a case to the enum and forgot the `match`. The first time you call `nextAction()` with a returned order, PHP throws an `UnhandledMatchError` that points at the `match`.
 
 <img src="images/ch06-unhandled-case.png" alt="A new case named Returned arriving at a match table that only has rows for Pending, Shipped and Cancelled, finding no row for itself, with an UnhandledMatchError raised" width="560">
 
-That looks harsh, and it is the feature. Add a case to an enum months from now, forget one of the `match` expressions that read it, and PHP names the place that needs updating. A `switch` with no matching branch does nothing and moves on. An `if` chain quietly runs its `else` for a value nobody planned. A `match` refuses.
+This helps you: PHP shows you the place you need to update. With a `switch` and no matching branch, PHP would continue without doing anything. With an `if` chain, it would run the `else` for a value you had not planned for.
 
 Try it: add a `Status::Returned => 'Restock the item'` arm and run the file again.
 
-When most cases really do share one fallback, add a `default` arm, as `switch` has always had. It catches everything not named above it, and tells the reader you chose to treat the rest alike rather than forgot.
-
-> A `match` without `default` is a promise to handle every case. PHP holds you to it.
+When you want the same answer for all the other cases, add a `default` arm, as in a `switch`. You then lose this error when you add a case.

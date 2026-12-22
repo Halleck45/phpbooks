@@ -1,6 +1,6 @@
-# WordPress: Managed Hosting Done Right (Kinsta, WP Engine $)
+# WordPress: Managed Hosting (Kinsta, WP Engine $)
 
-Generic hosting treats WordPress like any other PHP application. Managed WordPress hosting, from providers like Kinsta and WP Engine, is built around what WordPress is known to need: object and page caching tuned to its query patterns, one-click staging, core and plugin updates on a schedule you control, and malware scanning aimed at known plugin vulnerabilities.
+Managed WordPress hosting, from providers like Kinsta and WP Engine, includes services specific to WordPress: object and page caching tuned to its query patterns, one-click staging, core and plugin updates on a schedule you control, and malware scanning aimed at known plugin vulnerabilities.
 
 ```bash
 # a typical managed-host workflow: staging, then push to production
@@ -10,7 +10,7 @@ wp @staging cache flush
 wp @production deploy
 ```
 
-**The difference from self-managed hosting shows up during an incident.** Managed hosts include automatic backups with one-click restore, and support staff who already know how WordPress fails, rather than generic server support learning the platform from your ticket.
+**You will benefit most during an incident**, because managed hosts include automatic backups with one-click restore, and support staff who know WordPress.
 
 ## Pricing
 
@@ -18,10 +18,10 @@ Kinsta and WP Engine are paid, tiered by traffic and site count, with no free ti
 
 ## When to reach for this
 
-Any client-facing, revenue-generating or otherwise important WordPress site, where downtime or a slow page has a cost and nobody in-house wants to own WordPress-specific server tuning and security monitoring.
+Any WordPress site where downtime or a slow page costs money, and where nobody in-house wants to handle server tuning and security monitoring.
 
 ## When it's the wrong fit
 
-A low-stakes personal blog or an internal tool. Cheaper generic hosting is enough, and the specialized tooling would sit unused.
+A low-stakes personal blog or an internal tool. Cheaper generic hosting is enough.
 
-> **Under the hood:** Much of what these hosts sell is object caching: the results of expensive WordPress queries kept in memory, through Redis or Memcached, so a popular page does not re-run the same queries for every visitor. It is the caching instinct behind [TYPO3's caching framework](ch15-02-typo3-caching-framework.md), pre-configured for WordPress's usual query patterns.
+> **Under the hood:** Much of what these hosts sell is object caching: the results of expensive WordPress queries kept in memory, through Redis or Memcached, so a popular page does not re-run the same queries for every visitor. [TYPO3's caching framework](ch15-02-typo3-caching-framework.md) does something similar.

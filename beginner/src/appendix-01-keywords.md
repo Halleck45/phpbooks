@@ -1,6 +1,6 @@
 # A - Keywords
 
-The following words are reserved by PHP. You can't use any of them as the name of a function, class, or constant: the parser has already claimed them for something else.
+The following words are reserved by PHP. You can't use any of them as the name of a function, class, or constant, but you can use them for a variable, such as `$class`.
 
 ## Control flow
 
@@ -22,8 +22,8 @@ The following words are reserved by PHP. You can't use any of them as the name o
 
 `echo` · `print` · `declare` · `enddeclare` · `global` · `list` · `array` · `isset` · `unset` · `empty` · `exit` · `die` · `and` · `or` · `xor` · `not` · `int` · `float` · `bool` · `string` · `null` · `true` · `false` · `void` · `mixed` · `never` · `self` · `parent`
 
-That last group of type names (`int`, `string`, `null`, `true`, `false`, and the rest) deserves a note: they only became reserved gradually, as PHP added them as proper type declarations. Older code sometimes used `String` or `Int` as class names, back when that was still legal. It isn't anymore.
+That last group of type names (`int`, `string`, `null`, `true`, `false`, and the rest) became reserved over time, as they were added to PHP as type declarations. In very old code, you may see `String` or `Int` as class names, which is no longer allowed.
 
-`use` shows up in two groups above because it does two unrelated jobs: importing names from a namespace ([Chapter 7](ch07-04-use-keyword.md)) and capturing variables into a closure ([Chapter 15](ch15-01-closures.md)). Same word, same reservation, different context.
+`use` shows up in two groups above because it does two unrelated jobs: importing names from a namespace ([Chapter 7](ch07-04-use-keyword.md)) and capturing variables into a closure ([Chapter 15](ch15-01-closures.md)).
 
-None of these can be repurposed, no matter how well the name would otherwise fit your code. Try to name a variable `$class`: that one's fine, actually. Keywords only block *bare* identifiers, not variable names after the `$`. Try to name a function `list()` or a class `Match`, and PHP will stop you at parse time, not at runtime. Better there than in production.
+If you name a function `list()` or a class `Match`, PHP reports an error before it runs the file.

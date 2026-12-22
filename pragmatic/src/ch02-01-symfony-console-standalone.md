@@ -1,6 +1,6 @@
 # Command-Line Tools: Symfony/Console
 
-The next time you run `composer require` or `php artisan migrate`, you are using Symfony's Console component. Composer and Laravel's Artisan are both built on it. None of that needs the rest of Symfony. **Console is a standalone package that turns a PHP class into a proper command-line tool**, with arguments, options, colored output, and progress bars, and nothing else attached.
+When you run `composer require` or `php artisan migrate`, you are using Symfony's Console component: Composer and Laravel's Artisan are both built on it. You can install it without the rest of Symfony. **With Console, you turn a PHP class into a command-line tool**, with arguments, options, colored output, and progress bars.
 
 ```bash
 composer require symfony/console
@@ -46,10 +46,10 @@ php bin/console app:import-users users.csv
 
 ## When to reach for this
 
-Any job that someone runs by hand or from a cron entry: a data import, a cleanup task, a deploy step. It beats a raw PHP script the moment you need arguments, flags, or output a human has to read and trust.
+Any job that someone runs by hand or from a cron entry: a data import, a cleanup task, a deploy step. Prefer it to a raw PHP script as soon as you need arguments, flags, or readable output.
 
 ## When it's the wrong fit
 
-If the "script" is the beginning of a web application, or if you are already inside a Laravel or Symfony project, use `artisan` or the app's own `bin/console`. A second command-line entry point next to the first one helps nobody.
+If the "script" is the beginning of a web application, or if you are already inside a Laravel or Symfony project, use `artisan` or the app's own `bin/console`. Otherwise your team has two command-line entry points to remember.
 
-> **Under the hood:** Console commands are ordinary PHP classes with a `configure()` and an `execute()` method. There is no special runtime and no compiled binary, just the PHP interpreter you already have, pointed at a script instead of a browser request.
+> **Under the hood:** Console commands are ordinary PHP classes with a `configure()` and an `execute()` method. They run on the PHP interpreter you already have, with no special runtime and no compiled binary.

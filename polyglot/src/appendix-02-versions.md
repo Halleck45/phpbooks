@@ -89,8 +89,8 @@ One section per version, headline features only. Find your project's version, th
 
 ## Support policy
 
-Each version gets two years of active support (bug fixes) followed by two years of security fixes only. A version released in November 2025 is therefore active until late 2027 and patched until late 2029. Dates move with each release; [php.net/supported-versions](https://www.php.net/supported-versions) has the current table. Running a version past its security window is a risk you take knowingly or not at all.
+Each version gets two years of active support (bug fixes) followed by two years of security fixes only. A version released in November 2025 is therefore active until late 2027 and patched until late 2029. Dates move with each release; [php.net/supported-versions](https://www.php.net/supported-versions) has the current table. Avoid running a version past its security window.
 
 ## Finding your project's version
 
-`php -v` prints the interpreter you run locally. `composer.json` declares what the project supports under `require.php` (`"php": "^8.3"`), and `config.platform.php` pins the version Composer resolves against, which is the one to trust when the two differ. Production may run something else again; `phpinfo()` or `php -v` on the server settles it.
+`php -v` prints the interpreter you run locally. `composer.json` declares what the project supports under `require.php` (`"php": "^8.3"`), and `config.platform.php` pins the version Composer resolves against, so trust that one when the two differ. Production may run another version; check with `phpinfo()` or `php -v` on the server.

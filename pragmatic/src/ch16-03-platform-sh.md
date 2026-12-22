@@ -1,6 +1,6 @@
-# Platform.sh ($): One Deploy Story for Several Frameworks
+# Platform.sh ($): One Deployment Setup for Several Frameworks
 
-Platform.sh sells framework-agnostic infrastructure as code: **one configuration format, whether the project underneath is Laravel, Symfony, WordPress, TYPO3 or something else.** An agency shipping across several of the stacks in this book learns one deployment platform instead of five.
+**With Platform.sh, you use one configuration format, whether your project uses Laravel, Symfony, WordPress, TYPO3 or something else.** This suits an agency that works with several of the stacks in this book.
 
 ```yaml
 # .platform.app.yaml
@@ -26,7 +26,7 @@ db:
 git push platform main
 ```
 
-Every push creates a full, isolated environment with its own database and its own storage, rather than deploying over a shared one. Previewing a feature branch as a running application becomes routine, not a special setup.
+Every push creates a full, isolated environment with its own database and its own storage. You can preview a feature branch as a running application without extra setup.
 
 ## Pricing
 
@@ -34,10 +34,10 @@ Platform.sh is a paid managed service, billed per project and environment, with 
 
 ## When to reach for this
 
-Agencies or teams running several projects across different PHP frameworks and CMSes, where one deployment workflow for all of them matters more than any single platform's framework-specific conveniences.
+Agencies or teams running several projects across different PHP frameworks and CMSes, who prefer one deployment workflow for all of them to the framework-specific features of other platforms.
 
 ## When it's the wrong fit
 
 A single project committed to one framework for the long term. A framework-native option like [Forge](ch16-01-laravel-forge-vapor.md) or [managed WordPress hosting](ch16-04-wordpress-managed-hosting.md) is simpler, and often cheaper, for that one case.
 
-> **Under the hood:** The per-branch environment model works because Platform.sh treats infrastructure as versioned configuration next to your code. It is the instinct behind a `composer.lock` file pinning dependency versions, extended to the database and the services a deployment needs.
+> **Under the hood:** The per-branch environment model works because Platform.sh treats infrastructure as versioned configuration next to your code. You pin the version of the database and other services there, as `composer.lock` does for your PHP dependencies.

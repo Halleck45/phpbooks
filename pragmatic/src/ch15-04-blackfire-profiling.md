@@ -1,6 +1,6 @@
-# Blackfire ($): Finding the Actual Bottleneck
+# Blackfire ($): Finding the Bottleneck
 
-Every fix in this chapter assumes you already know what is slow. Guess wrong and you lose more time than the fix would have cost: a cache in front of a query that was never the bottleneck fixes nothing. **Blackfire profiles a real request and shows where the time and memory went, function by function.**
+Before you apply any fix in this chapter, find out what is slow. If you add a cache in front of a query that was not the bottleneck, you gain nothing. **Blackfire profiles a real request and shows where the time and memory went, function by function.**
 
 ```bash
 composer require blackfire/php-sdk --dev
@@ -13,7 +13,7 @@ Or, for a live request, wrap it directly:
 blackfire curl https://example.com/checkout
 ```
 
-The profile is a call graph: which function called which, how long each took, how many times it ran. The usual culprits surface at once. An N+1 query loop. An external API called on every iteration when once would do. A template step that dominates the request despite looking trivial in the code.
+The profile is a call graph: which function called which, how long each took, how many times it ran. You can spot common problems in it: an N+1 query loop, an external API called on every iteration when once would do, or a template that takes most of the request time.
 
 ```php
 // what profiling often reveals: 200 queries where one would do
@@ -31,10 +31,10 @@ Blackfire has a free tier for individual use. Team collaboration and continuous 
 
 ## When to reach for this
 
-The moment a page or an endpoint is reported slow and the cause is not obvious from reading the code. Profile first, then fix. The other order wastes a cycle.
+When a page or an endpoint is slow and you cannot find the cause by reading the code.
 
 ## When it's the wrong fit
 
-A page nobody has complained about and no metric has flagged. Profiling tools are for measured problems, not for anxiety about hypothetical ones.
+A page nobody has complained about and no metric has flagged.
 
-> **Under the hood:** Blackfire is a PHP extension that hooks into the Zend Engine's function call mechanism and times every call transparently. That is why profiling adds measurable overhead, and why it runs against one request on demand rather than on all production traffic.
+> **Under the hood:** Blackfire is a PHP extension that hooks into the Zend Engine's function call mechanism and times every call transparently. This slows the request down, so you profile one request on demand and not all production traffic.

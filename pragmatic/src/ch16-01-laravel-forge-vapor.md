@@ -1,6 +1,6 @@
 # Laravel: Forge and Vapor ($)
 
-The Laravel team sells two deployment products, for two different ideas of what a server is.
+The Laravel team sells two deployment products.
 
 **Forge** provisions and manages a traditional server on your own AWS, DigitalOcean or Hetzner account, with no manual administration. It configures Nginx, PHP-FPM, a database, SSL certificates and queue workers, then gives you a dashboard to deploy, monitor and scale.
 
@@ -19,7 +19,7 @@ php artisan migrate --force
 php artisan queue:restart
 ```
 
-**Vapor** is a different model: serverless deployment onto AWS Lambda. There is no server to patch or scale. **The application runs only while it handles a request**, and scales on its own from zero to thousands of concurrent requests.
+**Vapor** deploys your application to AWS Lambda, so you have no server to patch or scale. **The application runs only while it handles a request**, and AWS adjusts the capacity to the traffic.
 
 ```bash
 composer require laravel/vapor-cli --dev
@@ -32,10 +32,10 @@ Both are subscriptions on top of the infrastructure they provision. Forge charge
 
 ## When to reach for each
 
-Forge for an app that benefits from a persistent server: background workers, WebSocket connections through [Reverb](ch07-01-laravel-reverb-livewire.md). Vapor for spiky or unpredictable traffic, where paying only for use, and never thinking about capacity, outweighs the constraints serverless imposes.
+Forge for an app that benefits from a persistent server: background workers, WebSocket connections through [Reverb](ch07-01-laravel-reverb-livewire.md). Vapor for spiky or unpredictable traffic, when you prefer to pay for use and can accept the constraints of serverless.
 
 ## When it's the wrong fit
 
-A team with infrastructure expertise and existing cloud tooling may prefer [managing deployment directly](ch16-02-cloud-hosting-aws-gcp-azure.md) to paying for Forge's convenience layer on top of it.
+A team with infrastructure expertise and existing cloud tooling may prefer [managing deployment directly](ch16-02-cloud-hosting-aws-gcp-azure.md) to paying for Forge.
 
-> **Under the hood:** Vapor's serverless model works because Laravel's request lifecycle was stateless from the start. Nothing assumes the same process handles the next request, which is the assumption Lambda's "cold start per invocation" model needs in order to work at all.
+> **Under the hood:** Vapor can run Laravel on Lambda because a PHP application does not expect the same process to handle the next request, and Lambda gives no guarantee about that either.

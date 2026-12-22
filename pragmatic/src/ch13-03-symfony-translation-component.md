@@ -1,6 +1,6 @@
 # Symfony: The Translation Component
 
-Everything else in this chapter translates content, what an editor wrote. **Symfony's Translation component solves a narrower problem: the application's own interface**, the labels, buttons and error messages that live in the code.
+The other pages of this chapter cover content written by editors. **With Symfony's Translation component, you translate the application's own interface**: the labels, buttons and error messages in the code.
 
 ```bash
 composer require symfony/translation
@@ -30,10 +30,10 @@ The active locale is set per request, from a URL prefix, a user preference or th
 
 ## When to reach for this
 
-Any Symfony application whose interface must speak several languages: labels, validation messages, email templates, navigation. For a Symfony app with international users this is standard practice, not an advanced feature.
+Any Symfony application whose interface must speak several languages: labels, validation messages, email templates, navigation.
 
 ## When it's the wrong fit
 
-Editorial content such as blog posts or product descriptions. That is the problem [TYPO3's multilingual content trees](ch13-01-typo3-multilingual-trees.md) or [WPML](ch13-02-wordpress-multisite-wpml.md) solve. This component has no concept of content, only of message keys.
+Editorial content such as blog posts or product descriptions. Use [TYPO3's multilingual content trees](ch13-01-typo3-multilingual-trees.md) or [WPML](ch13-02-wordpress-multisite-wpml.md) for that. This component only knows message keys.
 
-> **Under the hood:** Translation files are loaded once and cached as compiled PHP arrays in Symfony's cache directory, so looking up a translated string in production is an array lookup, not a file read or a database query, even with hundreds of keys across a dozen languages.
+> **Under the hood:** Translation files are loaded once and cached as compiled PHP arrays in Symfony's cache directory, so looking up a translated string in production is an array lookup, with no database query.

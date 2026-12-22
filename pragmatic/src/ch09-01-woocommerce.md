@@ -1,13 +1,13 @@
 # WooCommerce: E-Commerce on Top of WordPress
 
-When a WordPress site (see [Shipping a Content Site](ch03-01-wordpress-block-themes.md)) needs to sell things, WooCommerce is the default answer. **It adds a full store as a plugin, inside the admin your client already knows:** products, variations, cart, checkout, orders, coupons.
+When a WordPress site (see [Shipping a Content Site](ch03-01-wordpress-block-themes.md)) needs to sell things, start with WooCommerce. **It adds a full store as a plugin, inside the admin your client already knows:** products, variations, cart, checkout, orders, coupons.
 
 ```bash
 wp plugin install woocommerce --activate
 wp wc --version
 ```
 
-Products are a custom post type, so everything you know about managing WordPress content carries over:
+Products are a custom post type, so you manage them like other WordPress content, or from code:
 
 ```php
 $product = new WC_Product_Simple();
@@ -17,7 +17,7 @@ $product->set_stock_quantity(50);
 $product->save();
 ```
 
-Payments plug in through gateway extensions rather than custom integration code:
+For payments, you install a gateway extension:
 
 ```bash
 wp plugin install woocommerce-gateway-stripe --activate
@@ -40,6 +40,6 @@ A storefront on a site that is already WordPress, or a client whose need is clos
 
 ## When it's the wrong fit
 
-High transaction volume with custom checkout logic, where the WordPress architecture starts fighting both performance and customization. That is [Sylius](ch09-02-sylius.md) territory.
+High transaction volume with custom checkout logic, where WordPress would make both performance and customization harder. Use [Sylius](ch09-02-sylius.md) for that.
 
-> **Under the hood:** WooCommerce products live in the same `wp_posts` table as any other content, with product data (price, stock) in `wp_postmeta`. It is the "everything is a post" architecture from [Custom Post Types](ch05-04-wordpress-cpt-as-crud.md), stretched to model a whole catalog.
+> **Under the hood:** WooCommerce products live in the same `wp_posts` table as any other content, with product data (price, stock) in `wp_postmeta`. This is the same storage as for [Custom Post Types](ch05-04-wordpress-cpt-as-crud.md).

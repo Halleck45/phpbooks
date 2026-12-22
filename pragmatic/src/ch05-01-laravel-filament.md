@@ -1,6 +1,6 @@
 # Laravel: Filament in an Afternoon
 
-Point Filament at an Eloquent model and it builds the admin resource around it: a list with search and filters, a create form, an edit form, delete actions. **You configure a single PHP class; you do not write the screens.**
+From an Eloquent model, Filament generates an admin resource: a list with search and filters, a create form, an edit form, delete actions. **You configure one PHP class, and Filament renders the screens.**
 
 ```bash
 composer require filament/filament
@@ -8,7 +8,7 @@ php artisan filament:install --panels
 php artisan make:filament-resource Product --generate
 ```
 
-The last command inspects the `products` table and pre-fills a resource class. What is left is usually a short list of fields:
+The last command inspects the `products` table and pre-fills a resource class. You then adjust a short list of fields:
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -38,14 +38,14 @@ class ProductResource extends Resource
 }
 ```
 
-That is a searchable, sortable, paginated screen with validated create and edit forms. No HTML, no controller.
+You get a searchable, paginated screen with validated create and edit forms, without writing HTML or a controller.
 
 ## When to reach for this
 
-Any Laravel project that needs an internal admin screen and can live with what a schema-driven form and table express. That covers most back-office requests.
+Any Laravel project that needs an internal admin screen made of forms and tables, as most back offices are.
 
 ## When it's the wrong fit
 
-A customer-facing dashboard with a custom design. A generated panel fights that kind of design instead of speeding it up. Filament is built for internal tools, not product surfaces.
+A customer-facing dashboard with a custom design. You would spend your time working around the generated panel, which is designed for internal tools.
 
-> **Under the hood:** Filament's form and table builders are fluent, chainable PHP objects (`TextInput::make(...)->required()->numeric()`). Named arguments and first-class enums make that style pleasant to write: one method call configures behavior that used to need several array keys or config options.
+> **Under the hood:** Filament's form and table builders are fluent, chainable PHP objects (`TextInput::make(...)->required()->numeric()`). Each method call replaces an array key or a configuration option, and Filament also accepts enums and named arguments.

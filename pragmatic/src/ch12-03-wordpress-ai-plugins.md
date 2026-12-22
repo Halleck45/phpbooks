@@ -1,14 +1,14 @@
 # WordPress: AI Plugins and When to Call an API Instead
 
-**The fastest AI feature you will ever ship on WordPress is one you do not write.** Plugins already exist for the common requests: a writing assistant in the block editor, automatic alt text for images, an on-site chatbot trained on the site's own content.
+**On WordPress, look for a plugin first.** Plugins already exist for common requests: a writing assistant in the block editor, automatic alt text for images, an on-site chatbot that answers from the site's own content.
 
 ```bash
 wp plugin install ai-engine --activate
 ```
 
-Most of these plugins hold your own API key for a provider (OpenAI, Anthropic) and wrap it in a settings screen and an editor integration. They do not reinvent the model access.
+With most of these plugins, you enter your own API key for a provider (OpenAI, Anthropic) in a settings screen.
 
-For something no plugin covers, a small custom plugin can call the provider's API directly. WordPress's own HTTP API does the job in a few lines, no separate library:
+For something no plugin covers, a small custom plugin can call the provider's API directly. You can do it in a few lines with WordPress's own HTTP API:
 
 ```php
 add_action('save_post_product', function ($post_id) {
@@ -33,10 +33,10 @@ add_action('save_post_product', function ($post_id) {
 
 ## When to reach for this
 
-An existing plugin for the well-trodden requests, writing assistance or alt text. A small custom plugin with `wp_remote_post()` for anything specific to the site's own content model.
+An existing plugin for common requests such as writing assistance or alt text. A small custom plugin with `wp_remote_post()` for anything specific to the site's own content model.
 
 ## When it's the wrong fit
 
-A feature that is a full custom application (a recommendation engine, a multi-step AI workflow) wearing a thin WordPress skin. At that point [Prism](ch12-01-laravel-prism-llm-clients.md) or [Symfony's AI Bundle](ch12-02-symfony-ai-bundle.md) gives you far more structure than raw API calls hooked into WordPress actions.
+A feature that is a full custom application (a recommendation engine, a multi-step AI workflow). [Prism](ch12-01-laravel-prism-llm-clients.md) or [Symfony's AI Bundle](ch12-02-symfony-ai-bundle.md) gives you more structure than raw API calls hooked into WordPress actions.
 
 > **Under the hood:** `wp_remote_post()` is WordPress core's own HTTP client, built to work consistently across server environments (some hosts restrict which PHP HTTP functions are available), which is why WordPress code conventionally avoids calling `curl` or `file_get_contents()` directly for outbound requests.

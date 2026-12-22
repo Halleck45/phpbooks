@@ -23,11 +23,11 @@ array(3) {
 
 <img src="images/ch14-argv-slots.png" alt="The command line php phpgrep.php apple fruits.txt with each word after php landing in a numbered slot of the $argv array: the script name in slot 0, apple in slot 1, fruits.txt in slot 2" width="560">
 
-The first surprise, if you have never met `$argv`: `$argv[0]` is not your first argument. It is the name of the script itself. Everybody trips on this once. Your real arguments start at index `1`: here `$argv[1]` is the word to search for and `$argv[2]` the file to search in, and that is the whole interface phpgrep needs.
+`$argv[0]` is the name of the script. Your arguments start at index `1`: here `$argv[1]` is the word to search for and `$argv[2]` the file to search in.
 
-## Reading two arguments, badly
+## Reading two arguments
 
-The most direct way to grab them:
+Here is the simplest way to read them:
 
 ```php,norun
 <?php
@@ -39,13 +39,13 @@ $filename = $argv[2];
 echo "Searching for \"{$query}\" in \"{$filename}\"\n";
 ```
 
-Run it right, and it works. Now run it with one argument too few:
+It works with two arguments. Now run it with only one:
 
 ```console
 $ php phpgrep.php apple
 ```
 
-PHP prints a warning about the missing `$argv[2]`, treats it as `null`, and limps on with garbage input instead of stopping to say what went wrong. Tolerable while you are the only user. Not for a tool anyone else will ever run. Let's guard the door:
+PHP prints a warning about the missing `$argv[2]`, treats it as `null`, and continues. The user of your tool needs a clearer message, so check the number of arguments first:
 
 ```php
 <?php
@@ -62,11 +62,11 @@ $filename = $argv[2];
 echo "Searching for \"{$query}\" in \"{$filename}\"\n";
 ```
 
-**`exit(1)` stops the script on the spot and hands the number `1` to the shell as the exit code.** By Unix convention, `0` means "it worked" and anything else means "something went wrong". Every command you have ever chained with `&&`, every `$?` you have checked in a shell, relies on that convention. phpgrep honors it from its very first version.
+**`exit(1)` stops the script and gives the number `1` to the shell as the exit code.** By Unix convention, `0` means "it worked" and anything else means "something went wrong". The shell uses it when you chain commands with `&&`, for example.
 
-## Giving the arguments a home: `GrepOptions`
+## Grouping the arguments: `GrepOptions`
 
-Two loose variables are fine today. But this project is going to grow, and passing a pair of separate strings into every function you write gets unwieldy fast. Better to bundle them in a small class whose only job is to hold what this run of the program was asked to do:
+You will soon pass these two values to several functions, and add a third one. Put them in a small class that holds the options of the program:
 
 ```php
 <?php
@@ -99,7 +99,7 @@ $options = GrepOptions::fromArgv($argv);
 echo "Searching for \"{$options->query}\" in \"{$options->filename}\"\n";
 ```
 
-Two readonly properties, set once through constructor promotion, as in [Chapter 5](ch05-00-classes.md). **A `GrepOptions` cannot change after it is built**, which is exactly right for something that represents the user's request for the lifetime of one run. `fromArgv()` is a static factory: give it the raw `$argv` array, get back a fully formed `GrepOptions`. The question "how do we parse arguments" now has one answer, in one place.
+Two readonly properties, set once through constructor promotion, as in [Chapter 5](ch05-00-classes.md). **A `GrepOptions` cannot change after you create it.** `fromArgv()` is a static method that takes the `$argv` array and returns a `GrepOptions`, so the code that reads the arguments is in one place.
 
 Run it again to check that nothing changed from the outside:
 
@@ -107,5 +107,3 @@ Run it again to check that nothing changed from the outside:
 $ php phpgrep.php apple fruits.txt
 Searching for "apple" in "fruits.txt"
 ```
-
-Same behavior, better bones. That is the whole point of introducing the class this early: it costs almost nothing now, and it is the seam the rest of the chapter needs. The class will grow a third property soon enough. Its shape and its job stay the same.

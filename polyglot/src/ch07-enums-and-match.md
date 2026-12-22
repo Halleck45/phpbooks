@@ -1,6 +1,6 @@
 # Enums and match
 
-**A PHP enum is a class with a fixed set of instances, and `match` is the expression that picks one branch per instance.** Together they replace the class-constants-and-`switch` pattern that older PHP code is full of. If you know Java enums, you know most of this already; if you come from Python's `Enum` or from TypeScript's string literal unions, the shape will look familiar and the checks will be stricter.
+**A PHP enum is a class with a fixed set of instances, and `match` is the expression that picks one branch per instance.** In older PHP code you will find class constants and `switch` statements instead. PHP enums are close to Java's; if you come from Python's `Enum` or from TypeScript's string literal unions, expect stricter checks.
 
 ```php
 <?php
@@ -38,9 +38,9 @@ var_dump(Status::tryFrom('deleted'));   // NULL
 
 An enum (PHP 8.1) declares its `case`s and nothing else can be one. `Status::Draft` is an object, the only object of its kind, so **two references to the same case are the same object and `===` is the comparison to use**. Enums cannot be instantiated with `new`, cannot be extended, and cannot hold state: no properties, no per-instance data. What they can have is methods, constants, static methods, and interfaces to implement.
 
-The `: string` after the name makes this a backed enum: each case carries a scalar (`string` or `int`) reachable through `->value`. `from()` turns a scalar back into a case and throws a `ValueError` when nothing matches; `tryFrom()` returns `null` instead. That pair is how an enum crosses a boundary: a database column, a JSON field, a query string. A pure enum, declared without a backing type, has cases and no `->value`; use it when the choice never leaves your code.
+The `: string` after the name makes this a backed enum: each case carries a scalar (`string` or `int`) reachable through `->value`. `from()` turns a scalar back into a case and throws a `ValueError` when nothing matches; `tryFrom()` returns `null` instead. Use them when a value comes from a database column, a JSON field or a query string. A pure enum, declared without a backing type, has cases and no `->value`; use it when you never store or send the value.
 
-`cases()` returns every case in declaration order, which is what a dropdown or a validation rule wants:
+`cases()` returns every case in declaration order, for example to fill a dropdown or write a validation rule:
 
 ```php
 $allowed = array_map(fn (Status $s) => $s->value, Status::cases());
@@ -49,7 +49,7 @@ $allowed = array_map(fn (Status $s) => $s->value, Status::cases());
 
 Every case also has `->name` (`'Draft'`), useful for logging.
 
-Because `$this` inside an enum method is a case, behaviour that depends on the case belongs on the enum, not in `if` chains scattered across the code. `label()` and `canEdit()` above are the pattern: the enum knows what each of its cases means.
+Because `$this` inside an enum method is a case, you can put behaviour that depends on the case on the enum itself, as `label()` and `canEdit()` do above, so you do not repeat the same `if` chains across the code.
 
 Since PHP 8.2 enum cases are allowed in constant expressions, so they can be default parameter values, class constants, and attribute arguments: `public function __construct(private Status $status = Status::Draft)`.
 
@@ -57,7 +57,7 @@ Since PHP 8.2 enum cases are allowed in constant expressions, so they can be def
 
 ## match
 
-`match` (PHP 8.0) looks like `switch` and behaves like an expression in Rust or a `when` in Kotlin. The rules that follow are what set it apart.
+`match` (PHP 8.0) looks like `switch` and behaves like an expression in Rust or a `when` in Kotlin. It differs from `switch` in four ways.
 
 **It returns a value.** `$label = match ($status) { ... };` and `return match (...)` are the normal uses. There is no `break`, because there is no fallthrough: exactly one arm runs.
 
@@ -101,11 +101,11 @@ $size = match (true) {
 
 Each arm is compared with `===` against `true`, so each arm is a boolean expression. It reads better than a nested ternary and cannot fall through.
 
-`switch` still exists, with loose comparison, fallthrough, and `break`. You will meet it in older code. In new code, `match` is the right default, and `switch` is for the rare case where you actually want several labels to share a block of statements.
+`switch` still exists, with loose comparison, fallthrough, and `break`. You will meet it in older code. In new code, use `match` by default, and `switch` only when you want several labels to share a block of statements.
 
 ## Nulls and throws as expressions
 
-Two operators pair naturally with `match` and enums.
+Two operators are often used with `match` and enums.
 
 The nullsafe operator `?->` (PHP 8.0) short-circuits a chain when the left side is `null`: `$order?->customer?->email` is `null` if any link is `null`, instead of an error. Combined with `??` it gives a default in one line: `$email = $order?->customer?->email ?? 'nobody@example.org';`.
 
@@ -121,11 +121,11 @@ $handler = match ($status) {
 };
 ```
 
-The second example also shows the pattern for dispatching: a `match` that returns a callable, then `$handler($item)`.
+The second example also shows how to dispatch: the `match` returns a callable, and you then call `$handler($item)`.
 
 ## Persistence and behaviour in one place
 
-Here is the full shape, the way it appears in an application: a backed enum for storage, methods for behaviour, `match` where the branches live.
+Here is a complete example, as you could find it in an application: a backed enum for storage, methods for behaviour, and `match` for the branches.
 
 ```php
 <?php
@@ -178,16 +178,16 @@ echo $p->escalate()->name, PHP_EOL;     // High
 echo Priority::DEFAULT->value, PHP_EOL; // 2
 ```
 
-The integer goes in the database. The enum goes everywhere else. There is no `PRIORITY_HIGH = 3` constant to keep in sync with a lookup table of colours somewhere, because the case and its behaviour live in one file.
+Store the integer in the database and use the enum everywhere else. The colours are in the same file as the cases, so you do not have to keep a `PRIORITY_HIGH = 3` constant in sync with a lookup table elsewhere.
 
-Compared to the older pattern, class constants plus string flags plus a `switch`, an enum gives you a real type to put in a signature (`function assign(Priority $p)`), which the engine checks, and a closed set the analyser can reason about.
+With an enum you can also write a type in a signature (`function assign(Priority $p)`), which the engine checks, and the analyser knows every possible case.
 
 ## The trap
 
-Two habits from other languages, and from old PHP, cause the same bug.
+Two habits lead to comparisons that never match.
 
-Reaching for `switch`: it compares loosely, so `switch (Status::Draft)` with `case 'draft':` never matches (an enum is not equal to its value, under either comparison), and with a plain string subject a `case 0:` matches more than you expect.
+The first is using `switch`. It compares loosely, so `switch (Status::Draft)` with `case 'draft':` never matches (an enum is not equal to its value, under either comparison), and with a plain string subject a `case 0:` matches more than you expect.
 
-Comparing an enum to its backing value: `$status == 'published'` is always `false`. The enum is an object; the string is what it stores. Compare cases to cases (`$status === Status::Published`), or convert first (`$status->value === 'published'`).
+The second is comparing an enum to its backing value: `$status == 'published'` is always `false`, because the enum is an object that stores the string. Compare cases to cases (`$status === Status::Published`), or convert first (`$status->value === 'published'`).
 
-The next question a polyglot asks is what happens when something goes wrong. [Errors and Exceptions](ch08-errors-and-exceptions.md) covers a model that has both.
+`from()` and `match` both throw when they get a value they do not know, and [Errors and Exceptions](ch08-errors-and-exceptions.md) explains how to handle that.
