@@ -43,4 +43,4 @@ Any script or service that calls a third-party API and isn't already inside a fr
 
 Deep inside Laravel, `Http::get(...)` is Guzzle under a friendlier syntax. There is rarely a reason to bypass it and reach for raw Guzzle.
 
-> **Under the hood:** Guzzle and most PHP HTTP clients speak PSR-7 and PSR-18, standard interfaces for HTTP messages and clients. That is why Laravel's `Http` facade, Symfony's `HttpClient`, and Guzzle can hand requests and responses to each other without any of them knowing the others exist.
+> **Under the hood:** Guzzle and most PHP HTTP clients speak PSR-7 and PSR-18, standard interfaces for HTTP messages and clients.

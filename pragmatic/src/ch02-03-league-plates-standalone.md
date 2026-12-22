@@ -1,6 +1,6 @@
 # Templating Without a Framework: League/Plates
 
-The moment a script has to produce HTML instead of a JSON blob or a log line, `echo` statements mixed into the logic become unreadable fast. **Plates is a templating engine written in plain PHP: no new syntax**, just PHP files with layouts, sections, and automatic escaping, usable from any script.
+The moment a script has to produce HTML instead of a JSON blob or a log line, `echo` statements mixed into the logic become unreadable fast. **Plates is a templating engine written in plain PHP: no new syntax**, just PHP files with layouts, sections, and an escaping helper, usable from any script.
 
 ```bash
 composer require league/plates

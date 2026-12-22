@@ -100,4 +100,4 @@ echo $formatter('quarterly summary'), "\n"; // QUARTERLY SUMMARY
 
 <img src="images/ch20-static-closure.png" alt="Two closures leaving the same object: an ordinary one still tied to the object by a thread labeled $this, and a static one whose thread has been cut, drifting away on its own" width="560">
 
-A `static function` closure behaves exactly like an ordinary one, except that `$this` is unavailable inside it: trying to use it is a compile-time error, not a runtime surprise. A small guarantee, but a real one. It tells the reader, and PHP itself, that the formatter carries no hidden thread back to the `Report` that created it.
+A `static function` closure behaves exactly like an ordinary one, except that `$this` is unavailable inside it: PHP throws an error if you call a closure that tries to use it. A small guarantee, but a real one. It tells the reader, and PHP itself, that the formatter carries no hidden thread back to the `Report` that created it.

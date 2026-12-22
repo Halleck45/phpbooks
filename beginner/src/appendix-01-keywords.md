@@ -1,6 +1,6 @@
 # A - Keywords
 
-The following words are reserved by PHP. You can't use any of them as the name of a variable, function, class, constant, or namespace: the parser has already claimed them for something else.
+The following words are reserved by PHP. You can't use any of them as the name of a function, class, or constant: the parser has already claimed them for something else.
 
 ## Control flow
 

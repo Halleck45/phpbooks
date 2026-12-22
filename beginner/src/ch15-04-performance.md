@@ -45,7 +45,7 @@ generator         ~170 ms   peak memory:   2 MB
 
 <img src="images/ch15-three-ways.png" alt="Three runners on a track: the loop sprints ahead carrying a small cup, the array functions lag under two enormous sacks, and the generator carries a small cup but stops at every step to hand over one value" width="600">
 
-Take the exact numbers with a grain of salt: they shift with your PHP version, your hardware and whatever else is running. The *shape* of the result is what to trust. **The plain loop is the fastest and the leanest, full stop.** The array-function version is the slowest and by far the hungriest: `range()` builds a two-million-element array, then `array_map()` builds a second one to hold the squares, and both exist at once before `array_sum()` even starts. The generator lands in between on time, since pausing and resuming a function two million times has a real cost, but it matches the loop's flat memory use, because it never holds more than one value.
+Take the exact numbers with a grain of salt: they shift with your PHP version, your hardware and whatever else is running. The *shape* of the result is what to trust. **The plain loop is the fastest and the leanest, full stop.** The array-function version is slower and uses by far the most memory: `range()` builds a two-million-element array, then `array_map()` builds a second one to hold the squares, and both exist at once before `array_sum()` even starts. The generator is the slowest, since pausing and resuming a function two million times has a real cost, but it matches the loop's flat memory use, because it never holds more than one value.
 
 ## Reading that honestly
 

@@ -2,7 +2,7 @@
 
 ## Release cadence
 
-PHP ships a new minor version roughly once a year. Each version gets about two years of active support (new features, bug fixes, security patches) followed by roughly one more year of security-only support before it reaches end of life. After that, running it in production is running unpatched software, full stop.
+PHP ships a new minor version roughly once a year. Each version gets about two years of active support (bug fixes, security patches) followed by two more years of security-only support before it reaches end of life. After that, running it in production is running unpatched software, full stop.
 
 Check what you're running:
 

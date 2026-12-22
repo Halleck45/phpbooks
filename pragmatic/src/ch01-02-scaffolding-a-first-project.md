@@ -49,4 +49,4 @@ A running API skeleton with an interactive OpenAPI docs page, ready for the mome
 
 Not install time: they are all under a minute. Compare what is already decided for you when the install finishes. Laravel and Symfony hand you an empty application and a lot of freedom. WordPress hands you a working, editable site with nothing custom in it yet. API Platform hands you a fully documented, empty API. The one that feels closest to "done" for your brief is usually the one to keep building on.
 
-> **Under the hood:** All four are Composer projects: PHP's package manager resolves a dependency tree and generates an autoloader. WordPress is the outlier. It predates Composer's popularity and can run without it, though WordPress development today almost always uses Composer for plugins and dependencies too.
+> **Under the hood:** Laravel, Symfony and API Platform are Composer projects: PHP's package manager resolves a dependency tree and generates an autoloader. WordPress is the outlier. It predates Composer's popularity and can run without it, though WordPress development today almost always uses Composer for plugins and dependencies too.

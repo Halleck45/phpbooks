@@ -20,11 +20,11 @@ strlen(); // fatal error: too few arguments
 ```console
 $ php shutdown_demo.php
 Doing regular work.
-Cleaning up before the script ends.
 Fatal error: Uncaught ArgumentCountError: strlen() expects exactly 1 argument, 0 given...
+Cleaning up before the script ends.
 ```
 
-Look at the order in that output: the cleanup message comes before the fatal error. **The shutdown function runs at the true end of the request, whatever way the script got there**: after a normal return, after an uncaught exception, after most fatal errors. You register the callback once, near the top of your application (in real life, inside a framework's bootstrap code), and PHP promises to run it on the way out. It is the closest thing PHP has to "no matter what happens, run this last."
+Look at the order in that output: the cleanup message comes after the fatal error. **The shutdown function runs at the true end of the request, whatever way the script got there**: after a normal return, after an uncaught exception, after most fatal errors. You register the callback once, near the top of your application (in real life, inside a framework's bootstrap code), and PHP promises to run it on the way out. It is the closest thing PHP has to "no matter what happens, run this last."
 
 Try it: replace the `strlen();` line with `exit;`, then with `throw new RuntimeException('boom');`. The cleanup line shows up every time.
 

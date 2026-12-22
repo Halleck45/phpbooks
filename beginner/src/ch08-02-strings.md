@@ -92,4 +92,4 @@ $user = ['name' => 'Alice', 'age' => 30];
 echo "{$user['name']} is {$user['age']} years old.\n";
 ```
 
-Without the braces, `"$user['name']"` doesn't do what you'd expect: PHP would stop parsing the variable name at `$user` and print the rest literally. The braces remove the ambiguity, so make them your default the moment an interpolation is more than a single bare `$variable`.
+Without the braces, `"$user['name']"` is a syntax error, so make them your default the moment an interpolation is more than a single bare `$variable`.

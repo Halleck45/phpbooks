@@ -185,7 +185,7 @@ Plan for the work. A site still running PHP 5 today is running a version that st
 
 ## The rhythm of releases
 
-PHP now ships one minor version every November: 8.0 in 2020, 8.1 in 2021, and so on to 8.5 in 2025. Each version gets two years of active support and two more of security fixes; [php.net/supported-versions](https://www.php.net/supported-versions) has the dates. A yearly release means a yearly, small, deprecation list to read, and a codebase that never drifts far from current.
+PHP now ships one minor version a year, in November or early December: 8.0 in 2020, 8.1 in 2021, and so on to 8.5 in 2025. Each version gets two years of active support and two more of security fixes; [php.net/supported-versions](https://www.php.net/supported-versions) has the dates. A yearly release means a yearly, small, deprecation list to read, and a codebase that never drifts far from current.
 
 > Judge the language by its release notes, not by the codebase you are returning to. The codebase is a snapshot of when it was written. The language kept moving.
 

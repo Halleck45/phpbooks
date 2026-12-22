@@ -6,7 +6,7 @@
 
 PHP-FPM's process model is worker-based: a pool of processes, each one handling a single request at a time, none of them holding memory in common. Because no worker knows anything a sibling worker does not also have equal access to reconstruct, a load balancer can send any request to any worker, on any machine, with no coordination step. Doubling capacity is adding a second identical machine running a second identical worker pool, not redesigning how the first one shares state, because there was never any state to share in the first place. This is the specific property that makes stateless HTTP services, the majority of what PHP is used to build, straightforward to scale without the class of bugs that comes from two processes disagreeing about what they both think is true.
 
-[Who Runs PHP](ch03-who-runs-php.md) already covers the clearest primary-sourced demonstration of this at real scale: Wikimedia's MediaWiki, roughly 70 percent PHP by the project's own account, running across seven data centers on three continents, each one independently capable of serving a request because nothing about PHP's execution model requires them to coordinate with each other beyond what the caching and routing layers explicitly decide to share.
+[Who Runs PHP](ch03-who-runs-php.md) already covers the clearest primary-sourced demonstration of this at real scale: Wikimedia's MediaWiki, roughly 70 percent PHP by the project's own account, running across seven data centers on four continents, each one independently capable of serving a request because nothing about PHP's execution model requires them to coordinate with each other beyond what the caching and routing layers explicitly decide to share.
 
 <div class="chart">
 

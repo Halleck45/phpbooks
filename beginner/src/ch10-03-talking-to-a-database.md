@@ -28,7 +28,7 @@ $pdo->exec('
 
 The string `'sqlite:' . __DIR__ . '/guestbook.db'` is a DSN, a data source name: which driver to use, and where the database lives. The file is created the first time this runs, if it does not exist yet. `CREATE TABLE IF NOT EXISTS` is safe to leave in the script and run on every single request, since it does nothing once the table is there.
 
-The second line deserves a habit. **Set `PDO::ATTR_ERRMODE` to `PDO::ERRMODE_EXCEPTION` every time you open a connection.** Without it, PDO can fail an operation silently and hand you back `false`, exactly the kind of quiet failure [Chapter 9](ch09-00-error-handling.md) warned against. With it, a bad query throws a `PDOException`, catchable like any other.
+The second line deserves a habit. **Set `PDO::ATTR_ERRMODE` to `PDO::ERRMODE_EXCEPTION` every time you open a connection.** This has been the default since PHP 8.0. In older versions, PDO can fail an operation silently and hand you back `false`, exactly the kind of quiet failure [Chapter 9](ch09-00-error-handling.md) warned against. With it, a bad query throws a `PDOException`, catchable like any other.
 
 ## The wrong way to build a query
 

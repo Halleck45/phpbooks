@@ -12,7 +12,7 @@ A whole generation learned to program on that PHP, wrote a great deal of it, and
 
 ## What changed
 
-PHP 7 (2015) doubled performance and added scalar type declarations. PHP 8 (2020) added a real type system with union types, `match`, named arguments, attributes, enums, `readonly`, first-class callables and a JIT compiler. PHP 8.4 added property hooks and asymmetric visibility. PHP 8.5 added a pipe operator. The comparison rules were fixed, dynamic properties were deprecated, the old `mysql_*` functions were removed, and the interpreter now throws a `TypeError` where it used to guess.
+PHP 7 (2015) doubled performance and added scalar type declarations. The PHP 8 series (from 2020) added a real type system with union types, `match`, named arguments, attributes, enums, `readonly`, first-class callables and a JIT compiler. PHP 8.4 added property hooks and asymmetric visibility. PHP 8.5 added a pipe operator. The comparison rules were fixed, dynamic properties were deprecated, the old `mysql_*` functions were removed, and the interpreter now throws a `TypeError` where it used to guess.
 
 <img src="images/ch00-two-phps.png" alt="Two elephants side by side: on the left an old dusty one with patches, sitting on a pile of tangled spaghetti code; on the right a sleek modern one with a bow tie standing on neat labelled boxes" width="560">
 
