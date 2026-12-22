@@ -1,9 +1,9 @@
 # More About Composer and Packagist
 
-Since [Chapter 7](ch07-01-hello-composer.md), Composer has been doing one job for you: read `composer.json`, fetch the packages listed in it, and find your classes by name thanks to a PSR-4 line. That covers most of a working day. **It is not all Composer can do, though, and the rest becomes useful the day your project stops being "one package, one repository".**
+Since [Chapter 7](ch07-01-hello-composer.md), you have used Composer to install packages and to load your classes. **This chapter covers other features, which you will need for larger projects and for sharing your own packages.**
 
-The first two additions live in the `composer.json` you already have. A `"scripts"` section turns the commands you type all day into short Composer subcommands, and a second flavor of autoloading, `"files"`, takes care of the function files PSR-4 has no way to find.
+First, you add two sections to your `composer.json`: `"scripts"`, to give short names to the commands you use often, and `"files"`, to load files that contain functions.
 
-Then the view widens. Packagist is the public registry behind every `composer require`, and how a package gets there is not obvious. Spoiler: nobody uploads anything. Right after come path repositories, the mechanism for developing two local packages side by side before either is published, and the shape most PHP monorepos are built on.
+Then you see how to publish a package on Packagist, the public registry that Composer uses, and how to develop two packages side by side on your machine with path repositories.
 
-Two last stops sit slightly outside any single project: installing command-line tools once, globally, instead of one copy per project, and a short, honest look at the hooks Composer fires around its own lifecycle, with the door it leaves open for plugins.
+The last two sections cover installing command-line tools globally, and running your own commands when Composer installs or updates packages.

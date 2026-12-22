@@ -1,6 +1,6 @@
 # Variables, Constants, and Mutability
 
-In the guessing game, `$guess` held a different number on every turn of the loop, while `$secretNumber` kept the same one from start to finish. Same syntax, two different jobs. PHP gives you a way to say which of the two you mean.
+In the guessing game, `$guess` held a different number on every turn of the loop, while `$secretNumber` kept the same one from start to finish. You wrote both the same way. In PHP, you can also declare that a value must not change.
 
 ## Variables
 
@@ -16,11 +16,11 @@ $greeting = "Goodbye";
 echo $greeting;
 ```
 
-No `let`, no declaration step to forget. (There is a `var` keyword, a fossil from PHP 4 that only means something inside a class. You will not use it.) You assign, and from that line on the variable exists, exactly as `$guess` did in the game: no announcement, just a box and a value in it.
+You do not declare a variable first: it exists from the line where you assign it, as `$guess` did in the game. (There is a `var` keyword, left over from PHP 4, that only means something inside a class. You will not use it.)
 
-The second assignment changes what the box holds, and it needs no special permission. **Every PHP variable is mutable by default.** Reassigning is just assignment, again. If you come from a language where mutability is something you opt into, this is the opposite default: PHP treats change as the normal case, and immutability as something you build on purpose, usually with objects.
+The second assignment changes what the box holds. **Every PHP variable is mutable**, which means you can change its value at any time. In some other languages, you have to ask for that explicitly.
 
-Try it: in the game, add `$secretNumber = 42;` right below the `random_int()` line. Nothing objects, and you now own a game you win on the first guess.
+Try it: in the game, add `$secretNumber = 42;` right below the `random_int()` line. PHP accepts it, and you can now win on the first guess.
 
 ## Naming
 
@@ -33,11 +33,11 @@ $userName = "damien";
 $total_price = 42.50; // valid, but not idiomatic PHP
 ```
 
-Both lines work. Only the first is what you will see in modern PHP code and in the coding standard most projects follow, PSR-12. **PHP's ecosystem cares more about consistency within a codebase than about any one style being right**, but `camelCase` for variables is about as close to universal as a PHP convention gets.
+Both lines work. Most PHP projects use the first style for variables. **Whichever style a project uses, follow it everywhere in that project.**
 
 ## Constants
 
-`$secretNumber` never changed during a game, but nothing stopped it: one stray assignment inside the loop, and the game would break without a word. For a value that must not change while the program runs (a configuration setting, a mathematical constant, the base URL of an API), PHP has something better than a variable you promise not to touch:
+`$secretNumber` never changed during a game, but with one assignment inside the loop by mistake, you would have broken the game without any error message. For a value that must not change while the program runs (a configuration setting, a mathematical constant, the base URL of an API), use a constant:
 
 ```php
 <?php
@@ -51,12 +51,10 @@ echo APP_NAME;
 
 <img src="images/ch03-variable-vs-constant.png" alt="A cardboard box with a paper label that can be peeled off and swapped, next to a stone with a name carved into it: the variable can change, the constant cannot" width="520">
 
-**A constant has no `$`, and that is the point.** Anywhere in a file, you can tell at a glance that `MAX_RETRIES` will not change under you, while `$maxRetries` is fair game for anyone downstream.
+**A constant has no `$`.** When you read `MAX_RETRIES` anywhere in a file, you know that its value cannot change, while `$maxRetries` could have been modified.
 
-Two ways to write one, and both are common in the wild. `define()` is a function call, evaluated while the program runs, and it works anywhere. `const` is a language construct, resolved before the program runs, and (this is the part that trips people up) it is only allowed at the top level of a file or inside a class, never in an `if` block or a function body. Outside a class, prefer `const`: it is slightly faster and reads more like what it is.
+There are two ways to write one, and you will see both. `define()` is a function call, evaluated while the program runs, and it works anywhere. `const` is a language construct, resolved before the program runs, and it is only allowed at the top level of a file or inside a class, never in an `if` block or a function body. Outside a class, prefer `const`: it is easier to read.
 
-> A variable is a box with a label you can peel off. A constant is a name carved in stone.
+## Mutability with arrays and objects
 
-## Mutability, and what PHP actually does about it
-
-If you have read about languages that make a big deal of ownership or borrowing, you may expect PHP's story to be more complicated than "just assign to it." At this level, it is not. PHP does have its own, much gentler idea of who owns a piece of data, and it shows up once you pass arrays and objects into functions instead of printing strings. That is the subject of [Chapter 4](ch04-00-variables-and-references.md).
+When you pass arrays and objects to functions, you also need to know whether the function can change your data. That is the subject of [Chapter 4](ch04-00-variables-and-references.md).

@@ -1,6 +1,6 @@
 # TYPO3: The Built-In Caching Framework
 
-TYPO3's caching framework deserves a look even outside a TYPO3 project, because **it treats caching as a layered problem rather than an on/off switch.** Page output, individual content elements, database query results and configuration each get their own cache, with their own invalidation rules.
+**TYPO3 has separate caches for page output, content elements, database query results and configuration**, each with its own invalidation rules.
 
 ```php
 # config/system/settings.php
@@ -10,23 +10,23 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations']['pages'] = 
 ];
 ```
 
-Editors never manage invalidation. When content changes, TYPO3 clears the caches that depend on it and nothing else, instead of a blunt "clear everything" after every edit:
+Editors do not have to clear caches. When content changes, TYPO3 only clears the caches that depend on it. You can do the same from code:
 
 ```php
 $cacheManager = GeneralUtility::makeInstance(CacheManager::class);
 $cacheManager->getCache('pages')->flushByTag('pageId_' . $pageId);
 ```
 
-Tag-based invalidation is what makes aggressive caching safe on a large site. A typo fix on one page does not force every other page to be regenerated.
+With tags, fixing a typo on one page does not force TYPO3 to regenerate all the others.
 
-For high-traffic sites, TYPO3 adds a reverse proxy cache in front of all this, typically Varnish. An anonymous visitor asking for an unchanged page gets it fully rendered, without PHP running at all.
+For high-traffic sites, you can add a reverse proxy cache in front, typically Varnish. An anonymous visitor asking for an unchanged page gets it fully rendered, without PHP running at all.
 
 ## When to reach for this
 
-Large TYPO3 sites under load, where page generation adds up across thousands of pages and content changes often enough that clearing the whole cache would defeat the purpose.
+Large TYPO3 sites under load, with thousands of pages and content that changes too often to clear the whole cache each time.
 
 ## When it's the wrong fit
 
-A low-traffic site where the default caching is already fast enough. Tuning lifetimes and tags for a site nobody is straining solves a problem that does not exist yet.
+A low-traffic site where the default caching is already fast enough.
 
-> **Under the hood:** Tag-based invalidation associates each cached item with one or more tags (a page ID, a content type) at write time. Flushing "everything tagged `pageId_42`" is then a targeted operation, not a full wipe. Most well-designed caching systems, PHP or otherwise, rest on the same principle.
+> **Under the hood:** Tag-based invalidation associates each cached item with one or more tags (a page ID, a content type) at write time. TYPO3 can then flush everything tagged `pageId_42` and keep the rest.

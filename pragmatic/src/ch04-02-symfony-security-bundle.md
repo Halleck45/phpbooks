@@ -1,6 +1,6 @@
 # Symfony: The Security Bundle
 
-Symfony's approach to authentication is configuration first. **You describe in YAML how users are loaded, how passwords are checked, and which routes need which role, and the framework enforces it on every request.** You never write the enforcement logic yourself.
+**With Symfony, you describe in YAML how users are loaded, how passwords are checked, and which routes need which role, and the framework enforces it on every request.**
 
 ```bash
 composer require symfony/security-bundle
@@ -43,7 +43,7 @@ php bin/console make:migration
 php bin/console doctrine:migrations:migrate
 ```
 
-Inside a controller, checking a permission is one line, not a manual session check:
+Inside a controller, you check a permission with one attribute:
 
 ```php
 class AdminController extends AbstractController
@@ -58,10 +58,10 @@ class AdminController extends AbstractController
 
 ## When to reach for this
 
-Any Symfony application, with no real exception. The Security Bundle is the standard, audited path. Hand-rolling session authentication next to it would only bring back bugs it already fixed.
+Any Symfony application. If you write your own session authentication next to the Security Bundle, you risk introducing bugs that its maintainers have already fixed.
 
 ## When it's the wrong fit
 
-An API-only Symfony app that authenticates with tokens instead of sessions still uses the Security Bundle, with a different authenticator (an API token authenticator instead of `form_login`). Less a wrong fit than a different configuration of the same component.
+I know of no Symfony application where you should avoid it. For an API-only app that authenticates with tokens instead of sessions, keep the Security Bundle and configure a different authenticator (an API token authenticator instead of `form_login`).
 
-> **Under the hood:** `#[IsGranted]` is a PHP 8 attribute, metadata attached to the method and read by Symfony at runtime through reflection. The same mechanism, attributes plus reflection, lets a single class drive routing, validation, and serialization elsewhere in the framework without repetitive configuration files.
+> **Under the hood:** `#[IsGranted]` is a PHP 8 attribute, metadata attached to the method and read by Symfony at runtime through reflection. Elsewhere in the framework, you also use attributes for routing, validation, and serialization, instead of separate configuration files.

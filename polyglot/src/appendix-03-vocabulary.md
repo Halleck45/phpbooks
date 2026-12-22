@@ -1,6 +1,6 @@
 # C - Vocabulary
 
-The words that come up in PHP conversations and rarely anywhere else. One or two sentences each.
+The words you will hear mostly from PHP developers, each defined in one or two sentences.
 
 **SAPI.** Server API: the layer that connects the interpreter to whatever runs it. The command line, PHP-FPM, `mod_php` and the embedded runtimes are all SAPIs over the same engine.
 
@@ -12,7 +12,7 @@ The words that come up in PHP conversations and rarely anywhere else. One or two
 
 **mod_php.** The Apache module that embeds PHP in the web server process itself. Older than FPM and still around.
 
-**OPcache.** The bytecode cache. Compiled files stay in shared memory so the next request skips parsing. On in every serious setup.
+**OPcache.** The bytecode cache. Compiled files stay in shared memory so the next request skips parsing. Enable it on every production server.
 
 **JIT.** Just-in-time compilation of hot code to machine code, inside OPcache, since 8.0. Helps CPU-bound scripts; changes little for typical web traffic.
 
@@ -56,7 +56,7 @@ The words that come up in PHP conversations and rarely anywhere else. One or two
 
 **Superglobal.** A built-in array visible in every scope: `$_GET`, `$_POST`, `$_SERVER`, `$_COOKIE`, `$_FILES`, `$_SESSION`, `$_ENV`.
 
-**Docblock.** A `/** ... */` comment above a symbol, carrying `@param` and `@return` annotations that editors and static analysers read. Where generics live.
+**Docblock.** A `/** ... */` comment above a symbol, carrying `@param` and `@return` annotations that editors and static analysers read. Developers also write generic types there.
 
 **Attribute.** Structured metadata attached to a class, method, property or parameter with `#[...]`, read through reflection. What annotations were in Java.
 

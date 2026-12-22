@@ -1,6 +1,6 @@
 # Shipping User Accounts
 
-Sign-up, login, "forgot password," and knowing who is looking at the screen right now: nearly every application needs this, and almost none should write it from scratch. **Password hashing, sessions, and the dozen small security details around them are code you want to inherit from a well-maintained package**, not reinvent under a deadline. Timing attacks, session fixation, and rate limiting have all been solved before you started.
+Sign-up, login, "forgot password," and knowing who is looking at the screen right now: you will need these in nearly every application, and you should almost never write them yourself. **For password hashing, sessions, and the security details around them, use a well-maintained package.** Its maintainers have already dealt with timing attacks, session fixation, and rate limiting.
 
 <img src="images/ch04-front-desk.png" alt="A reception desk where a small elephant in a cap checks the badge of the first person in a short queue. Behind the desk, a rack of keys and a door marked with a padlock" width="560">
 

@@ -1,16 +1,16 @@
 # The Runtime
 
-**PHP executes one request per process or thread, on the Zend Engine, shared-nothing by default: nothing your code puts in memory survives past the response it just sent, unless you explicitly change the serving model to keep the application booted.** That single sentence is the answer to most of the runtime questions an evaluator brings to this book, and it deserves a pause before you read anything else in this chapter, because almost everything else PHP does or does not do well is a consequence of it.
+**PHP executes one request per process or thread, on the Zend Engine, and by default it keeps nothing in memory between two requests.** This is called a shared-nothing model. Several other chapters refer to it, because it affects performance, scaling, and the kinds of applications you can build.
 
-Shared-nothing execution means a request boots the application, runs your code, and tears the whole thing down, every time. A variable you set, a database connection you opened, a cache you warmed in memory: none of it is there for the next request, which gets its own clean boot. This is not an accident of a slow language catching up; it is the model PHP was built around from the start, and it buys you a specific, valuable property. A memory leak in one request cannot accumulate across a thousand requests, because there is no shared memory for it to accumulate in. A crash in one request cannot corrupt the state the next request depends on, because there is no shared state. The cost is the one you would expect: nothing is warm. Every request that needs a database connection opens one; every request that needs the application's routes and configuration loaded rebuilds them, unless something below the language itself is caching the result.
+For every request, PHP starts the application, runs your code, and discards everything: variables, database connections, and data cached in memory. The advantage is isolation. If your code leaks memory during one request, the leak does not accumulate over a thousand requests, and if a request crashes, it does not corrupt the data of the next one. The disadvantage is the repeated work: each request opens its own database connection, and loads the routes and configuration again, unless you cache them.
 
-That something is `opcache`. PHP source code is compiled to bytecode before it runs, and by default that compilation happens again on every single request, from scratch. Opcache, bundled with PHP since version 5.5, caches the compiled bytecode in shared memory so the next request skips recompilation. Stated precisely, rather than the way it usually gets described: opcache is a `zend_extension`, and it has to be loaded in `php.ini` to do anything. Most distribution packagers turn it on by default, but PHP itself does not, and "PHP is fast because it caches bytecode" is only true of a specific, checkable configuration, not of the language as installed.
+PHP also compiles source code to bytecode before running it, and without a cache it does so on every request. With opcache, included in PHP since version 5.5, the bytecode stays in shared memory and the next requests skip the compilation. Opcache is a `zend_extension`, which has to be loaded in `php.ini`. Most Linux distributions enable it in their packages, but it is not enabled by PHP itself, so check it on your own servers.
 
 <img src="images/ch02-runtime.png" alt="A hotel corridor with three identical rooms: a guest with an envelope settles into the first, an elephant in a housekeeping apron strips and cleans the second, and the third is made up and empty, waiting." width="560">
 
-## What the type system actually enforces
+## Type declarations
 
-The type declarations added since PHP 7 are not decoration. A file that opts in enforces its contracts at the engine level, not just in a linter:
+In PHP, you can declare the type of a parameter or a return value, and the engine checks it when the code runs:
 
 ```php
 <?php
@@ -25,17 +25,17 @@ function total(float ...$prices): float
 total(9.99, "4.50"); // TypeError: total(): Argument #2 must be of type float, string given
 ```
 
-Without `declare(strict_types=1)`, PHP would coerce a numeric string into a float and run anyway. With it, the mismatch is a `TypeError` at the point it occurs, not a silent corruption three functions downstream. This is the concrete, checkable version of the claim in [The Reputation](ch01-introduction.md) that the type system changed: it is opt-in per file, and it is real once you opt in.
+Without `declare(strict_types=1)`, PHP would convert the numeric string `"4.50"` to a float and continue. With it, you get a `TypeError` on the line that passes the wrong type. You have to add this declaration to each file, so when you evaluate a codebase, check whether its authors did.
 
-## Serving models: how "shared-nothing" gets bent
+## Serving models
 
-Three serving approaches, alphabetically, cover most of how PHP applications run in production today: FrankenPHP, PHP-FPM behind a web server, and RoadRunner. PHP-FPM is the traditional model: a pool of worker processes, each one handling one request at a time, each one restarted periodically, none of them keeping application state between requests. It is the purest expression of shared-nothing, and it is still the default most hosting environments assume.
+There are three common ways to serve a PHP application, in alphabetical order: FrankenPHP, PHP-FPM behind a web server, and RoadRunner. PHP-FPM is the traditional one, and the default in most hosting environments. It manages a pool of worker processes, each handling one request at a time, and keeps no application state between requests.
 
-FrankenPHP and RoadRunner both offer a "worker mode" that bends the shared-nothing default on purpose: the application boots once and stays in memory, handling many requests in sequence without a full reboot between them. FrankenPHP's own documentation describes this plainly, including the trade-off it introduces: PHP's superglobals (`$_GET`, `$_POST`, `$_COOKIE`, `$_FILES`, `$_SERVER`, `$_REQUEST`) are reset automatically between requests, so a worker does not leak one visitor's form data into the next visitor's request, but `$_ENV` is not reset, and anything your own code deliberately stores outside a superglobal will persist unless you clear it yourself. The documentation is candid about why that matters: in its words, PHP "was not originally designed for long-running processes," and the standard mitigation is a periodic worker restart to bound the memory a long-lived process can quietly accumulate. RoadRunner takes a related approach from a different direction, as a Go-based application server managing a pool of long-lived PHP workers that persist across requests rather than being torn down after each one.
+With FrankenPHP and RoadRunner, you can also use a "worker mode", where the application starts once, stays in memory, and handles many requests one after the other. In FrankenPHP, most superglobals (`$_GET`, `$_POST`, `$_COOKIE`, `$_FILES`, `$_SERVER`, `$_REQUEST`) are reset between requests, so one visitor's form data does not appear in the next visitor's request. `$_ENV` is not reset, and neither is anything your own code keeps in memory. The authors of FrankenPHP write in their documentation that PHP "was not originally designed for long-running processes", and recommend restarting the workers periodically to limit memory growth. RoadRunner is an application server written in Go that manages a pool of long-lived PHP workers.
 
-## The JIT: a real feature, a narrow benefit
+## The JIT compiler
 
-PHP 8.0 added a Just-In-Time compiler, and the RFC that introduced it is unusually direct about what it does and does not help. The compiler translates hot code paths to machine code at runtime, which helps CPU-bound, numeric work substantially. It does comparatively little for a typical web request, because a typical request's time is spent waiting on a database or the network, not executing arithmetic, and the RFC ships its own benchmark showing exactly that gap on a realistic workload.
+PHP 8.0 added a Just-In-Time compiler, which translates frequently used code to machine code while the program runs. This helps with numeric computation. It helps much less with a typical web request, where PHP spends most of its time waiting for a database or the network. The authors of the RFC that introduced it published a benchmark of a WordPress request:
 
 <div class="chart">
 
@@ -43,13 +43,15 @@ PHP 8.0 added a Just-In-Time compiler, and the RFC that introduced it is unusual
 
 </div>
 
-Three hundred and twenty-six requests per second with the JIT enabled, compared to three hundred and fifteen without it, on a WordPress request. That is a real, measured, single-digit-percent difference on the workload most PHP installations actually run, and it comes from the RFC that shipped the feature, not from a critic. The JIT is not nothing: it is the reason the numeric-code comparisons in [Performance](ch04-performance.md) look the way they do. It is just not the reason a web application built on PHP gets faster.
+They measured 326 requests per second with the JIT and 315 without it, a difference of about 3 percent. If you run a web application, do not expect the JIT to make it noticeably faster. In [Performance](ch04-performance.md), I cover the numeric tasks where it matters more.
 
 ## Concurrency without threads
 
-Four options, in the order this book will keep using, cover how PHP code achieves concurrency inside a single process: AMPHP, ReactPHP, Swoole (or OpenSwoole), and, as a language feature rather than a library, Fibers. AMPHP is a set of libraries built around the same event-loop model as the other two, aimed at the same class of I/O-bound concurrency problem: many things waiting at once, handled by one process that never blocks entirely on any single one of them. ReactPHP describes itself, in its own documentation, as a low-level, event-loop-based library aimed at servers and clients that need to hold open many concurrent connections. Swoole describes itself as an event-driven, coroutine-based networking engine written in C for PHP that converts PHP's normally blocking I/O calls into non-blocking calls under its own scheduler. Fibers, added in PHP 8.1, are cooperative: a fiber suspends and resumes itself via `Fiber::suspend()` and `Fiber::resume()`, and only one fiber's code runs at any instant. All of this is concurrency, the ability to have many logical tasks in flight and switch between them while one waits on I/O. None of it is parallelism, the ability to have two tasks actually executing at the same instant on two CPU cores.
+By default, a PHP process waits while it reads from a database or the network. To handle several such tasks in one process, there are four options. AMPHP is a set of libraries built around an event loop: while one task waits, the process works on another. ReactPHP is, in the words of its documentation, a low-level, event-loop-based library, for servers and clients with many open connections. Swoole (or OpenSwoole) is an extension written in C that turns PHP's blocking I/O calls into non-blocking ones. Fibers, part of the language since PHP 8.1, are functions that you can pause with `Fiber::suspend()` and continue with `Fiber::resume()`.
 
-> **The limit.** PHP has no native multithreading in userland. The `parallel` and `pthreads` PECL extensions exist and give real OS-thread parallelism, but they are third-party, narrowly adopted, and worth naming honestly as "exists, but niche," not folded silently into the concurrency story above and not omitted from it either. If your workload needs two CPU-bound tasks running at the same literal instant inside one process, nothing in this chapter's list does that, and [Where PHP Is the Wrong Choice](ch09-wrong-choice.md) is where that limit gets its full treatment.
+With all four, PHP switches between tasks and runs the code of only one at a time. This is concurrency. It is different from parallelism, where two tasks run at the same instant on two CPU cores.
+
+> **The limit.** You cannot use threads in PHP without a third-party extension. The `parallel` and `pthreads` PECL extensions exist, but few projects use them. If you need two CPU-bound tasks to run at the same instant inside one process, none of the four options above will do it. I come back to this in [Where PHP Is the Wrong Choice](ch09-wrong-choice.md).
 
 **What to verify yourself.** On any machine with PHP installed, run:
 
@@ -58,6 +60,6 @@ php -v
 php -i | grep -i opcache
 ```
 
-The first line tells you which PHP version and, usually, which SAPI (FPM, CLI, or something else) you are looking at. The second tells you whether opcache is actually loaded on that specific install, not whether it theoretically could be: a hosting environment's marketing page is not evidence; a grep of your own `phpinfo()` output is.
+With the first command, you see the PHP version and usually the SAPI (FPM, CLI, or another one). With the second, you see whether opcache is loaded on that machine. The command line and the web server can use different `php.ini` files, so also check the output of `phpinfo()` on a web page.
 
-The runtime model in this chapter, shared-nothing by default, bendable by specific serving layers, concurrent but not parallel, is the fact everything downstream in this book is built on. The next question is not how PHP executes a single request, but who is actually running it, at what scale, and on what evidence, which is where [Who Runs PHP](ch03-who-runs-php.md) picks up.
+[Who Runs PHP](ch03-who-runs-php.md) covers who uses PHP in production, and at what scale.

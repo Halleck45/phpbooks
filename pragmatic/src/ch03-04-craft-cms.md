@@ -1,6 +1,6 @@
 # Craft CMS ($): A Licensed CMS Built for Editorial Control
 
-Craft starts from a different assumption than WordPress: there is no default content model at all. **Every project defines its own fields, entry types, and structure from scratch**, with Craft's editor as the visual layer. The first hour is slower than with WordPress. The following year is faster, for clients whose content does not fit a generic "post."
+Unlike WordPress, Craft has no default content model. **Every project defines its own fields, entry types, and structure from scratch**, with Craft's editor as the visual layer. You will spend more time at the start than with WordPress, and less afterward if the client's content does not fit a generic "post."
 
 ```bash
 composer create-project craftcms/craft my-site
@@ -29,10 +29,10 @@ Craft's core is source-available: you can read and modify the code. Running it c
 
 ## When to reach for this
 
-Agencies building custom, editorial-heavy sites for clients with specific content needs and a budget for licensing, who would rather have a content model that fits them than one stretched to fit.
+Agencies building custom, editorial-heavy sites for clients with specific content needs and a budget for licensing.
 
 ## When it's the wrong fit
 
-A tight budget, a generic blog-shaped brief, or a client who wants WordPress's plugin marketplace. Craft's plugin ecosystem is real but far smaller.
+A tight budget, a generic blog-shaped brief, or a client who wants WordPress's plugin marketplace. Craft's plugin ecosystem is far smaller.
 
-> **Under the hood:** Craft's flexible field system sits on a fairly conventional relational schema. PHP's dynamic property access and Craft's own query builder make wildly different content structures feel like first-class, typed data in Twig templates rather than loosely typed arrays.
+> **Under the hood:** Craft's flexible field system sits on a fairly conventional relational schema. Thanks to PHP's dynamic property access and Craft's own query builder, you read any content structure in Twig templates as object properties.

@@ -1,16 +1,16 @@
 # Implementing a Classic OOP Design Pattern
 
-A design pattern is a name for a shape of code that shows up so often, across so many different problems, that people learned to recognize it on sight. **You have been building one for three sections without naming it.** The `PaymentMethod` family is most of the Strategy pattern, one of the most common in all of object-oriented programming. This section finishes it.
+A design pattern is a common way to organize code for a given problem, with a name that developers know. **With your `PaymentMethod` classes, you have already written most of the Strategy pattern.** This section adds the rest.
 
 ## The idea
 
-Take a behavior that can vary: *how* a payment is charged, *how* a list is sorted, *how* a price is discounted. Pull it out behind an interface. Hand it to a class that uses the behavior without knowing which version it received. That last step is the polymorphism from [earlier in this chapter](ch17-01-inheritance-and-polymorphism.md). **Strategy adds one piece, the context: a class whose whole job is to hold a strategy, delegate to it, and let it be swapped, even after the context exists.**
+Suppose you can do something in several ways: charge a payment, sort a list, or calculate a discount. You declare an interface for it, and write one class for each way, called a strategy. Thanks to the polymorphism from [earlier in this chapter](ch17-01-inheritance-and-polymorphism.md), you can use any of them in the same place. **You then write one more class, called the context, which holds a strategy and calls it.** You can replace the strategy at any time.
 
 <img src="images/ch17-strategy-socket.png" alt="A Checkout device with a single socket shaped for a PaymentMethod, and two plugs of that shape, CreditCard and PayPal, being swapped in and out" width="560">
 
 ## Building it
 
-An interface this time, not an abstract class. There is no shared code worth forcing on every payment method, only a contract, and that is exactly the case [the previous section](ch17-02-abstract-classes.md) said an interface fits best:
+Here, `PaymentMethod` is an interface, because the payment methods do not share any code (see [the previous section](ch17-02-abstract-classes.md)):
 
 ```php
 <?php
@@ -46,7 +46,7 @@ final class PayPal implements PaymentMethod
 }
 ```
 
-Nothing new here: the same two classes as earlier in the chapter, implementing an interface instead of extending a base. Now the context:
+These are the same two classes as earlier in the chapter, with an interface instead of a parent class. Now the context:
 
 ```php
 <?php
@@ -70,9 +70,9 @@ final class Checkout
 }
 ```
 
-`Checkout` holds a `PaymentMethod`, any `PaymentMethod`, and `complete()` hands the work to whichever one it is holding. Notice what is missing. **There is no `if` asking "are you a card or a PayPal account?"** That absence is the tell of Strategy done right: the context calls `charge()` and trusts the interface.
+`Checkout` holds a `PaymentMethod`, and `complete()` calls its `charge()` method. **You do not need an `if` to check whether it is a card or a PayPal account.**
 
-## Using it and swapping strategies at runtime
+## Changing the strategy
 
 ```php
 <?php
@@ -89,10 +89,8 @@ Charged $42.00 to card ending 4242.
 Charged $19.99 via PayPal account damien@example.com.
 ```
 
-Same `$checkout` object, same `complete()` call, two different outcomes, because `setPaymentMethod()` swapped the strategy in between. Picture the alternative: an `if ($type === 'credit_card')` inside `Checkout`, growing a new branch with every payment method the product adds. With Strategy, next quarter's bank transfer is one new class that implements `PaymentMethod`, and `Checkout` does not change. It already works, for the same reason `processPayment()` worked earlier in the chapter: it was written against the interface, never against a particular class.
+You call `complete()` twice on the same object, and change the payment method in between with `setPaymentMethod()`. Without this pattern, you would write `if ($type === 'credit_card')` inside `Checkout`, and add a branch for each new payment method. With it, you write one new class, and `Checkout` does not change.
 
-Try it: write `BankTransfer`, pass it to `setPaymentMethod()`, and complete a third payment. Count the lines you changed in `Checkout`.
+Try it: write `BankTransfer`, pass it to `setPaymentMethod()`, and complete a third payment. You do not have to change `Checkout`.
 
-That is the entire pattern. An interface describing a swappable behavior, classes implementing it, and a context that delegates to whichever one it holds. No new syntax, no library, nothing specific to PHP: the interfaces and polymorphism you already had, arranged on purpose to solve a recognizable problem. Once you have built one this way, you will start seeing the same shape everywhere, under other names, in code you did not write.
-
-> A strategy is a behavior you can unplug and replace. The context is the socket.
+The Strategy pattern has these three parts: an interface, the classes that implement it, and a context that uses one of them. You will find it in many libraries, sometimes under other names.

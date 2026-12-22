@@ -1,6 +1,6 @@
 # Laravel: Reverb and Livewire Without Writing JavaScript
 
-Reverb is Laravel's own WebSocket server, self-hosted and free. **It slots into Laravel's existing broadcasting system, so a third-party service becomes optional.**
+Reverb is Laravel's own WebSocket server, self-hosted and free. **It works with Laravel's existing broadcasting system, so you do not need a third-party service.**
 
 ```bash
 composer require laravel/reverb
@@ -52,6 +52,6 @@ A Laravel project that wants notifications, live status updates, or simple chat 
 
 ## When it's the wrong fit
 
-A JavaScript-heavy front end (a canvas editor, a complex single-page app), where Livewire's round trip to the server adds latency a client-side framework would not. Reverb still works there as the transport. Livewire is the piece to reconsider.
+A JavaScript-heavy front end (a canvas editor, a complex single-page app), where Livewire's round trip to the server adds latency a client-side framework would not. Reverb still works there as the transport. Replace Livewire with your front-end framework.
 
-> **Under the hood:** Reverb is built on PHP Fibers, introduced in PHP 8.1. A single PHP process can hold many open connections and switch between them cooperatively instead of blocking. That is what makes a persistent WebSocket server practical in PHP, a job the one-request-per-process model was never suited for.
+> **Under the hood:** Reverb is built on PHP Fibers, introduced in PHP 8.1. A single PHP process can hold many open connections and switch between them instead of blocking on each one. With one process per connection, as in the usual PHP model, you would run out of memory much sooner.

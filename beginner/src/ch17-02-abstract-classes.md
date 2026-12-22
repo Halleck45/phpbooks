@@ -1,8 +1,8 @@
 # Abstract Classes and Interfaces Revisited
 
-Nothing stops you from writing `new PaymentMethod()` and charging forty-two dollars to it. The base class from the previous section has a working `charge()`, so PHP obliges, and money gets "charged" to a payment method attached to no card, no account, nothing at all. `PaymentMethod` was only ever meant as a foundation for subclasses, but a comment saying so is not a rule. **`abstract` turns that intention into something PHP enforces.**
+With the classes from the previous section, you can write `new PaymentMethod()` and charge forty-two dollars to it, without any card or account. That makes no sense: you only wrote `PaymentMethod` so that other classes could extend it. **If you declare it `abstract`, PHP does not let you create an object from it.**
 
-## Making the contract explicit
+## An abstract class
 
 ```php
 <?php
@@ -31,16 +31,16 @@ class CreditCard extends PaymentMethod
 }
 ```
 
-Two things changed. `abstract class PaymentMethod` means PHP refuses `new PaymentMethod()` outright: a fatal error, enforced by the language rather than left as a convention you hope people follow. And `charge()` became `abstract public function charge(float $amount): string;`, a signature with no body, exactly like an interface method. **Every non-abstract subclass must now implement `charge()`, or PHP refuses to load that subclass too.**
+Two things changed. With `abstract class PaymentMethod`, `new PaymentMethod()` is now an error. And `charge()` became `abstract public function charge(float $amount): string;`, a signature with no body, exactly like an interface method. **Every non-abstract subclass must now implement `charge()`, or you get a fatal error.**
 
-What the base class kept is `receipt()`: a real, working method that every subclass inherits for free. That pairing is the point of an abstract class. **A contract the language enforces, bundled with shared code written once.** A plain interface can only give you the first half.
+The class also has `receipt()`, a normal method that every subclass inherits. **In an abstract class, you can combine methods that subclasses must write with code that they share.** In an interface, you can only do the first.
 
 <img src="images/ch17-blueprint-vs-badge.png" alt="On the left, an abstract class as a house under construction: a solid foundation labeled receipt() and dotted walls labeled charge() left for the subclass to fill in. On the right, an interface as a small Formattable badge pinned on three objects that have nothing else in common" width="600">
 
 > [!TIP]
-> `receipt()` is `protected`: visible to `PaymentMethod` and its subclasses, hidden from everyone else. That is the usual visibility for a helper a base class offers to its children and to nobody else.
+> `receipt()` is `protected`: visible to `PaymentMethod` and its subclasses, hidden from everyone else.
 
-## Compare this to `Formattable`
+## Compared with an interface
 
 Go back to the `Formattable` interface from [Chapter 11](ch11-01-interfaces.md):
 
@@ -52,19 +52,17 @@ interface Formattable
 }
 ```
 
-An interface is nothing but a contract. **No method bodies, not even optional ones a class could choose to inherit.** Every class implementing `Formattable` writes its own `format()` from scratch, because there is nothing to inherit.
+**An interface contains no method bodies**, so every class that implements `Formattable` writes its own `format()`.
 
-That is not a shortcoming; it is the job. An interface names a capability that classes with nothing else in common can all claim. A `Product`, a `LogEntry` and an `HttpResponse` share no ancestor and never will, yet each can promise `format()`. A class can implement as many interfaces as it likes, which is how PHP gets by without multiple inheritance. An abstract class is a real ancestor: a class can extend only one, and everything the parent carries comes along with it, properties, working methods, constructor logic.
+Classes that have nothing else in common can implement the same interface: a `Product`, a `LogEntry` and an `HttpResponse`, for example. A class can also implement several interfaces, but it can only extend one class, and it then inherits everything from it: properties, methods, and constructor.
 
-> An interface is a badge a class wears. An abstract class is a parent it descends from. You get one parent, and as many badges as you want.
+## Which one to use
 
-## When to reach for which
+Use an **abstract class** when the subclasses share some code, and each must also write its own version of some methods. In the example above, they share `receipt()` and each writes its own `charge()`.
 
-Reach for an **abstract class** when you have real code every subclass should share, and you also want to force each subclass to fill in the parts that must differ. `receipt()` shared, `charge()` mandatory but unique to each subclass: the example above is the textbook case.
+Use an **interface** when you only need to know that a method exists. It is also the only choice when a class already extends another one.
 
-Reach for an **interface** when all you need is the guarantee that a method exists, with no assumption that the classes are related. It is also the only option when a class already extends something and still needs to promise a second, unrelated capability.
-
-They are not rivals, and PHP does not make you choose:
+You can also use both:
 
 ```php
 <?php
@@ -86,4 +84,4 @@ abstract class PaymentMethod implements Formattable
 }
 ```
 
-`PaymentMethod` gets both. The enforced structure of an abstract class for its own family of subclasses, and a separate `Formattable` badge that lets any code in the system call `format()` on it without knowing, or caring, that payments are involved. `static::class` is the name of the concrete class at runtime, so a `CreditCard` formats as `CreditCard`, and the parent never had to know its children by name.
+You can pass any payment method to a function that expects a `Formattable`. `static::class` is the name of the object's class, so `format()` returns `CreditCard` for a `CreditCard`.

@@ -1,6 +1,6 @@
 # Getting Started
 
-Time to write some PHP.
+In this chapter, you install PHP and write your first program.
 
 You need three things, and you probably have two of them already: **a terminal, a text editor, and PHP itself**.
 
@@ -10,11 +10,9 @@ You need three things, and you probably have two of them already: **a terminal, 
 
 **The text editor** is where you will write them. Any editor that saves plain text will do, and if you do not have a favorite, [Visual Studio Code](https://code.visualstudio.com/) is free and works everywhere.
 
-**PHP** is the program that reads your files and does what they say. Installing it is the only real setup in this book.
+**PHP** is the program that reads your files and does what they say. Installing it is the only setup you need for now.
 
-Notice what is not on the list. No web server, no framework, no build tool. PHP started life on the web, and most PHP code still ends up serving web pages eventually, but you do not need Apache, nginx, or a browser to learn the language. Everything in this chapter runs from your terminal, and that is on purpose: a terminal answers immediately, and immediate answers are what make a language click.
-
-> No web server, no framework, no build tool. Just a terminal, and a language that answers right away.
+You do not need a web server (such as Apache or nginx), a framework, or a build tool. Most PHP code serves web pages, but you can learn the language without a browser. You run everything in this chapter from your terminal, where you see the result immediately.
 
 > [!NOTE]
-> This book assumes **PHP 8.1 or newer**. PHP has been around for thirty years, and the internet is full of tutorials that show code that either no longer works or, worse, still works but nobody would write today. We stick to modern PHP throughout. It is a genuinely nicer language than its old reputation suggests, and there is no reason to learn it as it was in 2010.
+> This book assumes **PHP 8.1 or newer**. PHP has been around for thirty years, so you will find old tutorials on the internet with code that no longer works, or that still works but that nobody would write today. In this book, you learn the current way to write PHP.

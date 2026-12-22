@@ -7,7 +7,7 @@ $ composer init --no-interaction
 $ composer require --dev phpunit/phpunit
 ```
 
-The `--dev` flag matters. **PHPUnit is a tool you use while building the project, not something the project needs to run.** Composer keeps development-only dependencies apart for that reason: they never ship.
+**Use the `--dev` flag for a tool that you only need while you build the project.** On your production server, you can then install the other packages without it.
 
 ## The code under test
 
@@ -39,11 +39,11 @@ final class Rectangle
 }
 ```
 
-Nothing new: a readonly class, two properties, two methods. The question a test answers is simple. Does it actually do what it claims?
+It has two readonly properties and two methods. You will write tests to check that the methods return the right values.
 
 ## Your first test
 
-**A test is a class that extends PHPUnit's `TestCase`, with methods whose names start with `test`.** Each method sets up a situation, then makes a claim about the result:
+**A test is a class that extends PHPUnit's `TestCase`, with methods whose names start with `test`.** Each method sets up a situation, then checks the result:
 
 ```php,norun
 <?php
@@ -64,7 +64,7 @@ final class RectangleTest extends TestCase
 }
 ```
 
-Read the method as a sentence: build a rectangle 8 by 7, then claim its area is 56. **`assertEquals(expected, actual)` is the claim.** If the two values differ, the test fails and PHPUnit shows you both sides. Run it:
+This test builds a rectangle 8 by 7, then checks that its area is 56. **`assertEquals(expected, actual)` compares the two values.** If they differ, the test fails and PHPUnit shows you both. Run it:
 
 ```console
 $ vendor/bin/phpunit tests
@@ -77,17 +77,15 @@ Time: 00:00.012, Memory: 6.00 MB
 OK (1 test, 1 assertion)
 ```
 
-One dot per passing test. That is the whole feedback loop for the rest of this chapter: change the code, run the tests, count the dots.
+PHPUnit prints one dot for each test that passes.
 
-Try it: change `56.0` to `57.0` and run again. The dot becomes an `F`, and PHPUnit tells you which claim broke, with the value it expected and the value it got.
+Try it: change `56.0` to `57.0` and run again. The dot becomes an `F`, and PHPUnit tells you which test failed, with the value it expected and the value it got.
 
 <img src="images/ch12-test-scale.png" alt="A balance scale with the expected value 56 on one pan and the rectangle's computed area on the other, level, with the PHP elephant giving a thumbs up" width="520">
 
-> A test is a claim about your code. PHPUnit checks whether the claim still holds.
-
 ## `#[Test]` as an alternative to the `test` prefix
 
-PHP 8 attributes ([Chapter 20](ch20-00-advanced-features.md) covers them properly) give PHPUnit a second way to mark a method as a test, with no naming constraint:
+PHP 8 attributes (covered in [Chapter 20](ch20-00-advanced-features.md)) give you a second way to mark a method as a test. You can then use any name:
 
 ```php,norun
 <?php
@@ -107,7 +105,7 @@ final class RectangleTest extends TestCase
 }
 ```
 
-Either style is fine; pick one per project and stick to it. This book keeps the `test` prefix: no `use` statement, and the intent is clear from the name alone.
+Either style is fine; pick one per project and stick to it. This book uses the `test` prefix, because it is shorter.
 
 ## More assertions: `assertTrue`, and `assertEquals` vs. `assertSame`
 
@@ -131,13 +129,13 @@ final class RectangleTest extends TestCase
 }
 ```
 
-`assertTrue()` does what it says. The second method is the interesting one, because one of its two lines fails.
+`assertTrue()` checks that a value is `true`. In the second method, one of the two lines fails.
 
-**`assertEquals()` compares like `==`, and `assertSame()` compares like `===`.** This is the exact distinction from [Chapter 3](ch03-02-data-types.md), wearing an assertion-shaped hat. For `assertEquals()`, `1` and `"1"` are equal enough. `assertSame()` refuses: it checks the type and the value together.
+**`assertEquals()` compares like `==`, and `assertSame()` compares like `===`.** [Chapter 3](ch03-02-data-types.md) explains the difference. `assertEquals()` accepts `1` and `"1"` as equal, while `assertSame()` checks both the type and the value.
 
 <img src="images/ch12-equals-vs-same.png" alt="Two gates side by side: the assertEquals gate lets both the number 1 and the text 1 through, the assertSame gate lets the number through and stops the text" width="600">
 
-Default to `assertSame()`. It catches a whole family of bugs (a function returning a string where you expected an integer) that `assertEquals()` lets through without a word. Reach for `assertEquals()` only when the loose comparison is really what you mean to test.
+Use `assertSame()` by default: the test then fails if a function returns a string where you expected an integer. Use `assertEquals()` only when you want the loose comparison.
 
 A failing assertion tells you exactly what went wrong:
 
@@ -147,4 +145,4 @@ $ vendor/bin/phpunit tests
 Failed asserting that 1 is identical to '1'.
 ```
 
-That message does real work: "not identical" rather than "unequal" points straight at the type mismatch. Read failure messages closely; PHPUnit is more specific than it looks.
+In this message, "identical" tells you that PHPUnit compared the types too, and the quotes around the second `'1'` show that it is a string.

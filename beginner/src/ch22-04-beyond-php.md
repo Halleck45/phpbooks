@@ -2,18 +2,18 @@
 
 ## Talking to other languages
 
-Real systems are rarely written in one language, and **the common way to mix them is not to link them together but to have them talk over an API.** Each side exposes a language-neutral interface, over HTTP or gRPC, that any language can call. A PHP backend and a service written in Go or Rust talk to each other this way all day long, neither one aware of what the other is written in.
+Large systems often use several languages. **Programs written in different languages usually communicate through an API**, over HTTP or gRPC. For example, you can call a service written in Go or Rust from PHP, with an HTTP request.
 
-Two more direct routes exist. FFI (Foreign Function Interface, since PHP 7.4) calls straight into a compiled C library from PHP, without writing a full extension. It is narrow, useful when it applies, and worth knowing about. At the other end of the effort scale, `proc_open()` from [Chapter 18](ch18-02-queues-and-processes.md) simply runs a program written in something else entirely and reads back what it prints.
+There are two other ways. With FFI (Foreign Function Interface, since PHP 7.4), you call the functions of a C library from PHP. With `proc_open()`, from [Chapter 18](ch18-02-queues-and-processes.md), you run a program written in any language and read what it prints.
 
 ## Talking to other technologies
 
-[Chapter 10](ch10-03-talking-to-a-database.md) used SQLite because it needed no separate server. **Most production PHP talks to MySQL, MariaDB or PostgreSQL instead**, through the same PDO interface and a different DSN, each with its own SQL dialect quirks worth knowing about.
+In [Chapter 10](ch10-03-talking-to-a-database.md), you used SQLite because it does not need a server. **At work, you will probably use MySQL, MariaDB or PostgreSQL**, with the same PDO classes and a different DSN. Each has small differences in its SQL.
 
-The queue of [Chapter 18](ch18-02-queues-and-processes.md) scales up into dedicated software like RabbitMQ or Amazon SQS, for background work that must survive a crash or fan out across several workers reliably. Search engines (Elasticsearch, Meilisearch) take over the day a `LIKE '%...%'` query stops being good enough: full-text and faceted search need infrastructure built for exactly that. Cloud services (object storage like S3 and its many compatible alternatives, managed databases, managed queues) are largely the same ideas, run and scaled by someone else.
+For the queues of [Chapter 18](ch18-02-queues-and-processes.md), you can use RabbitMQ or Amazon SQS. When a `LIKE '%...%'` query is not good enough for your search page, use a search engine such as Elasticsearch or Meilisearch. You can also pay a cloud provider to run databases, queues, and file storage such as S3 for you.
 
-## Extending the engine itself
+## PHP extensions
 
 The PDO drivers and Xdebug you have already used are PHP extensions: code written in C against the Zend Engine's own API, and installed through PECL. Zephir is a higher-level language that compiles down to a real extension, for teams who want that level of performance without writing raw C by hand.
 
-**This layer is worth knowing about and rarely worth reaching for.** Almost everything an application needs is achievable in ordinary, userland PHP. Writing an extension is a decision for when PHP itself is the bottleneck, not the application sitting on top of it, and that is a rare place to end up.
+**You will probably never need to write an extension.** Consider it only if you have measured that some PHP code is too slow and you cannot make it faster in PHP.

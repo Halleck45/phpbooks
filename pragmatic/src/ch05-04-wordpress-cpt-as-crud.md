@@ -1,6 +1,6 @@
 # WordPress: Custom Post Types and ACF as a CRUD Engine
 
-Team members, case studies, product listings: a client on WordPress often needs to manage something that is not a blog post at all. The WordPress admin was not designed as a general CRUD generator, but Custom Post Types plus Advanced Custom Fields (ACF) end up working as one. **A management screen for a new kind of content is a registration call, not a new admin.**
+Team members, case studies, product listings: a client on WordPress often needs to manage something that is not a blog post at all. You can use Custom Post Types and Advanced Custom Fields (ACF) for that, although the WordPress admin was not designed as a general CRUD generator. **You get a management screen for a new kind of content with one registration call.**
 
 ```php
 add_action('init', function () {
@@ -14,7 +14,7 @@ add_action('init', function () {
 });
 ```
 
-That alone adds a list screen to the admin sidebar, with search, bulk actions, and pagination. ACF then adds structured fields through a visual field builder, or from code:
+This adds a list screen to the admin sidebar, with search, bulk actions, and pagination. ACF then adds structured fields through a visual field builder, or from code:
 
 ```php
 acf_add_local_field_group([
@@ -28,7 +28,7 @@ acf_add_local_field_group([
 ]);
 ```
 
-The result is a full create, edit, list and delete interface for team members, built from configuration. The `show_in_rest` flag also exposes it through [the WordPress REST API](ch06-03-wordpress-rest-api.md) at no extra cost.
+The result is a full create, edit, list and delete interface for team members, built from configuration. The `show_in_rest` flag also exposes it through [the WordPress REST API](ch06-03-wordpress-rest-api.md).
 
 ## When to reach for this
 
@@ -36,6 +36,6 @@ A WordPress site that needs a second kind of structured content beyond posts and
 
 ## When it's the wrong fit
 
-Relational data with many-to-many relationships and heavy business logic. The post-based model bends a long way, but it stays a content model, not a relational database admin.
+Relational data with many-to-many relationships and heavy business logic. Everything is stored as posts and post metadata, which makes such queries difficult.
 
-> **Under the hood:** Custom Post Types do not create new database tables. Every post type, `post`, `page`, or your own `team_member`, is a row in the same `wp_posts` table, told apart by a `post_type` column. That is why registering a new content type is one function call instead of a migration.
+> **Under the hood:** Custom Post Types do not create new database tables. Every post type, `post`, `page`, or your own `team_member`, is a row in the same `wp_posts` table, told apart by a `post_type` column. You therefore register a new content type with one function call and no migration.

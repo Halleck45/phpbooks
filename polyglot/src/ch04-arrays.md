@@ -36,7 +36,7 @@ $a[null] = 'd';  // key ''
 var_dump($a); // [1 => 'c', '' => 'd']
 ```
 
-Three writes, one key. The rule is convenient when a database returns ids as strings, and a trap when you expected `'1'` and `1` to be two entries. They never are.
+The first three writes went to the same key. This is convenient when a database returns ids as strings, but you cannot have `'1'` and `1` as two separate entries.
 
 ## Reading a key that is not there
 
@@ -59,7 +59,7 @@ $phone = $user['phone'] ?? 'unknown';       // no warning, default applied
 
 ## Arrays are values
 
-This is the one to remember. **Assigning an array copies it. Passing an array to a function copies it. Returning one copies it.** The original never sees what happens to the copy.
+**When you assign an array, pass it to a function or return it, you get a copy.** The original never sees what happens to the copy.
 
 ```php
 <?php
@@ -82,7 +82,7 @@ In JavaScript, Python or Java, `cart` would now hold two items, because those la
 
 <img src="images/ch04-copy-on-write.png" alt="An array handed to a function: the function receives a photocopy of the sheet while the original stays on the caller's desk untouched; only when the function writes on its copy do the two sheets actually differ" width="560">
 
-The cost is smaller than it sounds. Under the hood PHP shares the memory and only duplicates the data at the first write, a scheme called copy-on-write. Passing a ten-thousand-element array to a function that only reads it costs nothing.
+This costs less than you might expect, because PHP shares the memory and only duplicates the data at the first write, a scheme called copy-on-write. If a function only reads a ten-thousand-element array you pass it, PHP never duplicates it.
 
 You can opt out with a reference, `&`, on the parameter:
 
@@ -93,7 +93,7 @@ function addItemInPlace(array &$cart, string $item): void
 }
 ```
 
-Reserve it for the rare hot loop where the copy is measurable. A function that returns a new array is easier to read, to test and to type, and the `sort()` family, which mutates in place through references, is the legacy exception, not the model.
+Reserve it for the rare hot loop where the copy is measurable. A function that returns a new array is easier to read, to test and to type, and the `sort()` family, which mutates in place through references, is an old exception.
 
 Objects behave the other way round: **an object variable is a handle, and copies of the handle point at the same object**, as in every language you know. When you need reference semantics for a collection, wrap it in a class. [Classes](ch06-classes.md) covers that.
 
@@ -119,7 +119,7 @@ unset($price); // break the reference
 var_dump($prices); // [20, 40, 60]
 ```
 
-The `unset()` after a by-reference loop is not decoration. Without it, `$price` still points at the last element, and the next innocent `$price = 0;` overwrites `$prices[2]`. Most PHP developers have been bitten by this once. A `foreach` with `$key => $value` and a write to `$prices[$key]` avoids the whole question, and so does `array_map()`.
+Do not forget the `unset()` after a by-reference loop. Without it, `$price` still points at the last element, and a later `$price = 0;` overwrites `$prices[2]`. A `foreach` with `$key => $value` and a write to `$prices[$key]` avoids the whole question, and so does `array_map()`.
 
 ## Taking arrays apart and putting them together
 
@@ -143,7 +143,7 @@ The spread with string keys behaves like JavaScript's `{...defaults, size: 'L'}`
 
 ## The functional trio and its cousins
 
-`array_map()`, `array_filter()` and `array_reduce()` do what their names say, with a wrinkle each:
+`array_map()`, `array_filter()` and `array_reduce()` do what their names say, but watch the keys and the argument order:
 
 ```php
 <?php
@@ -163,9 +163,9 @@ echo json_encode($paid);                // {"0":{...},"2":{...}}  an object!
 echo json_encode(array_values($paid));  // [{...},{...}]          a list
 ```
 
-**`array_filter()` keeps the original keys.** After filtering a list, the keys have holes, `array_is_list()` says false, and `json_encode()` produces an object. `array_values()` renumbers. Watch the argument order too: the array comes first for `array_filter()` and `array_reduce()`, the callback first for `array_map()`. That inconsistency is thirty years old, and your editor's autocomplete is the cure.
+**`array_filter()` keeps the original keys.** After filtering a list, the keys have holes, `array_is_list()` says false, and `json_encode()` produces an object. `array_values()` renumbers. Watch the argument order too: the array comes first for `array_filter()` and `array_reduce()`, the callback first for `array_map()`. Your editor's autocomplete will help you with that.
 
-PHP 8.4 added the searches you kept writing by hand: `array_find()` returns the first matching element, `array_find_key()` its key, `array_any()` and `array_all()` return booleans. PHP 8.5 added `array_first()` and `array_last()`, which return the first and last values regardless of keys, next to the older `array_key_first()` and `array_key_last()`.
+PHP 8.4 added searches that you previously had to write by hand: `array_find()` returns the first matching element, `array_find_key()` its key, `array_any()` and `array_all()` return booleans. PHP 8.5 added `array_first()` and `array_last()`, which return the first and last values regardless of keys, next to the older `array_key_first()` and `array_key_last()`.
 
 ```php
 // PHP 8.4
@@ -205,12 +205,12 @@ echo total([1, 2, 3]); // 6
 
 ## When an array is not enough
 
-An array cannot say what it contains. `array $orders` tells the reader nothing, and the language has no `array<Order>`. Two answers coexist. The lightweight one is a docblock, `@param list<Order> $orders`, which PHPStan and Psalm enforce as if it were a real type and your editor uses for completion. The heavier one is a small class, a `final class Orders` holding a private array, exposing exactly the operations you need, and implementing the interfaces that let it behave like an array where useful: `Countable` for `count()`, `ArrayAccess` for `$orders[0]`, `IteratorAggregate` for `foreach`.
+An array cannot say what it contains. `array $orders` tells the reader nothing, and the language has no `array<Order>`. You have two options. The lighter one is a docblock, `@param list<Order> $orders`, which PHPStan and Psalm enforce as if it were a real type and your editor uses for completion. The heavier one is a small class, a `final class Orders` holding a private array, exposing exactly the operations you need, and implementing the interfaces that let it behave like an array where useful: `Countable` for `count()`, `ArrayAccess` for `$orders[0]`, `IteratorAggregate` for `foreach`.
 
 <img src="images/ch04-array-vs-collection.png" alt="On the left a bare open crate labelled array with anything thrown in; on the right a labelled box with a typed slot on top that only accepts Order-shaped pieces, and a small counter and handle on its side" width="560">
 
 Two built-in classes cover cases arrays cannot. `SplObjectStorage` maps objects to data using the object itself as key. `WeakMap` (PHP 8.0) does the same without keeping the object alive, which is how caches keyed by entity avoid leaking.
 
-> Two habits to break: expecting a function to mutate the array you pass it, and forgetting that `array_filter()` leaves holes. Return the new array, and wrap in `array_values()` before encoding.
+> Remember two things when you come from another language: a function cannot mutate the array you pass it, so return the new array; and `array_filter()` leaves holes in the keys, so call `array_values()` before encoding to JSON.
 
-Arrays are what most PHP code passes around. Functions are what it passes them to, and PHP's closures capture differently from the ones you know. That is [Functions and Closures](ch05-functions-and-closures.md).
+PHP's closures also copy what they capture, which [Functions and Closures](ch05-functions-and-closures.md) explains.

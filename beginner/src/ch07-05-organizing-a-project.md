@@ -1,12 +1,12 @@
 # Organizing a Multi-File Project
 
-You can declare a namespace and import from one. What is still missing is the link between namespaces and the filesystem: so far, nothing tells PHP that `App\Models\Product` lives in any particular file. You could put it anywhere. You should not, and the layout on this page is what makes "anywhere" stop being tempting.
+You can declare a namespace and import from one, but PHP does not know yet which file contains `App\Models\Product`. This section shows how PHP projects usually organize their files.
 
 ## One class, one file
 
-**One class, interface, trait or enum per file, and the file is named after it, exactly, including case.** `Product` lives in `Product.php`. Not `product.php`, not `models.php` with three classes crammed together. The language does not enforce this. The ecosystem follows it so closely that breaking it will confuse the next person who opens your project.
+**One class, interface, trait or enum per file, and the file is named after it, exactly, including case.** Put `Product` in `Product.php`: `product.php` would be wrong, and so would a `models.php` with three classes in it. PHP does not enforce this, but PHP projects follow it, and Composer's autoloader relies on it.
 
-It feels restrictive after scripts where everything lived in one file. It pays for itself as soon as a project has more than a handful of classes: you find any class from its name alone, without grepping.
+As soon as you have more than a handful of classes, this helps you too: you can find any class from its name.
 
 ## A folder that mirrors the namespace
 
@@ -86,11 +86,11 @@ class Cart
 }
 ```
 
-`App\Models\Product` sits at `src/Models/Product.php`. `App\Services\Cart` sits at `src/Services/Cart.php`. Notice that the `App` prefix has no folder called `App`: it stands for `src/` as a whole. That is one mapping, declared once, and it is the subject of the next section.
+`App\Models\Product` sits at `src/Models/Product.php`. `App\Services\Cart` sits at `src/Services/Cart.php`. There is no folder called `App`: the `App` prefix stands for `src/` itself. You declare this in the next section.
 
 ## Putting it together from an entry point
 
-With that layout in place, an entry-point script (say `public/index.php`, or a one-off command you run with `php run.php`) imports what it needs and gets on with it:
+With that layout in place, an entry-point script (say `public/index.php`, or a one-off command you run with `php run.php`) imports what it needs:
 
 ```php,norun
 <?php
@@ -109,4 +109,4 @@ $cart->add(new Product('Mouse', 25.00));
 echo $cart->total() . "\n";
 ```
 
-Not one `require` for `Product.php` or `Cart.php` in sight, only `vendor/autoload.php`, the line from [Hello, Composer!](ch07-01-hello-composer.md). That is no coincidence, and it is not magic either. It works because of one small block of configuration connecting the `App\` prefix to the `src/` folder. That block is PSR-4, and once it is in place this script prints `74`.
+You do not `require` `Product.php` or `Cart.php`, only `vendor/autoload.php`, as in [Hello, Composer!](ch07-01-hello-composer.md). For this to work, you need a few lines of configuration that connect the `App\` prefix to the `src/` folder. Once you have added them, this script prints `74`.

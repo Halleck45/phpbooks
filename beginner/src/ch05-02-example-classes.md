@@ -1,10 +1,10 @@
 # An Example Program Using Classes
 
-The best way to see why a class earns its place is to write the same small problem twice, once with a loose array and once with a class, and watch where the first version breaks.
+To see when a class helps, write the same small program twice, once with an array and once with a class.
 
 ## The problem, with loose arrays
 
-You are building the start of a shop. Each product has a name, a price, and a quantity in the cart, and you need a line total. The array version looks perfectly reasonable:
+You are building the start of a shop. Each product has a name, a price, and a quantity in the cart, and you need a line total. Here is the array version:
 
 ```php
 <?php
@@ -24,7 +24,7 @@ $item = [
 echo lineTotal($item); // 25.5
 ```
 
-It works, right up until it doesn't. Nothing stops a typo:
+It works, but PHP accepts a typo in a key:
 
 ```php
 <?php
@@ -38,7 +38,7 @@ $item = [
 echo lineTotal($item); // Warning: Undefined array key "price"
 ```
 
-**The warning fires deep inside `lineTotal()`, far from where the mistake was made.** Nothing in `$item` said which keys it was supposed to have, and nothing checked that `price` was a number until the moment it was multiplied. Let the shop grow (discounts, tax rates, stock levels) and every function that touches a product array must independently agree on the same magic string keys. Each one is a typo away from failing at runtime, nowhere near the actual bug.
+**You get the warning inside `lineTotal()`, far from where you made the mistake.** PHP could not know which keys `$item` was supposed to have, or that `price` had to be a number. As the shop grows (discounts, tax rates, stock levels), you use the same keys in more and more functions, and you can make the same typo in each of them.
 
 ## The same problem, with a class
 
@@ -66,7 +66,7 @@ class Product
 }
 ```
 
-**`Product` names its shape once, in one place.** There is nothing left to misspell: `new Product(...)` demands exactly a name, a price, and a quantity, in that order, each with a declared type. Get a type wrong and, with `strict_types` on, PHP stops you on the spot rather than letting a string quietly stand in for a price:
+**You describe what a product contains once, in the `Product` class.** To create one, you must give a name, a price, and a quantity, in that order, each with the declared type:
 
 ```php
 <?php
@@ -76,11 +76,11 @@ $mug = new Product('Coffee mug', 8.50, 3);
 echo $mug->totalPrice(); // 25.5
 ```
 
-Try it: pass `'3'`, in quotes, as the quantity, in a file with `strict_types` on. PHP refuses with a `TypeError` before the object even exists.
+Try it: pass `'3'`, in quotes, as the quantity, in a file with `strict_types` on. PHP refuses with a `TypeError`.
 
 <img src="images/ch05-logic-with-data.png" alt="Before and after: on the left, an $item box of loose tags and a distant lineTotal machine joined by a fraying string; on the right, a single Product suitcase with the tags printed on it and a totalPrice calculator built into the handle" width="600">
 
-`totalPrice()` lives on `Product` now, not in a free-floating function that has to be told the shape of its argument. **Whoever holds a `Product`, anywhere in the codebase, can call `$product->totalPrice()` and get the right answer, because the logic travels with the data it works on.**
+`totalPrice()` is now part of `Product`. **Wherever you have a `Product` in your code, you can call `$product->totalPrice()`.**
 
 ## Using it in a small program
 
@@ -114,6 +114,4 @@ Pen: $5.5
 Total: $39.5
 ```
 
-Look at `$cart`: it is still an ordinary array. **Classes do not replace arrays. They replace what you would otherwise be forced to stuff into one.** The array here does what arrays are good at, holding an ordered list of things, while each thing is a `Product` that knows its own shape and its own arithmetic.
-
-> Plain arrays for collections, classes for the things they collect. You will use this pairing for the rest of the book.
+`$cart` is still an ordinary array. **Use an array for the list, and a class for each thing in the list.** You will do this for the rest of the book.

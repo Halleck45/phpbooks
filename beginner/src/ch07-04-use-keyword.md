@@ -1,6 +1,6 @@
 # Referring to Code with the `use` Keyword
 
-Writing `\App\Models\Product` every time you need a `Product` gets old fast, and it buries your logic under file paths. **The `use` keyword imports a name once, at the top of a file, and the short name works for the rest of that file.**
+If you write `\App\Models\Product` every time you need a `Product`, your code becomes long and hard to read. **With the `use` keyword, you import a name once, at the top of a file, and use the short name in the rest of that file.**
 
 ## Basic imports
 
@@ -19,11 +19,11 @@ function makeProduct(string $name, float $price): Product
 }
 ```
 
-One `use` line, and `Product` means `App\Models\Product` until the end of the file. No backslash, no full path, no ambiguity. `use` statements sit directly under the `namespace` declaration, before anything else.
+One `use` line, and `Product` means `App\Models\Product` until the end of the file. `use` statements sit directly under the `namespace` declaration, before anything else.
 
 <img src="images/ch07-use-sticky-note.png" alt="A source file drawn as a sheet of paper with a sticky note at the top reading Product = App\Models\Product, and the short name Product used in the code below it" width="520">
 
-Think of it as a sticky note on the first page: "when I say Product, I mean App\Models\Product". The note is glued to this file only. **Importing a class in one file has no effect on any other file**, so every file that needs `Product` repeats the same `use` line. That repetition is normal, not a smell.
+Think of it as a sticky note on the first page: "when I say Product, I mean App\Models\Product". **Importing a class in one file has no effect on any other file**, so every file that needs `Product` repeats the same `use` line. That is normal.
 
 ## Aliasing with `as`
 
@@ -46,11 +46,11 @@ function convert(ExternalProduct $external): ProductModel
 }
 ```
 
-Outside this file, `App\Models\Product` and `Vendor\Ecommerce\Product` keep their names. You have simply given yourself two distinct local labels, in the one place that has to talk about both at once.
+Outside this file, `App\Models\Product` and `Vendor\Ecommerce\Product` keep their names.
 
 ## Importing several names at once
 
-When a file leans on one namespace, group the imports instead of repeating the prefix:
+When you import several classes from the same namespace, you can group them:
 
 ```php
 <?php
@@ -62,11 +62,11 @@ namespace App\Services;
 use App\Models\{Product, Category, Warehouse};
 ```
 
-It means exactly the same as three separate `use` lines. Some teams like the compactness, others find one import per line easier to read in a diff. Pick one and stick to it within a project.
+This means exactly the same as three separate `use` lines. Some teams prefer one import per line, because it is easier to read in a diff. Choose one style and keep it in the whole project.
 
 ## Importing functions and constants
 
-`use` is not only for classes. A namespaced helper function or constant (rarer than a namespaced class, as the previous section said, but it happens) is imported with `use function` and `use const`:
+To import a namespaced function or constant, write `use function` or `use const`:
 
 ```php,norun
 <?php
@@ -81,8 +81,8 @@ use const App\Helpers\DEFAULT_LOCALE;
 $slug = slugify('Hello, Composer!');
 ```
 
-You met this form at the start of the chapter, in [Hello, Composer!](ch07-01-hello-composer.md): `use function Termwind\render;`. It probably looked like a small piece of magic then. It is the same mechanism as everything on this page, an import scoped to one file, so that you can write a short name instead of a long one.
+You met this form at the start of the chapter, in [Hello, Composer!](ch07-01-hello-composer.md): `use function Termwind\render;`.
 
-## What you're actually buying
+## What `use` does not do
 
-A `use` statement is bookkeeping, not behavior. Nothing about a class, function or constant changes. What you get is code that reads the way you think: `new Product(...)` instead of `new \App\Models\Product(...)`, with one line at the top doing all the disambiguation. Together with `namespace`, that is everything you need to write code that collides with nobody else's. What is left is spreading it across files and folders in a way that makes sense, and that is where we are headed.
+A `use` statement only gives you a short name. It does not load the file, and it does not change the class, function or constant. PHP loads the file through the autoloader when you use the class. The next section shows where to put your files so that the autoloader can find them.

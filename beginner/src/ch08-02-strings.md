@@ -1,12 +1,12 @@
 # Storing UTF-8 Encoded Text with Strings
 
-Ask PHP how long the word `café` is, and it answers five.
+If you ask PHP for the length of the word `café` with `strlen()`, it answers five.
 
-You met strings in [Hello, World!](ch01-02-hello-world.md) and used interpolation in the [guessing game](ch02-00-guessing-game-tutorial.md) without much ceremony. What we skipped, reasonably, is the part that eventually bites everyone who works with PHP strings. **A PHP string is not made of characters. It is made of bytes.** Most of the time the difference is invisible, right up until it isn't.
+You met strings in [Hello, World!](ch01-02-hello-world.md) and used interpolation in the [guessing game](ch02-00-guessing-game-tutorial.md). This section explains one more thing about them: **a PHP string is a sequence of bytes, and one character can take several bytes.** You do not see the difference with plain English text, but you do with accented letters.
 
-## Quotes, briefly revisited
+## Single and double quotes
 
-You will use both kinds constantly, so here is the rule once more. Single quotes are as literal as PHP gets: no interpolation, no escape sequences beyond `\'` and `\\`. Double quotes replace variables with their values and understand sequences like `\n` and `\t`:
+In single quotes, PHP keeps the text as it is, except for `\'` and `\\`. In double quotes, it replaces variables with their values and translates sequences like `\n` and `\t`:
 
 ```php
 <?php
@@ -19,11 +19,11 @@ echo 'Hello, $name\n';   // Hello, $name\n  (literal, no processing)
 echo "Hello, $name\n";   // Hello, Damien  (interpolated, newline applied)
 ```
 
-**Reach for single quotes when there is nothing to interpolate.** It is marginally faster, since PHP does not scan the text for `$` or `\`, but the real benefit is for the next reader: single quotes say "nothing clever happening here."
+**Use single quotes when there is nothing to replace.** The next person who reads your code then knows that the text does not contain any variable.
 
 ## Bytes versus characters
 
-Here is the fact that matters. **PHP's classic string functions (`strlen()`, `strtoupper()`, `substr()` and their relatives) work on bytes, full stop.** That was a fine assumption in an ASCII world, where one byte is one character. It falls apart the moment your text isn't ASCII, and in UTF-8, which is what essentially all modern PHP produces, that moment comes fast:
+**PHP's classic string functions (`strlen()`, `strtoupper()`, `substr()` and their relatives) work on bytes.** In plain English text, one byte is one character. In UTF-8, the encoding you will normally use, other characters take two to four bytes:
 
 ```php
 <?php
@@ -38,18 +38,18 @@ echo mb_strlen($name) . "\n";  // 4, correct
 
 <img src="images/ch08-bytes-vs-chars.png" alt="The word café as four letter tiles above a ruler of five byte cells, the é spanning two of them: strlen counts the cells, mb_strlen counts the tiles" width="560">
 
-`café` has four characters, but UTF-8 stores the é in two bytes, so `strlen()`, which counts bytes, says five. It isn't wrong, exactly. It answers a question you didn't mean to ask. `mb_strlen()` (`mb` stands for multibyte) understands UTF-8 and counts characters, which is what you meant.
+`café` has four characters, but UTF-8 stores the é in two bytes, so `strlen()`, which counts bytes, says five. `mb_strlen()` (`mb` stands for multibyte) counts characters.
 
 Try it: replace `café` with a single emoji. `strlen()` says four, `mb_strlen()` says one.
 
-The practical rule fits in a sentence. **If a string could ever contain something a user typed (a name, a comment, a search term), use the `mb_` variant.** `strlen()` is still right for genuinely byte-oriented work: the size of a file's contents, or a string you built yourself out of known ASCII. When in doubt, `mb_strlen()` costs you nothing, and it saves you from a bug that only shows up for some of your users, usually the ones with accented names. That is the embarrassing kind.
+**If a string could contain something a user typed (a name, a comment, a search term), use the `mb_` variant.** Otherwise, you may have bugs that only appear for users with accented names. Use `strlen()` when you want a number of bytes, such as the size of a file's contents.
 
 > [!WARNING]
-> `strlen()` counts bytes. `mb_strlen()` counts characters. For anything a human typed, you want characters.
+> `strlen()` counts bytes, and `mb_strlen()` counts characters.
 
 ## Everyday string functions
 
-A handful of functions cover the bulk of real string work:
+Here are the functions you will use most often with strings:
 
 ```php
 <?php
@@ -72,15 +72,15 @@ $formatted = sprintf('%s scored %d%% on the test.', 'Alice', 92);
 echo $formatted . "\n"; // Alice scored 92% on the test.
 ```
 
-`str_contains()` (PHP 8.0 and later) asks whether one string appears inside another and returns a plain boolean. It replaced the old `strpos($haystack, $needle) !== false` idiom you will still meet in older code, with its special-case `false` waiting to trip you. `str_replace()` swaps every occurrence of a substring. `substr()` cuts out a portion by start position and length, and like `strlen()` it has an `mb_substr()` twin that counts characters, under the same rule as above.
+`str_contains()` (PHP 8.0 and later) asks whether one string appears inside another and returns a boolean. In older code, you will see `strpos($haystack, $needle) !== false` instead. `str_replace()` swaps every occurrence of a substring. `substr()` cuts out a portion by start position and length, and like `strlen()` it has an `mb_substr()` twin that counts characters, under the same rule as above.
 
-**`sprintf()` builds a string from a template and a list of values.** Past one or two values, it reads far better than a chain of concatenations, and it gives you control that interpolation doesn't: `%d%%` above forces `92` to be treated as an integer, then prints a literal `%`. `printf()` is the same thing minus the "return a string" part: it prints directly.
+**`sprintf()` builds a string from a template and a list of values.** With more than one or two values, it is easier to read than a chain of concatenations. You can also control the format: in `%d%%` above, `%d` formats `92` as an integer, and `%%` prints a literal `%`. `printf()` works the same way, but prints the string instead of returning it.
 
 <img src="images/ch08-sprintf-template.png" alt="A sprintf template drawn as a fill-in-the-blank form, with the values Alice and 92 dropping into the two blanks to produce the finished sentence" width="520">
 
-## Interpolation, one more time
+## More on interpolation
 
-You know the basics from [Chapter 2](ch02-00-guessing-game-tutorial.md). The full form is worth having on hand. **`{$expr}` inside double quotes accepts more than a bare variable**: array access, property access, method calls, anything that resolves to a value:
+You used interpolation in [Chapter 2](ch02-00-guessing-game-tutorial.md). **You can put more than a variable inside `{$...}`**: array access, property access, and method calls also work:
 
 ```php
 <?php
@@ -92,4 +92,4 @@ $user = ['name' => 'Alice', 'age' => 30];
 echo "{$user['name']} is {$user['age']} years old.\n";
 ```
 
-Without the braces, `"$user['name']"` doesn't do what you'd expect: PHP would stop parsing the variable name at `$user` and print the rest literally. The braces remove the ambiguity, so make them your default the moment an interpolation is more than a single bare `$variable`.
+Without the braces, `"$user['name']"` is a syntax error. Use the braces for anything more than a single `$variable`.

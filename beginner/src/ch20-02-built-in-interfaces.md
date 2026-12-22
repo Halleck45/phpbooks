@@ -1,14 +1,14 @@
 # Built-in Interfaces: Countable, ArrayAccess, IteratorAggregate
 
-Call `count()` on an object you wrote, and PHP refuses: it counts arrays, not objects. Write `$config['debug']`, and the object has no idea what square brackets mean. Put it in a `foreach`, and you get its properties, not the things it holds. **A small set of built-in interfaces fixes all three. Implement one, and PHP's own syntax starts treating your object like an array.**
+By default, you cannot call `count()` on your own object or read it with square brackets, and a `foreach` only goes through its public properties. **By implementing three built-in interfaces, you can use this syntax with your objects, as with an array.**
 
-An interface, as [Chapter 11](ch11-00-interfaces-and-traits.md) showed, is a contract: implement its methods and your class can go anywhere that contract is expected. These three come from the SPL (Standard PHP Library), and the party expecting the contract is PHP itself.
+You implement them like the interfaces of [Chapter 11](ch11-00-interfaces-and-traits.md), and PHP calls their methods for you.
 
 <img src="images/ch20-three-sockets.png" alt="An object drawn as a box with three sockets on its side, each receiving a plug from a piece of PHP syntax: count(), square brackets, and foreach" width="560">
 
 ## `Countable`
 
-The smallest one. **Implement a `count()` method, and PHP's built-in `count()` function calls it for you.**
+**Implement a `count()` method, and PHP's built-in `count()` function calls it for you.**
 
 ```php
 <?php
@@ -35,11 +35,11 @@ $playlist->add('Track Two');
 echo count($playlist); // 2
 ```
 
-Nothing here does more than `$playlist->count()` would. What changes is what the caller reads: `count($playlist)` says "this thing is a collection", and that is the impression you want to give the next person who uses your class.
+You could also call `$playlist->count()`. With `count($playlist)`, you use the object in the same way as an array.
 
 ## `ArrayAccess`
 
-`ArrayAccess` is the dramatic one. **Implement its four methods, and square brackets work on your object.**
+**Implement the four methods of `ArrayAccess`, and you can use square brackets on your object.**
 
 ```php
 <?php
@@ -76,13 +76,13 @@ echo $config['debug'] ? "on\n" : "off\n"; // on
 echo isset($config['missing']) ? "yes\n" : "no\n"; // no
 ```
 
-Each method backs one shape of the syntax. `offsetSet` runs for `$config['debug'] = true`, `offsetGet` for reading `$config['debug']`, `offsetExists` for `isset($config[...])`, and `offsetUnset` for `unset($config[...])`. Underneath, `Config` is still an ordinary object with an ordinary private array. `ArrayAccess` only lets the outside world address it with array syntax, and that reads well for a configuration object or a typed wrapper around a collection.
+PHP calls one of the four methods depending on what you write. `offsetSet` runs for `$config['debug'] = true`, `offsetGet` for reading `$config['debug']`, `offsetExists` for `isset($config[...])`, and `offsetUnset` for `unset($config[...])`. `Config` is still an ordinary object with a private array. You can use this for a configuration object or a collection, for example.
 
-Try it: make `offsetSet` throw when `$offset` is not a string. The call site does not change, and the object now refuses what a plain array would have accepted blindly.
+Try it: make `offsetSet` throw when `$offset` is not a string. You use the object in the same way, but it now refuses a key that a plain array would have accepted.
 
 ## `IteratorAggregate`
 
-The third makes your object work in a `foreach`. **`IteratorAggregate` asks for a single method, `getIterator()`, that hands back something already iterable**, usually a `Generator` from [Chapter 15](ch15-02-generators.md). You do not write the iteration logic; you point at it.
+With the third, you can use your object in a `foreach`. **Implement `getIterator()`, and return something PHP can loop over**, such as a `Generator` from [Chapter 15](ch15-02-generators.md).
 
 ```php
 <?php
@@ -119,8 +119,6 @@ Track One
 Track Two
 ```
 
-The `foreach` does not know or care that `$playlist` is not an array. It asked PHP where the values were, and `IteratorAggregate` answered. There is also a lower-level `Iterator` interface, with `current()`, `next()`, `valid()` and friends, for the rare case where you need to drive the iteration state by hand. Almost always, `IteratorAggregate` is the one to reach for, because the generator does the bookkeeping.
+There is also an `Iterator` interface, where you write methods such as `current()`, `next()` and `valid()` yourself. `IteratorAggregate` is simpler, so use it unless you need that control.
 
-Put the three on one class and it becomes indistinguishable, at the call site, from an array, while keeping the validation and the internal structure an array could never enforce.
-
-> Implement the interface, and the syntax follows. Underneath, the object keeps its own structure and its own rules.
+You can implement all three interfaces in one class. You then use the object much like an array, and you can still check the values inside its methods.

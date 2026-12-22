@@ -1,6 +1,6 @@
 # B - Glossary of Ecosystem Terms
 
-Each term is defined by what it does for you, not by its formal definition.
+Each term is defined by what it does for you.
 
 **Adapter**
 A small piece of code that makes one thing (a storage backend, a search engine) speak the interface your application expects, so swapping the service underneath does not mean rewriting the application. See [League/Flysystem](ch02-06-league-flysystem-standalone.md).
@@ -12,7 +12,7 @@ Metadata written directly above a PHP class or method (`#[ApiResource]`, `#[IsGr
 Symfony's word for an installable package that adds a feature to an application: the Security Bundle, the AI Bundle. Roughly a Laravel package or a WordPress plugin.
 
 **Facade**
-A Laravel convention: a short, static-looking call (`Storage::get(...)`) backed by a real, swappable object underneath. You get a memorable syntax without losing the flexibility of dependency injection.
+A Laravel convention: a short, static-looking call (`Storage::get(...)`) that Laravel forwards to an object from its service container. You can still replace that object, for example in a test.
 
 **Fiber**
 A PHP 8.1 feature that lets a single process pause and resume execution at will, holding many things in flight at once without a thread per task. It is what makes [Reverb's WebSocket server](ch07-01-laravel-reverb-livewire.md) possible.
@@ -36,7 +36,7 @@ A PHP Standards Recommendation: an agreed interface (PSR-3 for logging, PSR-7 fo
 In an API, one type of thing the API exposes (a `Product`, an `Order`) with the operations available on it. Laravel also uses the word, more narrowly, for the class that shapes a model into JSON.
 
 **Webhook**
-A callback. Instead of your app asking a service "did anything happen yet?" over and over, the service sends your app an HTTP request the moment something does. It is how [Stripe](ch09-03-laravel-cashier-stripe.md) tells your app a payment succeeded.
+An HTTP request that a service sends to your app when something happens, so that your app does not have to ask repeatedly. It is how [Stripe](ch09-03-laravel-cashier-stripe.md) tells your app a payment succeeded.
 
 **Worker**
 A long-running process that pulls tasks off a queue and runs them, separate from the process serving web requests, so slow work never blocks a user waiting for a page. See [Shipping Background Work](ch11-00-shipping-background-work.md).

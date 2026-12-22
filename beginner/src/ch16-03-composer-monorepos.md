@@ -1,14 +1,14 @@
 # Composer Path Repositories and Monorepos
 
-Publishing assumes your package is finished enough to hand to strangers. A lot of real work happens before that point, in the stretch where two related packages grow together and a change in one must show up in the other right away. **Composer has a repository type built for that stretch: the path repository.**
+Sometimes you develop two related packages at the same time, before either is published, and you want to use the changes of one in the other right away. **You can do this with a path repository.**
 
-## The problem it solves
+## Two packages on your machine
 
-Say you split `phpgrep` in two: a core library, `phpgrep/core`, and a CLI wrapper, `phpgrep/cli`, that depends on it. Type `composer require phpgrep/core` in the CLI package and Composer comes back empty-handed. Packagist has never heard of the core, and neither has any other registry. You could publish a half-finished version just to unblock yourself, but that is backwards: you would be publishing code for the sole purpose of testing it on your own machine.
+Say you split `phpgrep` in two: a core library, `phpgrep/core`, and a CLI wrapper, `phpgrep/cli`, that depends on it. If you run `composer require phpgrep/core` in the CLI package, Composer does not find it, because it is not on Packagist. You do not want to publish unfinished code only to test it on your own machine.
 
 ## Pointing Composer at a local folder instead
 
-A path repository tells Composer, for one project: **when you meet this package name, do not look on Packagist, look in this folder on disk.**
+**With a path repository, you tell Composer to look for a package in a folder on your disk.**
 
 ```json
 {
@@ -38,12 +38,12 @@ running `composer install` inside `phpgrep-cli` resolves `phpgrep/core` to `../p
 
 <img src="images/ch16-path-symlink.png" alt="Two project folders side by side: inside phpgrep-cli, the vendor/phpgrep/core entry is a string tied to the real phpgrep-core folder next door, so both point at the same files" width="560">
 
-Edit a file in `phpgrep-core`, and `phpgrep-cli` sees the change instantly. No reinstall, no publish, nothing to run in between. Day to day it feels like a single package. It remains two packages all the same, each with its own `composer.json`, its own version constraints, and its own road to Packagist when the time comes.
+When you edit a file in `phpgrep-core`, you can use the change in `phpgrep-cli` immediately, without running Composer. They are still two packages, each with its own `composer.json`, and you can publish them separately later.
 
 Try it: inside `phpgrep-cli`, run `ls -l vendor/phpgrep` and read the arrow `ls` draws next to `core`. That arrow is the symlink.
 
-## Where this leads: monorepos
+## Monorepos
 
-Put several related packages in one Git repository, each with its own `composer.json`, wired together with path repositories pointing at each other's subfolders, and you have the shape most PHP monorepos take. **There is no monorepo mode in Composer.** A monorepo is an ordinary directory tree of packages that share one repository and point at each other during development.
+Put several related packages in one Git repository, each with its own `composer.json`, with path repositories pointing at each other's subfolders, and you have a *monorepo*. **Composer has no special mode for monorepos**: you only need these path repositories.
 
-Some teams keep it that way for good and ship the monorepo as is. Others treat it as a development convenience and, once a package settles, move it to its own repository and publish it to Packagist on its own. Both are legitimate. The choice depends on how your team releases, not on anything Composer enforces.
+Some teams keep all their packages in one repository. Others move a package to its own repository when they want to publish it on Packagist.
