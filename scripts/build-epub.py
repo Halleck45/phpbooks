@@ -31,6 +31,7 @@ VERSION = re.compile(r"\s+-\s+\d+(\.\d+)*$")
 CSS = Path(__file__).with_name("epub.css")
 IMAGE_WIDTH = 1200
 RIGHTS = {
+    "zh-CN": "© Damien Seguy 和 Jean-François Lépine。本书的写作得到 PHP 基金会支持，采用 CC BY 4.0 许可协议（https://creativecommons.org/licenses/by/4.0/）。",
     "en": "© Damien Seguy and Jean-François Lépine. Written with the support of the PHP Foundation, released under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
     "fr": "© Damien Seguy et Jean-François Lépine. Écrit avec le soutien de la PHP Foundation, publié sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
 }
@@ -73,6 +74,13 @@ def chapter_body(page, name, depth, first_ids, image_dir):
         tag.decompose()
     for a in main.select("a.header"):
         a.unwrap()
+
+    # HTML parsers lowercase viewBox. Embed the original SVG and keep its description.
+    for chart in main.select("svg[data-chart]"):
+        image = soup.new_tag(
+            "img", src=f"charts/{chart['data-chart']}.svg", alt=chart.desc.get_text()
+        )
+        chart.replace_with(image)
 
     prefix = slug(name)
     for tag in main.find_all(id=True):
@@ -123,7 +131,7 @@ def main(book_dir, src_dir, html_dir, output):
     src_dir = book_dir / src_dir
     html_dir = book_dir / html_dir
     config = tomllib.loads((book_dir / "book.toml").read_text())["book"]
-    language = "fr" if src_dir.name == "fr" else config.get("language", "en")
+    language = src_dir.name if src_dir.name in RIGHTS else config.get("language", "en")
     title = book_title(html_dir, config["title"])
 
     entries = [(n, d) for n, d in chapters(src_dir / "SUMMARY.md") if (html_dir / n).exists()]
