@@ -1,9 +1,9 @@
 {
   "type": "hbar",
-  "title": {"en": "Developers who used a language and want to keep using it", "fr": "Développeurs ayant utilisé un langage et souhaitant continuer"},
-  "desc": {"en": "Horizontal bars, admired share: Rust 72.4 percent, TypeScript 58.0, Go 56.5, Python 56.4, C# 55.8, JavaScript 46.8, Ruby 44.3, Java 41.8, PHP 38.9", "fr": "Barres horizontales, part « admired » : Rust 72,4 pour cent, TypeScript 58,0, Go 56,5, Python 56,4, C# 55,8, JavaScript 46,8, Ruby 44,3, Java 41,8, PHP 38,9"},
-  "source": {"en": "Stack Overflow Developer Survey 2025, \"admired\" measure (n = 31,771).", "fr": "Stack Overflow Developer Survey 2025, mesure « admired » (n = 31 771)."},
-  "note": {"en": "Share of respondents who used the language in the past year and want to continue.", "fr": "Part des répondants ayant utilisé le langage dans l'année et souhaitant continuer."},
+  "title": {"en": "Developers who used a language and want to keep using it", "fr": "Développeurs ayant utilisé un langage et souhaitant continuer", "zh-CN": "用过某门语言并希望继续使用的开发者占比"},
+  "desc": {"en": "Horizontal bars, admired share: Rust 72.4 percent, TypeScript 58.0, Go 56.5, Python 56.4, C# 55.8, JavaScript 46.8, Ruby 44.3, Java 41.8, PHP 38.9", "fr": "Barres horizontales, part « admired » : Rust 72,4 pour cent, TypeScript 58,0, Go 56,5, Python 56,4, C# 55,8, JavaScript 46,8, Ruby 44,3, Java 41,8, PHP 38,9", "zh-CN": "横向条形图，希望继续使用的比例。Rust 72.4%，TypeScript 58.0%，Go 56.5%，Python 56.4%，C# 55.8%，JavaScript 46.8%，Ruby 44.3%，Java 41.8%，PHP 38.9%。"},
+  "source": {"en": "Stack Overflow Developer Survey 2025, \"admired\" measure (n = 31,771).", "fr": "Stack Overflow Developer Survey 2025, mesure « admired » (n = 31 771).", "zh-CN": "Stack Overflow 2025 年开发者调查，“admired”指标（样本量 31,771）。"},
+  "note": {"en": "Share of respondents who used the language in the past year and want to continue.", "fr": "Part des répondants ayant utilisé le langage dans l'année et souhaitant continuer.", "zh-CN": "在过去一年用过该语言的受访者中，希望继续使用的比例。"},
   "unit": "%",
   "highlight": ["PHP"],
   "rows": [

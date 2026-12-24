@@ -3,7 +3,7 @@
 #
 #   make beginner-en        serve The PHP Book (beginner/) in English
 #   make polyglot-fr        serve And Now, PHP (polyglot/) in French
-#   make build              build every book, both languages
+#   make build              build every book in all available languages
 #   make lint               syntax-check the code blocks of every book
 #   make clean              remove all build output
 #   make phpnet-links       refresh <book>/theme/phpnet-links.js (php.net function links)
@@ -34,7 +34,7 @@ site: dist
 	$(MAKE) -C site serve
 
 # _site/ mirrors the published layout: the landing page at the root, each book
-# under its folder name, the French edition under <book>/fr/.
+# under its folder name, translations under <book>/<language>/.
 dist: build
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
@@ -44,16 +44,21 @@ dist: build
 	  cp -r $$b/book $(DIST)/$$b; \
 	  if [ -d $$b/fr ]; then cp -r $$b/book-fr $(DIST)/$$b/fr; fi; \
 	done
+	cp -r skeptic/book-zh-CN $(DIST)/skeptic/zh-CN
 
 pdf: dist
 	@for b in $(PDF_BOOKS); do \
 	  $(MAKE) -C $$b pdf pdf-fr && cp $$b/book.pdf $$b/book-fr.pdf $(DIST)/$$b/; \
 	done
+	$(MAKE) -C skeptic pdf-zh-CN
+	cp skeptic/book-zh-CN.pdf $(DIST)/skeptic/
 
 epub: dist
 	@for b in $(PDF_BOOKS); do \
 	  $(MAKE) -C $$b epub epub-fr && cp $$b/book.epub $$b/book-fr.epub $(DIST)/$$b/; \
 	done
+	$(MAKE) -C skeptic epub-zh-CN
+	cp skeptic/book-zh-CN.epub $(DIST)/skeptic/
 
 $(foreach b,$(BOOKS),$(b)-%):
 	$(MAKE) -C $(word 1,$(subst -, ,$@)) $(patsubst $(word 1,$(subst -, ,$@))-%,%,$@)

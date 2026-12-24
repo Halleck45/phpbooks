@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 388" width="640" role="img" data-chart="ch03-cpu-bound" aria-labelledby="ch03-cpu-bound-t ch03-cpu-bound-d" style="max-width: 100%; height: auto; font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 13px;">
+<title id="ch03-cpu-bound-t">CPU 密集型任务：N 体模拟耗时（秒，越低越好）</title>
+<desc id="ch03-cpu-bound-d">横向条形图。各语言最快单线程程序的耗时（秒）：Rust 2.2，C# 3.1，Java 6.0，Go 6.4，Node.js 8.6，Ruby 166.7，PHP 204.1，Python 360.0。</desc>
+<text x="0.0" y="18.0" fill="currentColor" fill-opacity="1" text-anchor="start" style="font-size: 15px; font-weight: bold;">CPU 密集型任务：N 体模拟耗时（秒，越低越好）</text>
+<text x="140.0" y="59.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Rust</text>
+<rect x="150.0" y="44.0" width="2.6" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="160.6" y="59.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">2.2 s</text>
+<text x="140.0" y="87.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">C#</text>
+<rect x="150.0" y="72.0" width="3.6" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="161.6" y="87.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">3.1 s</text>
+<text x="140.0" y="115.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Java</text>
+<rect x="150.0" y="100.0" width="7.0" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="165.0" y="115.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">6 s</text>
+<text x="140.0" y="143.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Go</text>
+<rect x="150.0" y="128.0" width="7.5" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="165.5" y="143.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">6.4 s</text>
+<text x="140.0" y="171.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Node.js</text>
+<rect x="150.0" y="156.0" width="10.0" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="168.0" y="171.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">8.6 s</text>
+<text x="140.0" y="199.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Ruby</text>
+<rect x="150.0" y="184.0" width="194.5" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="352.5" y="199.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">166.7 s</text>
+<text x="140.0" y="227.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">PHP</text>
+<rect x="150.0" y="212.0" width="238.1" height="20.0" rx="3" fill="#2a78d6" fill-opacity="1"/>
+<text x="396.1" y="227.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">204.1 s</text>
+<text x="140.0" y="255.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Python</text>
+<rect x="150.0" y="240.0" width="420.0" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="578.0" y="255.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">360 s</text>
+<line x1="150.0" y1="40.0" x2="150.0" y2="264.0" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
+<text x="0.0" y="302.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">The Computer Language Benchmarks Game，N 体模拟，各语言最快实现。</text>
+<text x="0.0" y="317.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">Intel i5-3330，PHP 8.4.1，Python 3.13，开启 YJIT 的 Ruby 3.4，Node.js 23.8。</text>
+<text x="0.0" y="332.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">2026 年 9 月 17 日核查。</text>
+<text x="0.0" y="347.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">程序由参与者提交，各用一个核心。</text>
+<text x="0.0" y="362.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">C# 和 Java 使用提前编译的版本。</text>
+<text x="0.0" y="377.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">PHP 命令行设了 JIT 缓冲区，未设 opcache.jit，PHP 8.4 默认禁用 JIT。</text>
+</svg>

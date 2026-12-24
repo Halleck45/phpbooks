@@ -1,9 +1,9 @@
 {
   "type": "hbar",
-  "title": {"en": "Languages used by professional developers, past year", "fr": "Langages utilisés par les développeurs professionnels, dernière année"},
-  "desc": {"en": "Horizontal bars, share of professional respondents: JavaScript 68.8 percent, Python 54.8, TypeScript 48.8, C# 29.9, Java 29.6, PHP 19.1, Go 17.4, Rust 14.5, Ruby 6.9", "fr": "Barres horizontales, part des répondants professionnels : JavaScript 68,8 pour cent, Python 54,8, TypeScript 48,8, C# 29,9, Java 29,6, PHP 19,1, Go 17,4, Rust 14,5, Ruby 6,9"},
-  "source": {"en": "Stack Overflow Developer Survey 2025, professional developers (n = 24,759), fielded May to June 2025.", "fr": "Stack Overflow Developer Survey 2025, développeurs professionnels (n = 24 759), enquête de mai à juin 2025."},
-  "note": {"en": "Self-selected respondents recruited through Stack Overflow. Several answers per respondent.", "fr": "Répondants auto-sélectionnés, recrutés via Stack Overflow. Plusieurs réponses par répondant."},
+  "title": {"en": "Languages used by professional developers, past year", "fr": "Langages utilisés par les développeurs professionnels, dernière année", "zh-CN": "职业开发者过去一年使用的语言"},
+  "desc": {"en": "Horizontal bars, share of professional respondents: JavaScript 68.8 percent, Python 54.8, TypeScript 48.8, C# 29.9, Java 29.6, PHP 19.1, Go 17.4, Rust 14.5, Ruby 6.9", "fr": "Barres horizontales, part des répondants professionnels : JavaScript 68,8 pour cent, Python 54,8, TypeScript 48,8, C# 29,9, Java 29,6, PHP 19,1, Go 17,4, Rust 14,5, Ruby 6,9", "zh-CN": "横向条形图，职业开发者受访者中的使用比例。JavaScript 68.8%，Python 54.8%，TypeScript 48.8%，C# 29.9%，Java 29.6%，PHP 19.1%，Go 17.4%，Rust 14.5%，Ruby 6.9%。"},
+  "source": {"en": "Stack Overflow Developer Survey 2025, professional developers (n = 24,759), fielded May to June 2025.", "fr": "Stack Overflow Developer Survey 2025, développeurs professionnels (n = 24 759), enquête de mai à juin 2025.", "zh-CN": "Stack Overflow 2025 年开发者调查，职业开发者（样本量 24,759），2025 年 5 至 6 月开展。"},
+  "note": {"en": "Self-selected respondents recruited through Stack Overflow. Several answers per respondent.", "fr": "Répondants auto-sélectionnés, recrutés via Stack Overflow. Plusieurs réponses par répondant.", "zh-CN": "通过 Stack Overflow 招募，受访者自愿参加。可多选。"},
   "unit": "%",
   "highlight": ["PHP"],
   "rows": [
