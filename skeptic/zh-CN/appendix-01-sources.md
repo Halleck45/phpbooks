@@ -9,7 +9,7 @@
 - PHP 发布历史及文中提到的特性：php.net 的发布页面和变更日志，2026 年 9 月 17 日核查。 https://www.php.net/releases/
 - PHP 基金会从 2021 年起聘用核心开发者：JetBrains 公告，2021 年 11 月 22 日。 https://blog.jetbrains.com/phpstorm/2021/11/the-php-foundation/
 
-## 应用现状
+## PHP 用得有多广
 
 - 按服务端语言统计的网站占比（PHP 69.9%、JavaScript 7.5%、Ruby 7.1%、Java 5.4%、Scala 5.0%、ASP.NET 4.2%、Python 1.1%）：W3Techs，2026 年 9 月 17 日的数据。 https://w3techs.com/technologies/overview/programming_language
 - 历年 1 月 1 日的占比（PHP 在 2015 年为 80.6%，2025 年为 75.2%，2026 年为 72.4%）：W3Techs 历史趋势，2026 年 9 月 17 日核查。 https://w3techs.com/technologies/history_overview/programming_language/ms/y
@@ -104,7 +104,7 @@
 - 14 项获采纳的 PSR、PER Coding Style 3.1：php-fig.org，2026 年 9 月 17 日核查。 https://www.php-fig.org/psr/ 和 https://www.php-fig.org/per/coding-style/
 - 2012 年 4 月起对发布标签签名：php.net 的 GPG 密钥页面。 https://www.php.net/gpg-keys.php
 
-## 治理与长期存续
+## 决策机制与可持续性
 
 - RFC 流程与表决（三分之二多数、讨论两周、投票两周、投票资格）：wiki.php.net 的《如何创建 RFC》和《投票》。 https://wiki.php.net/rfc/howto 和 https://wiki.php.net/rfc/voting
 - 未通过的 RFC：可空交集类型（Nullable Intersection Types，12 比 26，2021 年 8 月） https://wiki.php.net/rfc/nullable_intersection_types ；短闭包 2.0（Short Closures 2.0，27 比 16，未通过，2022 年 7 月） https://wiki.php.net/rfc/auto-capture-closure ；不对称属性可见性第一版（Asymmetric Visibility v1，14 比 12，2023 年 1 月） https://wiki.php.net/rfc/asymmetric-visibility 和第二版（Asymmetric Visibility v2，24 比 7，2024 年 8 月） https://wiki.php.net/rfc/asymmetric-visibility-v2 ；嵌套类（Nested Classes，2 比 20，2025 年 5 月） https://wiki.php.net/rfc/short-and-inner-classes
@@ -124,12 +124,12 @@
 - 外部审计结果（27 个问题，17 个涉及安全，3 个高危）：PHP 基金会，2025 年 4 月 10 日。 https://thephp.foundation/blog/2025/04/10/php-core-security-audit-results/
 - 按公布年份统计的 CVE 数量（8、7、18、13、14）：NVD API，产品为 `cpe:2.3:a:php:php`，2026 年 9 月 17 日查询。 https://nvd.nist.gov/ GitHub 上 php-src 的安全公告： https://github.com/php/php-src/security/advisories
 
-## 拥有成本
+## 选用 PHP 的成本
 
 - Stack Overflow 2025 年调查的使用率（职业开发者中，JavaScript 68.8%、Python 54.8%、TypeScript 48.8%、C# 29.9%、Java 29.6%、PHP 19.1%、Go 17.4%、Rust 14.5%、Ruby 6.9%）及希望继续使用的比例（“admired”，Rust 72.4%、TypeScript 58.0%、Go 56.5%、Python 56.4%、C# 55.8%、JavaScript 46.8%、Ruby 44.3%、Java 41.8%、PHP 38.9%）：Stack Overflow 2025 年开发者调查。 https://survey.stackoverflow.co/2025/technology
 - 按语言统计的薪资中位数（PHP 为 49,586 美元，在五十门语言中排倒数第二）：Stack Overflow 2024 年开发者调查，“薪资最高的技术”。 https://survey.stackoverflow.co/2024/technology#top-paying-technologies
 - 截至 2026 年 9 月 17 日的六个月里，英国有 613 则长期职位招聘启事提到 PHP，一年前为 404 则，薪资中位数为 48,676 英镑：英国招聘信息聚合网站 IT Jobs Watch，二手资料。 https://www.itjobswatch.co.uk/jobs/uk/php.do
-- Badoo 节省一百万美元：Bumble Tech，2017 年 2 月 7 日，见“应用现状”。
+- Badoo 节省一百万美元：Bumble Tech，2017 年 2 月 7 日，见“PHP 用得有多广”。
 - 维基媒体升级节奏：从 PHP 7.4 升到 8.1 的消息于 2025 年 3 月 17 日在 wikitech-l 上公布，当月完成。8.1 升到 8.3 于 2025 年 11 月 25 日完成（Phabricator T360995）。升到 8.5 计划在 2026 年底进行（Phabricator T413223）。
 - 不同群体使用的 PHP 版本：Packagist 的 php-statistics，2026 年 8 月 https://packagist.org/php-statistics ；wordpress.org 统计 API，2026 年 9 月 17 日查阅 https://api.wordpress.org/stats/php/1.0/ ；W3Techs 的 PHP 版本统计，2026 年 9 月 17 日 https://w3techs.com/technologies/details/pl-php
 - PHP 7.4（2022 年 11 月 28 日）和 PHP 5.6（2018 年 12 月 31 日）结束安全支持：php.net 已停止支持版本页面。 https://www.php.net/eol.php

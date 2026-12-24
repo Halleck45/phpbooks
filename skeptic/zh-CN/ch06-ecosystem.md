@@ -18,7 +18,7 @@ PHP 只有一个依赖管理器，就是 Composer。它读取 `composer.json`，
 
 仍在积极开发的全栈框架有 CakePHP、Laminas、Laravel、Symfony 和 Yii，微框架有 Mezzio 和 Slim，内容平台有 Drupal、Joomla、TYPO3 和 WordPress，电商平台有 Adobe Commerce 及其开源版 Magento Open Source、PrestaShop、Shopware、Sylius 和 WooCommerce。各组都按字母排序，我不推荐其中任何一个。
 
-它们之间的关系有据可查。Symfony 公布了基于其组件构建的项目名单，其中有 Drupal、Joomla、TYPO3、Magento、PrestaShop、Shopware 和 Sylius，甚至还有 Composer 本身。除了 WordPress，在[应用现状](ch01-footprint.md)提到的大多数平台底层，你都会碰到 Symfony 或 Laravel 的组件。因此，PHP 生态并不像这一长串名字看上去那么分散。使用情况的数据来自一项允许多选的调查。在把 PHP 列为主要语言的开发者中，64% 表示使用 Laravel，25% 使用 WordPress，23% 使用 Symfony。样本偏向调查厂商自己的客户，请把这些数字看作受访者的回答，别当成我认可的排名。
+它们之间的关系有据可查。Symfony 公布了基于其组件构建的项目名单，其中有 Drupal、Joomla、TYPO3、Magento、PrestaShop、Shopware 和 Sylius，甚至还有 Composer 本身。除了 WordPress，在 [PHP 用得有多广](ch01-footprint.md)提到的大多数平台底层，你都会碰到 Symfony 或 Laravel 的组件。因此，PHP 生态并不像这一长串名字看上去那么分散。使用情况的数据来自一项允许多选的调查。在把 PHP 列为主要语言的开发者中，64% 表示使用 Laravel，25% 使用 WordPress，23% 使用 Symfony。样本偏向调查厂商自己的客户，请把这些数字看作受访者的回答，别当成我认可的排名。
 
 ## 工具
 

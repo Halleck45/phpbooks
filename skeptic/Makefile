@@ -15,7 +15,7 @@
 
 MDBOOK ?= mdbook
 FR_ENV = MDBOOK_BOOK__SRC=fr MDBOOK_BOOK__LANGUAGE=fr MDBOOK_BOOK__TITLE="🐘 PHP en 2026, factuellement - 0.1.0" MDBOOK_BUILD__BUILD_DIR=book-fr
-ZH_ENV = MDBOOK_BOOK__SRC=zh-CN MDBOOK_BOOK__LANGUAGE=zh-CN MDBOOK_BOOK__TITLE="🐘 2026 年的 PHP：用事实说话 - 0.1.0" MDBOOK_BOOK__DESCRIPTION="用数据看 2026 年 PHP 的应用现状、性能、治理、成本和不适用的场合。每个数字都注明来源和日期。" MDBOOK_BUILD__BUILD_DIR=book-zh-CN
+ZH_ENV = MDBOOK_BOOK__SRC=zh-CN MDBOOK_BOOK__LANGUAGE=zh-CN MDBOOK_BOOK__TITLE="🐘 2026 年的 PHP：用事实说话 - 0.1.0" MDBOOK_BOOK__DESCRIPTION="2026 年，PHP 的现状如何？本书从数据出发，介绍 PHP 的性能、决策机制和使用成本，也讨论哪些场合不适合用 PHP。每个数字都注明来源和日期。" MDBOOK_BUILD__BUILD_DIR=book-zh-CN
 
 CHROME ?= $(shell command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
 CHROME_FLAGS = --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000
