@@ -1,9 +1,9 @@
 {
   "type": "line",
-  "title": {"en": "Server-side languages, 2015 to 2026", "fr": "Langages côté serveur, 2015 à 2026"},
-  "desc": {"en": "Lines: PHP falls from 80.6 percent in 2015 to 72.4 in January 2026; JavaScript rises from 0.1 to 5.4; Ruby from 0.9 to 6.5; ASP.NET falls from 16.7 to 4.6; Java rises from 2.8 to 5.4", "fr": "Courbes : PHP passe de 80,6 pour cent en 2015 à 72,4 en janvier 2026 ; JavaScript monte de 0,1 à 5,4 ; Ruby de 0,9 à 6,5 ; ASP.NET descend de 16,7 à 4,6 ; Java monte de 2,8 à 5,4"},
-  "source": {"en": "W3Techs historical yearly trends, values on 1 January of each year. Checked 17 September 2026.", "fr": "W3Techs, tendances annuelles, valeurs au 1er janvier de chaque année. Relevé le 17 septembre 2026."},
-  "note": {"en": "Share of websites whose server-side language is detectable. On 17 September 2026: PHP 69.9, JavaScript 7.5, Ruby 7.1.", "fr": "Part des sites dont le langage serveur est détectable. Au 17 septembre 2026 : PHP 69,9, JavaScript 7,5, Ruby 7,1."},
+  "title": {"en": "Server-side languages, 2015 to 2026", "fr": "Langages côté serveur, 2015 à 2026", "zh-CN": "各服务端语言的网站占比，2015 至 2026 年"},
+  "desc": {"en": "Lines: PHP falls from 80.6 percent in 2015 to 72.4 in January 2026; JavaScript rises from 0.1 to 5.4; Ruby from 0.9 to 6.5; ASP.NET falls from 16.7 to 4.6; Java rises from 2.8 to 5.4", "fr": "Courbes : PHP passe de 80,6 pour cent en 2015 à 72,4 en janvier 2026 ; JavaScript monte de 0,1 à 5,4 ; Ruby de 0,9 à 6,5 ; ASP.NET descend de 16,7 à 4,6 ; Java monte de 2,8 à 5,4", "zh-CN": "折线图。从 2015 年到 2026 年 1 月，PHP 从 80.6% 降至 72.4%，JavaScript 从 0.1% 升至 5.4%，Ruby 从 0.9% 升至 6.5%，ASP.NET 从 16.7% 降至 4.6%，Java 从 2.8% 升至 5.4%。"},
+  "source": {"en": "W3Techs historical yearly trends, values on 1 January of each year. Checked 17 September 2026.", "fr": "W3Techs, tendances annuelles, valeurs au 1er janvier de chaque année. Relevé le 17 septembre 2026.", "zh-CN": "W3Techs 历年趋势，取每年 1 月 1 日的值。2026 年 9 月 17 日核查。"},
+  "note": {"en": "Share of websites whose server-side language is detectable. On 17 September 2026: PHP 69.9, JavaScript 7.5, Ruby 7.1.", "fr": "Part des sites dont le langage serveur est détectable. Au 17 septembre 2026 : PHP 69,9, JavaScript 7,5, Ruby 7,1.", "zh-CN": "以能识别服务端语言的网站为基数。2026 年 9 月 17 日，PHP 占 69.9%，JavaScript 占 7.5%，Ruby 占 7.1%。"},
   "unit": "%",
   "max": 100,
   "highlight": ["php"],
