@@ -168,6 +168,9 @@ h1 em::after {
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .card:hover, .card:focus-within { transform: translateY(-5px); border-color: transparent; box-shadow: var(--shadow); }
+/* The transform above traps the menu's z-index inside its card, so the whole
+   card has to rise above the next ones while its menu is open. */
+.card:has(.formats[open]) { z-index: 3; }
 .time {
     align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
     font: 500 0.8rem/1 var(--sans); color: var(--warm-ink); background: var(--warm-soft);
@@ -197,6 +200,10 @@ h1 em::after {
 .card.draft .art img { filter: grayscale(1); opacity: 0.6; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease, opacity 0.3s ease; }
 .card.draft .says { color: var(--muted); }
 .card.draft:hover .art img, .card.draft:focus-within .art img { filter: grayscale(0.4); opacity: 0.85; }
+@media (prefers-color-scheme: dark) {
+    .card.draft .art img { filter: brightness(1.03) contrast(1.08) invert(1) hue-rotate(204deg) saturate(0.7) grayscale(1); }
+    .card.draft:hover .art img, .card.draft:focus-within .art img { filter: brightness(1.03) contrast(1.08) invert(1) hue-rotate(204deg) saturate(0.7) grayscale(0.4); }
+}
 
 /* Other formats: a small menu that opens above its button, for the books
    that have a PDF, an EPUB and a French edition. Stays above the card's link. */
@@ -223,6 +230,7 @@ h1 em::after {
 
 footer { margin-top: auto; border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: 0.86rem; }
 footer p { margin: 0; text-align: center; text-wrap: balance; }
+footer p + p { margin-top: 6px; }
 footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
 footer a:hover { color: var(--ink); border-color: var(--ink); }
 
@@ -338,6 +346,7 @@ footer a:hover { color: var(--ink); border-color: var(--ink); }
 <footer>
     <div class="wrap">
         <p>The books are written under the umbrella of the <a href="https://thephp.foundation/">PHP Foundation</a>. The manual lives on <a href="https://www.php.net/manual/en/">php.net</a>, the books and this page on <a href="https://github.com/Halleck45/phpbooks">GitHub</a>.</p>
+        <p>© Damien Seguy and Jean-François Lépine. The books are written with the support of the PHP Foundation and released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
     </div>
 </footer>
 <script>

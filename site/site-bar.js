@@ -11,6 +11,11 @@
     var labels = fr
         ? { books: 'Les livres', manual: 'Le manuel', github: 'Les livres sur GitHub' }
         : { books: 'The books', manual: 'The manual', github: 'The books on GitHub' };
+    var license = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>';
+    var foundation = '<a href="https://thephp.foundation/">PHP Foundation</a>';
+    var colophon = fr
+        ? '© Damien Seguy et Jean-François Lépine. Écrit avec le soutien de la ' + foundation + ', publié sous licence ' + license + '.'
+        : '© Damien Seguy and Jean-François Lépine. Written with the support of the ' + foundation + ', released under ' + license + '.';
     var github = 'https://github.com/Halleck45/phpbooks';
     var githubIcon = '<svg viewBox="0 0 16 16" fill="currentColor" class="site-bar-github" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
 
@@ -38,6 +43,9 @@
         '#mdbook-menu-bar.sticky, #mdbook-menu-bar-hover-placeholder:hover + #mdbook-menu-bar,',
         '#mdbook-menu-bar:hover, html.sidebar-visible #mdbook-menu-bar { top: var(--site-bar-height) !important; }',
         '@media (max-width: 480px) { .site-bar { padding: 0 16px; gap: 18px; } .site-bar nav { gap: 18px; } }',
+        '.site-colophon { margin: 48px 0 16px; padding-top: 14px; border-top: 1px solid var(--table-border-color);',
+        '  color: var(--icons); font-size: 1.4rem; }',
+        '.site-colophon a { color: inherit; text-decoration: underline; }',
         '@media print { .site-bar { display: none; } body { padding-top: 0; } }'
     ].join('\n');
 
@@ -58,6 +66,15 @@
             '<a href="' + github + '" aria-label="' + labels.github + '" title="' + labels.github + '">' + githubIcon + '</a>' +
             '</nav>';
         document.body.insertBefore(bar, document.body.firstChild);
+
+        // Copyright and license under every page, and once at the end of print.html, hence the PDF.
+        var main = document.querySelector('main');
+        if (main) {
+            var footer = document.createElement('footer');
+            footer.className = 'site-colophon';
+            footer.innerHTML = colophon;
+            main.appendChild(footer);
+        }
     }
 
     if (document.readyState === 'loading') {

@@ -23,3 +23,7 @@ Built-in PHP functions link to the php.net manual through `<book>/theme/phpnet-l
 ## Publish
 
 A push to `main` builds everything and deploys `_site/` to GitHub Pages. A tag `vX.Y.Z` also creates a release with the PDF editions attached.
+
+## License
+
+© Damien Seguy and Jean-François Lépine. The books are written with the support of the PHP Foundation and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may share and adapt them, including commercially, as long as you credit the authors. Full text in `LICENSE`.

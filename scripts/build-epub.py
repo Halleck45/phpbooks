@@ -30,6 +30,10 @@ EMOJI = re.compile(r"[\U0001F000-\U0001FFFF☀-➿]\s*")
 VERSION = re.compile(r"\s+-\s+\d+(\.\d+)*$")
 CSS = Path(__file__).with_name("epub.css")
 IMAGE_WIDTH = 1200
+RIGHTS = {
+    "en": "© Damien Seguy and Jean-François Lépine. Written with the support of the PHP Foundation, released under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+    "fr": "© Damien Seguy et Jean-François Lépine. Écrit avec le soutien de la PHP Foundation, publié sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+}
 
 
 def chapters(summary):
@@ -140,6 +144,7 @@ def main(book_dir, src_dir, html_dir, output):
             f"--css={CSS}", f"--output={Path(output).resolve()}",
         ]
         cmd += [f"--metadata=author:{a}" for a in config.get("authors", [])]
+        cmd.append(f"--metadata=rights:{RIGHTS[language]}")
         if config.get("description") and language == config.get("language", "en"):
             cmd.append(f"--metadata=description:{config['description']}")
         cover = src_dir / "images" / "ch00-cover.png"
