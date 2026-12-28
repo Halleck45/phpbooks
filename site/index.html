@@ -166,6 +166,9 @@ h1 em::after {
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .card:hover, .card:focus-within { transform: translateY(-5px); border-color: transparent; box-shadow: var(--shadow); }
+/* The transform above traps the menu's z-index inside its card, so the whole
+   card has to rise above the next ones while its menu is open. */
+.card:has(.formats[open]) { z-index: 3; }
 .time {
     align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
     font: 500 0.8rem/1 var(--sans); color: var(--warm-ink); background: var(--warm-soft);
