@@ -90,18 +90,18 @@ h1 {
 .pitch p { margin: 0 0 16px; max-width: 31em; font-size: 1.12rem; line-height: 1.6; text-wrap: pretty; }
 .pitch .aside { color: var(--muted); font-size: 1rem; }
 
-.fan { position: relative; height: 470px; }
+.fan { position: relative; height: 470px; transform: scale(0.84); }
 .fan .fan-card, .og-fan .card { position: absolute; perspective: none; }
 .fan .face, .og-fan .face { backface-visibility: visible; -webkit-backface-visibility: visible; box-shadow: var(--lift); }
 .fan-card {
     top: 26px; left: 50%; width: 236px; margin-left: -118px;
     transform-origin: 50% 115%; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.fan-card:nth-child(1) { transform: rotate(-12deg) translateX(-118px) translateY(16px); }
+.fan-card:nth-child(1) { transform: rotate(-12deg) translateX(-158px) translateY(16px); }
 .fan-card:nth-child(2) { transform: rotate(-1.5deg) translateY(-8px); z-index: 1; }
-.fan-card:nth-child(3) { transform: rotate(9deg) translateX(112px) translateY(12px); z-index: 2; }
-.fan:hover .fan-card:nth-child(1) { transform: rotate(-15deg) translateX(-140px) translateY(16px); }
-.fan:hover .fan-card:nth-child(3) { transform: rotate(12deg) translateX(134px) translateY(12px); }
+.fan-card:nth-child(3) { transform: rotate(9deg) translateX(152px) translateY(12px); z-index: 2; }
+.fan:hover .fan-card:nth-child(1) { transform: rotate(-15deg) translateX(-172px) translateY(16px); }
+.fan:hover .fan-card:nth-child(3) { transform: rotate(12deg) translateX(166px) translateY(12px); }
 
 /* The deck */
 .cards { list-style: none; margin: 0; padding: 0 0 72px; display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 40px 32px; }
@@ -124,11 +124,29 @@ h1 {
 .turn { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: inherit; }
 .turn:focus-visible { outline-offset: 4px; }
 
+/* The corners of a playing card, on both faces. On the claim side the red suits
+   turn to coral, since red ink would sink into the indigo. */
+.index {
+    position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.6cqi; width: 9cqi;
+    font: 600 8.4cqi/1 var(--serif); letter-spacing: -0.06em; pointer-events: none; color: var(--suit);
+}
+.index svg { width: 6cqi; height: 6cqi; fill: currentColor; }
+.index.br { transform: rotate(180deg); }
+.front .index { --suit: var(--cream); }
+.front .index.hearts, .front .index.diamonds { --suit: #ff9d8a; }
+.front .index.tl { left: 7cqi; top: 7.5cqi; }
+.front .index.br { right: 7cqi; bottom: 7.5cqi; }
+.back .index { --suit: var(--cream-ink); flex-direction: row; justify-content: center; width: auto; font-size: 7cqi; gap: 1cqi; }
+.back .index svg { width: 5cqi; height: 5cqi; }
+.back .index.hearts, .back .index.diamonds { --suit: #c0392b; }
+.back .index.tl { left: 8cqi; top: 8cqi; }
+.back .index.br { right: 8cqi; bottom: 5.4cqi; }
+
 /* The claim side: indigo stock, the deck's drawing in faint cream lines, a
-   printed frame, the claim in cream. The drawing is black ink on white
+   printed frame, the claim in cream above the elephant of the medallion. The drawing is black ink on white
    (illustrations.md); inverted and screened, its lines lighten the indigo. */
 .front {
-    color: var(--cream); justify-content: flex-start; padding: 30cqi 12cqi 18cqi;
+    color: var(--cream); padding: 0;
     background:
         radial-gradient(130% 70% at 15% -5%, rgba(255, 255, 255, 0.16), transparent 60%),
         radial-gradient(120% 80% at 100% 110%, rgba(0, 0, 0, 0.22), transparent 60%),
@@ -138,39 +156,32 @@ h1 {
 .front::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: url("__CARD_BACK__") center / cover no-repeat; /* build.py: the .webp if made, else the .png */
-    filter: invert(1); mix-blend-mode: screen; opacity: 0.13;
+    filter: invert(1); mix-blend-mode: screen; opacity: 0.2;
 }
 .front::before {
     content: ""; position: absolute; inset: 4cqi; border-radius: 2.6cqi;
     border: 0.35cqi solid rgba(251, 247, 238, 0.22); pointer-events: none;
 }
+/* Centred between the corner index and the medallion, which starts at 66cqi. */
 .claim {
-    position: relative; margin: 0; font: 400 12cqi/1.04 var(--serif); letter-spacing: -0.03em; text-wrap: balance;
+    position: absolute; left: 10cqi; right: 10cqi; top: 24cqi; height: 40cqi; margin: 0;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font: 400 11.4cqi/1.04 var(--serif); letter-spacing: -0.03em; text-wrap: balance;
     font-variation-settings: "opsz" 144;
 }
-.claim::before {
-    content: "\201C"; position: absolute; left: -1.5cqi; top: -0.72em; font: italic 500 2.3em/1 var(--serif);
-    color: var(--amber);
-}
-/* The skeptical elephant (images/logo.png), cream lines rising from the bottom edge. */
-.mascot {
-    position: absolute; right: 3cqi; bottom: -6cqi; width: 62cqi; aspect-ratio: 1; pointer-events: none;
-    background: url("__MASCOT__") center bottom / contain no-repeat;
-    filter: invert(1); mix-blend-mode: screen; opacity: 0.92;
-}
 .mark {
-    position: absolute; left: 9cqi; bottom: 9.2cqi; margin: 0; text-align: left;
-    font: italic 400 4.6cqi var(--serif); color: rgba(251, 247, 238, 0.62); letter-spacing: 0.01em;
+    position: absolute; left: 0; right: 0; bottom: 8.6cqi; margin: 0; text-align: center;
+    font: italic 400 6cqi var(--serif); color: rgba(251, 247, 238, 0.75); letter-spacing: 0.01em;
 }
 
 /* The answer side: cream stock, the verdict stamp, the picture, the evidence. */
 .back { color: var(--cream-ink); background: var(--cream); padding: 8cqi 8cqi 6.5cqi; }
 .back::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.4cqi; background: var(--v); }
-.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5cqi; }
+.head { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 5cqi; }
 .stamp {
     margin: 0; padding: 1.3cqi 3cqi 1.4cqi;
     font: 600 3.8cqi/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--v);
-    border: 0.55cqi solid currentColor; border-radius: 1.4cqi; transform: rotate(-3deg); transform-origin: left center;
+    border: 0.55cqi solid currentColor; border-radius: 1.4cqi; transform: rotate(-3deg); transform-origin: right center;
 }
 .retort { margin: 0 0 5cqi; font: 450 6.6cqi/1.14 var(--serif); letter-spacing: -0.018em; text-wrap: balance; font-variation-settings: "opsz" 72; }
 .answer { margin: 4.5cqi 0 0; font: 400 3.95cqi/1.48 var(--sans); color: #45414f; text-wrap: pretty; }
@@ -179,10 +190,10 @@ h1 {
 .sources a, .foot a { position: relative; z-index: 4; }
 .sources a { color: inherit; text-decoration-color: rgba(119, 114, 127, 0.45); text-underline-offset: 0.2em; }
 .sources a:hover { color: var(--cream-ink); }
-.foot { display: flex; justify-content: space-between; gap: 4cqi; margin: 3cqi 0 0; padding-top: 3cqi; border-top: 1px solid var(--cream-line); font: 500 3.4cqi/1.2 var(--sans); }
+.foot { margin: 3cqi 0 0; padding: 3cqi 16cqi 0 0; border-top: 1px solid var(--cream-line); font: 500 3.4cqi/1.2 var(--sans); }
 .foot a { color: var(--v); text-decoration: none; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.foot.url { color: var(--cream-muted); font-weight: 400; }
+.foot.url { color: var(--cream-muted); font-weight: 400; font-size: 2.9cqi; text-wrap: balance; }
 
 /* The picture */
 .viz { margin: 0; padding: 4.2cqi 4.4cqi 3.6cqi; background: var(--panel); border-radius: 3cqi; }
@@ -246,7 +257,7 @@ h1 {
 .vote .tally { position: relative; display: flex; height: 10cqi; gap: 0.5cqi; margin: 5cqi 0 0; }
 .vote .yes, .vote .no { display: flex; align-items: center; padding: 0 2.4cqi; font: 600 3.4cqi/1 var(--sans); color: #fff; }
 .vote .yes { width: var(--w); background: var(--violet); border-radius: 1.6cqi 0 0 1.6cqi; }
-.vote .no { flex: 1; background: var(--bar); color: var(--cream-ink); border-radius: 0 1.6cqi 1.6cqi 0; }
+.vote .no { flex: 1; justify-content: flex-end; background: var(--bar); color: var(--cream-ink); border-radius: 0 1.6cqi 1.6cqi 0; }
 .vote .bar23 { position: absolute; left: 66.67%; top: -4.6cqi; bottom: -1.4cqi; width: 0.45cqi; background: var(--amber); }
 .vote .bar23 i { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 0.6cqi; font: italic 500 2.9cqi/1 var(--serif); color: var(--cream-ink); white-space: nowrap; }
 
@@ -319,8 +330,10 @@ footer p { margin: 0; text-align: center; text-wrap: balance; }
 footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
 footer a:hover { color: var(--ink); border-color: var(--ink); }
 
-@media (max-width: 960px) {
+@media (max-width: 1240px) {
     .hero { grid-template-columns: 1fr; padding: 32px 0 40px; }
+}
+@media (max-width: 960px) {
     .fan { height: 420px; }
     .fan-card { width: 210px; margin-left: -105px; }
 }
@@ -371,8 +384,8 @@ footer a:hover { color: var(--ink); border-color: var(--ink); }
 .og-retort { margin: 0 0 40px; font: 400 52px/1.1 var(--serif); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; font-variation-settings: "opsz" 144; }
 .og-url, .og-sub { margin: 0; font: 400 26px/1.4 var(--sans); color: var(--muted); }
 .og-title { margin: 0 0 22px; font: 400 128px/1 var(--serif); letter-spacing: -0.04em; color: var(--ink); font-variation-settings: "opsz" 144; }
-.og-fan { position: relative; flex: none; width: 470px; height: 560px; }
+.og-fan { transform: scale(0.88); position: relative; flex: none; width: 470px; height: 560px; }
 .og-fan .card { top: 20px; left: 50%; width: 236px; margin-left: -118px; transform-origin: 50% 115%; }
-.og-fan .card:nth-child(1) { transform: rotate(-12deg) translateX(-120px) translateY(16px); }
+.og-fan .card:nth-child(1) { transform: rotate(-12deg) translateX(-158px) translateY(16px); }
 .og-fan .card:nth-child(2) { transform: rotate(-1.5deg) translateY(-8px); }
-.og-fan .card:nth-child(3) { transform: rotate(9deg) translateX(114px) translateY(12px); }
+.og-fan .card:nth-child(3) { transform: rotate(9deg) translateX(152px) translateY(12px); }

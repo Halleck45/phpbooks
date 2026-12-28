@@ -27,6 +27,16 @@ MAX_WORDS = 48     # beyond this the back of a printed card overflows
 PER_SHEET = 6      # 3 x 2 cards of 66 x 110 mm on A4
 COLS = 3
 
+# A full deck: every rank once in every suit. The drawings are paths rather than
+# the characters, which phones replace with emoji.
+SUITS = {
+    "spades": "M12 1.5C9.5 6 2.5 9.6 2.5 14.6c0 2.7 2 4.7 4.5 4.7 1.6 0 3-.8 3.9-2-.2 2.3-1 4-2.7 5.2h7.6c-1.7-1.2-2.5-2.9-2.7-5.2.9 1.2 2.3 2 3.9 2 2.5 0 4.5-2 4.5-4.7C21.5 9.6 14.5 6 12 1.5z",
+    "hearts": "M12 22C9.5 18 2 14 2 8c0-3.1 2.3-5.5 5.2-5.5 2.1 0 3.9 1.2 4.8 3.1.9-1.9 2.7-3.1 4.8-3.1C19.7 2.5 22 4.9 22 8c0 6-7.5 10-10 14z",
+    "diamonds": "M12 1.5C14.2 5.5 17 9 20 12c-3 3-5.8 6.5-8 10.5C9.8 18.5 7 15 4 12c3-3 5.8-6.5 8-10.5z",
+    "clubs": "M12 1.5a4.8 4.8 0 0 0-3.9 7.6A4.8 4.8 0 1 0 10.9 16.3c-.2 2.7-1 4.8-2.7 6.2h7.6c-1.7-1.4-2.5-3.5-2.7-6.2A4.8 4.8 0 1 0 15.9 9.1 4.8 4.8 0 0 0 12 1.5z",
+}
+RANKS = ("A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2")
+
 VERDICTS = {
     "false": "False",
     "outdated": "Outdated",
@@ -65,24 +75,28 @@ def art(name):
 
 def stylesheet():
     css = (HERE / "cards.css").read_text()
-    for slot, name in (("__CARD_BACK__", "card-back"), ("__MASCOT__", "logo")):
-        found = art(name)
-        css = css.replace(f'url("{slot}")', f'url("{found}")' if found else "none")
-    return css
+    found = art("card-back")
+    return css.replace('url("__CARD_BACK__")', f'url("{found}")' if found else "none")
 
 
 def load():
     cards = tomllib.loads((HERE / "cards.toml").read_text())["card"]
-    errors, seen = [], set()
+    errors, seen, dealt = [], set(), set()
     chapters = {p.stem for p in (HERE.parent / "skeptic" / "src").glob("ch*.md")}
     for c in cards:
         name = c.get("slug", "?")
-        for key in ("slug", "verdict", "claim", "retort", "answer", "read", "sources"):
+        for key in ("slug", "suit", "rank", "verdict", "claim", "retort", "answer", "read", "sources"):
             if not c.get(key):
                 errors.append(f"{name}: missing {key}")
         if name in seen:
             errors.append(f"{name}: duplicate slug")
         seen.add(name)
+        place = (c.get("suit"), c.get("rank"))
+        if place[0] not in SUITS or place[1] not in RANKS:
+            errors.append(f"{name}: no such card, {place[1]} of {place[0]}")
+        if place in dealt:
+            errors.append(f"{name}: {place[1]} of {place[0]} is already taken")
+        dealt.add(place)
         if c.get("verdict") not in VERDICTS:
             errors.append(f"{name}: unknown verdict {c.get('verdict')}")
         if c.get("read") not in chapters:
@@ -97,16 +111,27 @@ def load():
         for field in ("claim", "retort", "answer"):
             if "\u2014" in c.get(field, "") or "\u2013" in c.get(field, ""):
                 errors.append(f"{name}: dash in {field}")
+    errors += [f"missing card: {rank} of {suit}" for suit in SUITS for rank in RANKS if (suit, rank) not in dealt]
     if errors:
         sys.exit("cards.toml:\n  " + "\n  ".join(errors))
     return cards
 
 
+def index_marks(c):
+    """The rank and the suit, in two opposite corners like on any playing card."""
+    mark = f'{c["rank"]}<svg viewBox="0 0 24 24"><path d="{SUITS[c["suit"]]}"/></svg>'
+    return "".join(f'<span class="index {corner} {c["suit"]}" aria-hidden="true">{mark}</span>' for corner in ("tl", "br"))
+
+
+def hand(cards):
+    """The three aces fanned out on the home page and on its link preview."""
+    return [c for c in cards if c["rank"] == "A"][2::-1]
+
+
 def front(c, turn=""):
     return (
-        f'<div class="face front">{turn}'
+        f'<div class="face front">{turn}{index_marks(c)}'
         f'<p class="claim">{e(c["claim"])}</p>'
-        f'<span class="mascot" aria-hidden="true"></span>'
         f'<p class="mark">Says who?</p>'
         f'</div>'
     )
@@ -126,7 +151,7 @@ def back(c, root, mode, turn="", attrs=""):
     else:
         foot = f'<p class="foot url">php-books.net/cards/{c["slug"]}</p>'
     return (
-        f'<div class="face back"{attrs}>{turn}'
+        f'<div class="face back"{attrs}>{turn}{index_marks(c)}'
         f'<div class="head"><p class="stamp">{e(c.get("stamp", VERDICTS[c["verdict"]]))}</p></div>'
         f'<p class="retort">{e(c["retort"])}</p>'
         f'{c["chart_html"]}'
@@ -201,7 +226,7 @@ def home(cards, root, opened=None):
     """The deck. On a card's own page the same deck, with that card open over it."""
     fan = "".join(
         f'<a class="fan-card card v-{c["verdict"]}" href="{root}{c["slug"]}/" data-slug="{c["slug"]}" tabindex="-1" aria-hidden="true">{front(c)}</a>'
-        for c in cards[2::-1]
+        for c in hand(cards)
     )
     deck = "\n".join(card(c, root) for c in cards)
     # Without JavaScript the opened card still shows, prerendered in the viewer.
@@ -296,7 +321,7 @@ def printable(cards):
 def og_page(c):
     """1200 x 630, screenshotted by `make og`. Same CSS as the site."""
     if c is None:
-        fan = "".join(f'<div class="card v-{x["verdict"]}">{front(x)}</div>' for x in load()[2::-1])
+        fan = "".join(f'<div class="card v-{x["verdict"]}">{front(x)}</div>' for x in hand(load()))
         inner = f'<div class="og-text"><p class="og-title">Says who?</p><p class="og-sub">php-books.net/cards</p></div><div class="fan og-fan">{fan}</div>'
     else:
         inner = (
