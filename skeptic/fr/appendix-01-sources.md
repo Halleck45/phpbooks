@@ -138,6 +138,10 @@ Les graphiques sont générés à partir des fichiers de données de `charts/dat
 
 - Tous les chiffres sont repris des chapitres ci-dessus et portent les mêmes sources.
 
+## Le jeu de cartes
+
+- Premières versions publiques citées sur les cartes [Says who?](https://php-books.net/cards/) : PHP en juin 1995 https://www.php.net/manual/en/history.php.php ; Ruby en 1995 https://www.ruby-lang.org/en/about/ ; Python en 1991 https://docs.python.org/3/license.html ; Java en mai 1995 et JavaScript en décembre 1995, d'après Wikipédia, source secondaire https://en.wikipedia.org/wiki/Java_(programming_language) et https://en.wikipedia.org/wiki/JavaScript . Vérifié le 28 décembre 2026.
+
 ## Non utilisés, et pourquoi
 
 Chiffres qui circulent sur PHP et que le livre a laissés de côté parce qu'aucune source primaire n'a pu être trouvée, ou parce que la source primaire les contredit :

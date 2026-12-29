@@ -19,3 +19,6 @@ engineering/book-fr
 engineering/book.pdf
 engineering/book-fr.pdf
 *.epub
+cards/dist
+cards/og
+cards/__pycache__

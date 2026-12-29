@@ -138,6 +138,10 @@ Charts are generated from the data files in `charts/data/`, each of which repeat
 
 - All figures are repeated from the chapters above and carry the same sources.
 
+## The Deck of Cards
+
+- First public releases quoted on the [Says who?](https://php-books.net/cards/) cards: PHP in June 1995 https://www.php.net/manual/en/history.php.php ; Ruby in 1995 https://www.ruby-lang.org/en/about/ ; Python in 1991 https://docs.python.org/3/license.html ; Java in May 1995 and JavaScript in December 1995, from Wikipedia, a secondary source https://en.wikipedia.org/wiki/Java_(programming_language) and https://en.wikipedia.org/wiki/JavaScript . Checked 28 December 2026.
+
 ## Not used, and why
 
 Figures that circulate about PHP and that I left out because no primary source could be found, or because the primary source contradicts them:
