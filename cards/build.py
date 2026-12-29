@@ -131,7 +131,8 @@ def hand(cards):
 def front(c, turn=""):
     return (
         f'<div class="face front">{turn}{index_marks(c)}'
-        f'<p class="claim">{e(c["claim"])}</p>'
+        # The display serif draws = with hairlines too thin to see on a card.
+        f'<p class="claim"><span>{e(c["claim"]).replace("==", '<span class="op">==</span>')}</span></p>'
         f'<p class="mark">Says who?</p>'
         f'</div>'
     )

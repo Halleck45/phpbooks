@@ -169,6 +169,7 @@ h1 {
     font: 400 11.4cqi/1.04 var(--serif); letter-spacing: -0.03em; text-wrap: balance;
     font-variation-settings: "opsz" 144;
 }
+.claim .op { font: 500 0.8em/1 var(--mono); letter-spacing: 0; font-variant-ligatures: none; }
 .mark {
     position: absolute; left: 0; right: 0; bottom: 8.6cqi; margin: 0; text-align: center;
     font: italic 400 6cqi var(--serif); color: rgba(251, 247, 238, 0.75); letter-spacing: 0.01em;
