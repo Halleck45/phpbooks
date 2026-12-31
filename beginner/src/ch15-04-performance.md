@@ -1,6 +1,6 @@
 # Performance: Loops vs. Generators vs. Array Functions
 
-Square two million integers and add them up. You can write that as a plain loop, with `array_map()`, or with a generator, and the three programs print the same number. **They do not cost the same, and cost means two things here, time and memory, that do not always move together.** Rather than guess, measure.
+Suppose you want to square two million integers and add them up. You can write that as a plain loop, with `array_map()`, or with a generator, and get the same number. **The three programs do not use the same time and memory.** This section measures both.
 
 ## A small benchmark
 
@@ -45,22 +45,18 @@ generator         ~170 ms   peak memory:   2 MB
 
 <img src="images/ch15-three-ways.png" alt="Three runners on a track: the loop sprints ahead carrying a small cup, the array functions lag under two enormous sacks, and the generator carries a small cup but stops at every step to hand over one value" width="600">
 
-Take the exact numbers with a grain of salt: they shift with your PHP version, your hardware and whatever else is running. The *shape* of the result is what to trust. **The plain loop is the fastest and the leanest, full stop.** The array-function version is the slowest and by far the hungriest: `range()` builds a two-million-element array, then `array_map()` builds a second one to hold the squares, and both exist at once before `array_sum()` even starts. The generator lands in between on time, since pausing and resuming a function two million times has a real cost, but it matches the loop's flat memory use, because it never holds more than one value.
+You will get different numbers on your machine, depending on your PHP version and your hardware. **In this measurement, the plain loop is the fastest, and uses as little memory as the generator.** The array functions take more time and 66 MB, because `range()` builds an array of two million elements, then `array_map()` builds a second one. The generator is the slowest, since PHP pauses and resumes the function two million times, but it uses very little memory, because it only keeps one value at a time.
 
-## Reading that honestly
+## Which one to use
 
-None of this means "always write loops". The three tools are good at different things, and choosing one means knowing which thing you need.
+Speed is only one of the reasons to choose between them.
 
-**A `for` or `foreach` loop is the fastest option, and often the clearest.** There is nothing to learn, just a variable changing on every pass. Reach for it when speed matters, when the logic is more than a one-line transformation, or whenever you are unsure. It is rarely the wrong default.
+**Use a `for` or `foreach` loop** when speed matters, when you need more than one line of logic, or when you are not sure.
 
-**A generator trades a little speed for memory that does not grow with the input.** A huge file, an API you page through, an endless sequence: that is its territory. You saw it pay off in `phpgrep`, printing its first match before the file was finished. If the whole series would comfortably fit in memory anyway, the pause-and-resume overhead buys you nothing.
+**Use a generator for data that is too large for memory**, such as a huge file or an API with many pages, as you did in `phpgrep`. If all the data fits easily in memory, you do not need one.
 
-**`array_map()` and `array_filter()` are often the most readable option for small and medium data already in memory.** A one-line `array_map(fn($x) => ..., $items)` reads better than the five-line loop it replaces, and that is a real win. What they are not is a memory saving: each one builds a brand-new array on top of the one you gave it. For a hundred items, irrelevant. For millions, it is the 66 MB you just saw.
+**Use `array_map()` and `array_filter()` for a simple operation on a small or medium array.** One line with `array_map(fn($x) => ..., $items)` is often easier to read than a loop. Each of these functions builds a new array, which only matters with a very large number of items.
 
-## A decision rule, not a table
+## Measure your own code
 
-If the data is small enough that you would never think twice about holding it all in memory, pick whichever reads best where it is called: usually an array function for a simple transformation, a loop for anything with real logic in it. If the data is large, unbounded or expensive to produce (a big file, a database cursor, anything you page through), pick a generator and accept the modest overhead in exchange for memory that stays put. And if you are chasing raw speed on a hot path, and you have measured that it matters, the plain loop is still, quietly, the fastest thing PHP gives you.
-
-> Small data: whatever reads best. Big data: a generator. Hot path: a loop, once you have measured.
-
-Do not guess which case is yours. The benchmark above is a dozen lines. Measure your own, if the question matters enough to ask it.
+With small data, choose the version that is easiest to read, because you will not notice the difference in speed. If you think a part of your program is too slow, write a short benchmark like the one above before you change it.

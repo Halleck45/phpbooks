@@ -17,7 +17,7 @@ Each version has a section below, with its release date, its support window and 
 | PHP 8.4 | 21 Nov 2024 | 31 Dec 2026 | 31 Dec 2028 |
 | PHP 8.5 | 20 Nov 2025 | 31 Dec 2027 | 31 Dec 2029 |
 
-The pattern to retain from the table is eleven consecutive yearly releases, each between 20 November and 8 December. The schedule of the next one is published on wiki.php.net months in advance, with its feature freeze and release candidate dates.
+The table shows eleven consecutive yearly releases since PHP 7.0, each between 20 November and 8 December. The schedule of the next one is published on wiki.php.net months in advance, with its feature freeze and release candidate dates.
 
 ## PHP 7.0, December 2015
 

@@ -1,6 +1,6 @@
 # Syntax
 
-**PHP looks like C with a `$` in front of every variable, `->` for members, and `.` for string concatenation.** If you read Java, JavaScript or C#, you already read PHP. The rest of this chapter is the list of places where your fingers will type the wrong thing.
+**PHP looks like C with a `$` in front of every variable, `->` for members, and `.` for string concatenation.** If you read Java, JavaScript or C#, you can already read most PHP. This chapter lists the places where you are likely to type the wrong thing.
 
 ## One file, top to bottom
 
@@ -17,7 +17,7 @@ echo 'Hello, ' . $name . '! Count: ' . $count . PHP_EOL;
 
 The file opens with `<?php`. Everything before that tag, even a blank line, is sent to the output as-is, because PHP began life as a template language. **A file that contains only code opens with `<?php` and never closes the tag**: a `?>` at the end followed by a stray newline would leak that newline into your HTTP response.
 
-`declare(strict_types=1);` comes next, on its own line. It turns off automatic conversion of scalar arguments in calls made from this file. [Types](ch03-types.md) explains exactly what it does and does not cover. For now: put it in every file, and think of a file without it as a file with a warning sign on it.
+`declare(strict_types=1);` comes next, on its own line. It turns off automatic conversion of scalar arguments in calls made from this file. [Types](ch03-types.md) explains exactly what it does and does not cover. For now, put it in every file.
 
 Variables start with `$` and are never declared. Assign, and the variable exists. There is no `let`, no `var`, no type in front. Variable names are case-sensitive; function and class names are not, though nobody relies on that.
 
@@ -62,7 +62,7 @@ echo $html, PHP_EOL, $raw, PHP_EOL;
 
 ## Three arrows
 
-PHP has three arrow-shaped tokens, and they never overlap.
+PHP has three tokens for access and pairing, each with its own use.
 
 `->` reaches into an instance: `$user->name`, `$user->save()`. `::` reaches into a class: `User::create()`, `User::MAX_AGE`, `self::$count`. `=>` pairs a key with a value inside an array literal or a `match` arm: `['id' => 1]`.
 
@@ -93,7 +93,7 @@ Inside a method, the current instance is `$this`. Classes and objects get their 
 
 ## Equality
 
-**Use `===`. Treat `==` as a legacy operator.** The double equals converts both sides to a common type before comparing, which produced the famous absurdities of old PHP. Since PHP 8 a number compared to a non-numeric string is compared as strings, so `0 == 'foo'` is `false` and `'1' == '01'` is still `true`. Saner, but still a guessing game. Triple equals compares value and type, with no guessing.
+**Use `===`. Treat `==` as a legacy operator.** The double equals converts both sides to a common type before comparing, which gave surprising results in old PHP. Since PHP 8 a number compared to a non-numeric string is compared as strings, so `0 == 'foo'` is `false` and `'1' == '01'` is still `true`. Triple equals compares value and type, without converting anything.
 
 The same rule applies to `!==` versus `!=`, and to `in_array()` and `array_search()`, which take a third `true` argument to compare strictly.
 
@@ -117,7 +117,7 @@ var_dump($debug, $config['level'], $length, $mode);
 
 `??` is null coalescing and also swallows "undefined key" and "undefined variable", which makes it the idiomatic way to read an optional array entry. `??=` assigns only when the left side is null or missing. `?->` (PHP 8.0) stops a chain at the first null and yields null. The shorthand ternary `?:` exists too (`$a ?: $b` returns `$a` if truthy), and is fine with booleans, misleading with anything else.
 
-## Control flow, all at once
+## Control flow
 
 ```php
 <?php
@@ -154,11 +154,11 @@ $label = match (true) {
 echo $label, PHP_EOL;
 ```
 
-Nothing here needs explaining except two details. `foreach` is the loop for arrays and any iterable, and it gives you the key and the value together with `as $key => $value`. `match` is an expression, compares with `===`, has no fall-through, and throws if nothing matches; `switch` still exists, compares with `==`, falls through, and is what you find in older code. [Enums and match](ch07-enums-and-match.md) shows what `match` is for.
+You will recognise most of this, so here are two details. `foreach` is the loop for arrays and any iterable, and it gives you the key and the value together with `as $key => $value`. `match` is an expression, compares with `===`, has no fall-through, and throws if nothing matches; `switch` still exists, compares with `==`, falls through, and is what you find in older code. [Enums and match](ch07-enums-and-match.md) shows where `match` helps most.
 
 <img src="images/ch02-three-arrows.png" alt="Three signposts side by side: an arrow labelled -> pointing at a single object, an arrow labelled :: pointing at a blueprint of a class, and a double arrow labelled => joining a key card to a value card" width="560">
 
-## Everything else on one screen
+## Namespaces, constants, comments, unpacking
 
 ```php
 <?php
@@ -195,7 +195,7 @@ echo total(...$parts), PHP_EOL; // 350: ... unpacks on both sides
 
 | | Python | JavaScript | Java | PHP |
 |---|---|---|---|---|
-| Concatenate | `a + b` | `a + b` | `a + b` | `$a . $b` |
+| Concatenate | `a + b` | `a + b` | `a + b` | `$a. $b` |
 | Strict equality | `a == b` | `a === b` | `a.equals(b)` | `$a === $b` |
 | Null coalescing | `a or b` | `a ?? b` | (none) | `$a ?? $b` |
 | Null-safe member | (none) | `a?.b` | (none) | `$a?->b` |
@@ -208,10 +208,10 @@ echo total(...$parts), PHP_EOL; // 350: ... unpacks on both sides
 
 ## The trap
 
-Two things trip every newcomer in the first hour. The first is `==`: a comparison that looks right, passes the obvious tests, and then decides that `'1e1' == '10'` and `null == false`. Type `===` until it is a reflex, and let `strict_types` catch the rest.
+You will probably trip on two things early. The first is `==`: a comparison looks right and passes the obvious tests, but `'1e1' == '10'` and `null == false` are both true. Use `===` everywhere.
 
-The second is the standard library. `strpos($haystack, $needle)` but `array_search($needle, $haystack)`. `str_replace` with underscores, `strlen` without. `array_key_exists` next to `in_array`. **The naming was never designed; it accumulated.** Newer functions are consistent (`str_contains`, `array_is_list`, `array_find`), the old ones will not change, and the fix is not memory but an editor with completion and a static analyser that flags the wrong argument order.
+The second is the standard library. `strpos($haystack, $needle)` but `array_search($needle, $haystack)`. `str_replace` with underscores, `strlen` without. `array_key_exists` next to `in_array`. **Different people named these functions over the years, without a common rule.** Newer functions are consistent (`str_contains`, `array_is_list`, `array_find`), the old ones will not change. Use an editor with completion and a static analyser that flags the wrong argument order.
 
 <img src="images/ch02-library-drawers.png" alt="A tall chest of drawers, each drawer labelled with a PHP function name in a different lettering style, some with underscores and some without, and a small elephant holding a flashlight that lights up the right drawer" width="420">
 
-With the syntax out of the way, the interesting questions start. What does `int` actually enforce? [Types](ch03-types.md) answers that with more nuance than you might like.
+[Types](ch03-types.md) explains what PHP checks when you declare a parameter as `int`.

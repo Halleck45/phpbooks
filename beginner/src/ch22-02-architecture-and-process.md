@@ -2,26 +2,24 @@
 
 ## Architecture
 
-Past a handful of files, "where does this piece of code live, and why there" stops being obvious. It becomes a discipline of its own. You have already practiced its smallest form: the Strategy pattern in [Chapter 17](ch17-04-oop-design-patterns.md) pulled varying behavior out behind an interface, so the class using it never needed to know which version it received. **Architecture is that same instinct, applied to a whole codebase instead of one class.**
+**Architecture is the way you organize the code of a whole project**: which classes you write, where you put them, and which ones can use which others. With the Strategy pattern in [Chapter 17](ch17-04-oop-design-patterns.md), you did this for a few classes.
 
-A few names are worth recognizing.
+Here are some terms you will hear.
 
-**Layered architecture** separates concerns the way the router, controllers and views of [Chapter 21](ch21-02-mvc-structure.md) did, made formal: explicit layers (presentation, domain logic, persistence), and rules about which layer may depend on which.
+In a **layered architecture**, you separate the code into layers (presentation, domain logic, persistence), with rules about which layer can use which. You did something similar with the router, controllers and views of [Chapter 21](ch21-02-mvc-structure.md).
 
-**Domain-Driven Design**, DDD for short, names classes and methods after the concepts the business actually uses rather than after the framework's folder structure, so the code reads like the problem it solves.
+With **Domain-Driven Design**, or DDD, you name classes and methods with the words that the business uses.
 
-**Hexagonal architecture**, also called ports and adapters, keeps your core logic ignorant of the database and the framework at its edges, so that logic can be tested and reasoned about without either one in the room.
+In a **hexagonal architecture**, also called ports and adapters, you write the main logic without any reference to the database or the framework, so that you can test it without them.
 
-**Monolith versus microservices** is the debate you will hear most often. A well-organized monolith stays the right choice for longer than internet wisdom suggests. Splitting a system into services solves organizational problems (many teams shipping independently), not technical ones, and it brings real new problems of its own: coordination across a network instead of within one process, the shared-nothing model of [Chapter 18](ch18-01-request-model.md) repeated at a much larger scale.
+You will also hear about **monoliths and microservices**. A monolith is one application with all the code. With microservices, you split it into several applications that communicate over a network. This helps when many teams need to work independently, but the communication brings new problems, so start with a monolith.
 
-None of these is a rule to apply everywhere. They are vocabulary. When the structure of a codebase starts to hurt, you will have a name for what to look up.
-
-> Architecture names are vocabulary, not orders.
+You do not need any of these in a small project. Look them up when your code becomes hard to change.
 
 ## The software development lifecycle
 
-Architecture organizes code. **The rest of the practices around a project organize the people changing that code**, and the path a change takes from an idea to something running safely in production.
+**Teams also have common practices to go from an idea to a change in production.**
 
-Branching and code review give a team a shared way to propose a change and have someone else look at it before it merges, which catches the problems a test suite cannot. Versioning gives releases a meaning: the same MAJOR.MINOR.PATCH scheme that [Appendix E](appendix-05-php-versions.md) used for PHP's own compatibility promises applies to any package you publish through [Chapter 16](ch16-02-publishing-to-packagist.md). Environments keep local, staging and production meaningfully similar, built on the environment variables of [Chapter 14](ch14-05-working-with-environment-variables.md) rather than on hardcoded differences. Issue tracking and changelogs keep a record of what changed and why, separate from the commit history, that a teammate (or you, in six months) can actually read.
+You propose each change on a Git branch, and a colleague reviews it before you merge it. You give each release a version number, as in [Chapter 16](ch16-02-publishing-to-packagist.md). You run the application in several environments (your machine, a test server, production), with the same code and different environment variables, as in [Chapter 14](ch14-05-working-with-environment-variables.md). You write down what to do in an issue tracker, and what has changed in a changelog.
 
-None of this is PHP-specific either. What deserves a flag is that PHP makes it unusually easy to skip. No compile step, no build wait: edit, reload, done. You can go a long time without this discipline and feel nothing go wrong, right up until the project has enough history and enough contributors that skipping it finally costs something.
+In PHP, you can edit a file and reload the page, so it is easy to work without any of this at first. Start with branches and code review as soon as a second person joins your project.

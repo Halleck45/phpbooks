@@ -1,10 +1,10 @@
 # C - Built-in Interfaces and Magic Methods
 
-Two reference tables: the SPL interfaces that let your objects plug into PHP's built-in language features, and the magic methods that let your objects hook into behavior PHP would otherwise handle for you.
+This appendix has two tables: the built-in interfaces that you can implement to use PHP's syntax with your objects, and the magic methods that PHP calls for you.
 
 ## Built-in interfaces
 
-| Interface | Implementing it gets you |
+| Interface | What you can do when you implement it |
 |---|---|
 | `Countable` | Your objects work with `count()` |
 | `ArrayAccess` | Your objects support `$obj[$key]` syntax: read, write, isset, and unset |
@@ -12,9 +12,9 @@ Two reference tables: the SPL interfaces that let your objects plug into PHP's b
 | `IteratorAggregate` | Your objects work in `foreach` by delegating to another iterator, usually a `Generator` |
 | `Stringable` | Your objects can be used anywhere a string is expected |
 
-`Stringable` is the odd one out: it was added in PHP 8, and you rarely need to implement it explicitly, since any class that defines `__toString()` is automatically treated as implementing it. It exists mostly so type declarations can say "anything printable," rather than listing every class that happens to have a `__toString()` method.
+`Stringable` was added in PHP 8. You rarely need to write `implements Stringable`, since PHP adds it to any class that has a `__toString()` method. Use it as a type when a function accepts any object that can be converted to a string.
 
-Full examples of all five, including what `Iterator` demands of you that `IteratorAggregate` doesn't, are in [Chapter 20](ch20-02-built-in-interfaces.md).
+You will find examples of `Countable`, `ArrayAccess` and `IteratorAggregate` in [Chapter 20](ch20-02-built-in-interfaces.md).
 
 ## Magic methods
 
@@ -30,4 +30,4 @@ Full examples of all five, including what `Iterator` demands of you that `Iterat
 | `__invoke` | The object is called as if it were a function |
 | `__clone` | The object is duplicated with `clone` |
 
-"Magic" is PHP's word for methods the language calls for you, by naming convention, rather than you calling directly. Useful for building things like lazy-loaded properties or fluent proxies, easy to overuse into code nobody can trace by reading it. Full treatment, with the tradeoffs, in [Chapter 17](ch17-03-magic-methods.md).
+[Chapter 17](ch17-03-magic-methods.md) explains when to use them, and when to avoid them.

@@ -4,4 +4,4 @@
 
 *A feature-first builder's guide to Laravel, Symfony, WordPress, TYPO3, API Platform, Nextcloud, and the rest of the modern PHP ecosystem*
 
-Someone has handed you a feature, a deadline, and a blank terminal. You already know how to code. You have no wish to learn a new language to prove it. **This book tells you which command to type first**, feature by feature, and what each choice will cost you later.
+Someone has asked you to ship a feature by a deadline. You already know how to code, and you do not want to learn a new language first. **For each feature, this book tells you which command to type first** and what drawbacks to expect later.

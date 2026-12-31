@@ -1,6 +1,6 @@
 # Publishing a Package to Packagist
 
-Every `composer require` you have typed has relied on a service you never had to name: [Packagist](https://packagist.org/), the public registry Composer checks by default. It is why `composer require nunomaduro/termwind` in [Chapter 7](ch07-01-hello-composer.md) needed no URL and no server. Packagist already knew where that package lived. **Putting your own package there is easier than it sounds, and the mechanism is worth understanding, because it explains what "publishing a PHP package" really means.**
+When you ran `composer require nunomaduro/termwind` in [Chapter 7](ch07-01-hello-composer.md), Composer looked for the package on [Packagist](https://packagist.org/), the public registry it uses by default. **You can publish your own packages there, for free, from a public Git repository.**
 
 ## What a publishable `composer.json` needs
 
@@ -22,31 +22,27 @@ Four things, at minimum:
 }
 ```
 
-`"name"` has a fixed shape, `vendor/package`, all lowercase, words separated by hyphens. The vendor part is usually your GitHub username or organization, not a formal company name; plenty of published packages belong to one person. `"description"` and `"license"` are what visitors read on your Packagist page. **The license matters for a practical reason: without one, nobody knows under which terms they may legally use your code**, and that kind of doubt quietly scares off users. `"MIT"` is the common permissive choice when you have no reason to pick another.
+`"name"` has the form `vendor/package`, all lowercase, words separated by hyphens. The vendor part is usually your GitHub username or organization. `"description"` and `"license"` are what visitors read on your Packagist page. **Without a license, nobody knows under which terms they may legally use your code.** `"MIT"` is a common choice that lets people do almost anything with it.
 
-## You don't upload anything
+## Submitting your repository
 
-This is the part that surprises people coming from ecosystems with a `publish` command. **Packagist does not host your code. It hosts information about your code, and reads the source straight from your Git repository**, GitHub included.
+**You do not upload your code to Packagist. Packagist reads it from your Git repository**, on GitHub for example, and only stores information about it.
 
 <img src="images/ch16-packagist-directory.png" alt="Packagist drawn as a phone book: a page lists a package name and points to a Git repository elsewhere, and a developer's terminal running composer require follows that pointer to the repository" width="560">
 
-Publishing is three moves. Push a `composer.json` like the one above to a public Git repository. Sign in on [packagist.org](https://packagist.org/), click "Submit", and paste your repository's URL. Packagist then reads your `composer.json`, indexes the package under the `"name"` you gave it and, this is the important part, sets up a webhook so it hears about every push you make from then on.
-
-No release step, no build artifact to hand over. Packagist watches your repository.
-
-> Packagist is a phone book, not a warehouse. It knows where your code lives and sends Composer there.
+To publish a package, push a `composer.json` like the one above to a public Git repository. Sign in on [packagist.org](https://packagist.org/), click "Submit", and paste your repository's URL. Packagist then reads your `composer.json`, and lists the package under the `"name"` you gave it. With GitHub, it can also set up a webhook, so that it is notified each time you push.
 
 ## Versions come from Git tags
 
-If Packagist reads your repository, where does a version like `1.2.0` come from? From an ordinary Git tag, named after [semantic versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+To publish a version such as `1.2.0`, you create a Git tag, named after [semantic versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
 ```console
 $ git tag v1.0.0
 $ git push origin v1.0.0
 ```
 
-Push the tag, the webhook fires, and `1.0.0` appears as an installable version within moments. **The tag is the release.** There is nothing else to do.
+**Once you have pushed the tag, Packagist adds `1.0.0` to the list of versions**, and anyone can install it.
 
 <img src="images/ch16-semver-tags.png" alt="A Git history drawn as a line of commits with three flags planted on it, v1.0.0, v1.0.1 and v1.1.0, and Packagist's version list mirroring the flags" width="560">
 
-The three numbers carry a promise. Bump the patch for a fix that breaks nothing, the minor for a new feature that breaks nothing, and the major the moment you break something a user might rely on. That last rule is the one that matters to whoever depends on you: it is what lets them write `^1.0` in their own `composer.json` and trust that anything matching it will not break their code.
+Increase the patch number for a fix, the minor number for a new feature, and the major number when you change something that could break your users' code. If you follow these rules, your users can write `^1.0` in their `composer.json` and get your updates safely.

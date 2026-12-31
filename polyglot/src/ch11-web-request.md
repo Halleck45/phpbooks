@@ -1,8 +1,8 @@
 # A Web Request, Without a Framework
 
-**PHP can serve a web page with no library, no server code, and no configuration, because handling an HTTP request is what the language was built for.** The request is already parsed when your script starts. The response is whatever you print. A framework adds structure on top of that; it does not add the capability.
+**You can serve a web page in PHP with no library, no server code, and no configuration, because the language was built to handle HTTP requests.** PHP has already parsed the request when your script starts, and whatever you print becomes the response.
 
-Seeing the raw layer once makes every framework legible, because they all sit on exactly these primitives.
+All PHP frameworks use these primitives, so you will understand them better once you have seen how a request works without one.
 
 ## The front controller
 
@@ -29,7 +29,7 @@ echo 'Every other URL lands here: ', htmlspecialchars($path, ENT_QUOTES);
 
 ## Reading the request
 
-The request lives in superglobals, arrays that PHP fills before the first line of your code runs. `$_GET` holds the query string, `$_POST` the fields of a submitted form, `$_COOKIE` the cookies, `$_FILES` the uploads, and `$_SERVER` everything else: `REQUEST_METHOD`, `REQUEST_URI`, and each HTTP header as `HTTP_` plus its upper-cased name, so `Accept-Language` becomes `$_SERVER['HTTP_ACCEPT_LANGUAGE']`.
+PHP puts the request in superglobals, arrays that it fills before the first line of your code runs. `$_GET` holds the query string, `$_POST` the fields of a submitted form, `$_COOKIE` the cookies, `$_FILES` the uploads, and `$_SERVER` everything else: `REQUEST_METHOD`, `REQUEST_URI`, and each HTTP header as `HTTP_` plus its upper-cased name, so `Accept-Language` becomes `$_SERVER['HTTP_ACCEPT_LANGUAGE']`.
 
 ```php,norun
 <?php
@@ -45,7 +45,7 @@ $body = json_decode(file_get_contents('php://input'), true, flags: JSON_THROW_ON
 
 `$_POST` is only filled for `application/x-www-form-urlencoded` and `multipart/form-data` bodies on POST. A JSON body, whatever the method, is read raw from `php://input`. A form sent with PUT or PATCH is not parsed at all unless you ask: `request_parse_body()` (PHP 8.4) returns the fields and files for those methods too.
 
-**Nothing in these arrays is trustworthy.** `HTTP_HOST` is whatever the client sent. `REQUEST_URI` can contain anything. A field you expected as a string arrives as an array if the client writes `name[]=x`. Treat every value as untyped user input, validate it with `filter_var` or your own checks, and only then let it near your logic.
+**Do not trust anything in these arrays.** `HTTP_HOST` is whatever the client sent. `REQUEST_URI` can contain anything. A field you expected as a string arrives as an array if the client writes `name[]=x`. Treat every value as untyped user input, and validate it with `filter_var` or your own checks before you use it.
 
 <img src="images/ch11-request-response.png" alt="An envelope labelled request opens into four labelled trays, GET, POST, COOKIE and SERVER, feeding a script drawn as a page; the script's printed output flows into a second envelope labelled response, with a small header sticker attached before the body" width="560">
 
@@ -75,7 +75,7 @@ Print something first, even a stray newline before `<?php`, and `header()` fails
 
 ## Templates are PHP
 
-PHP started as a templating language, and it still is one. An HTML file with `<?= $expr ?>` in it is a template; `include` it and it prints. The one rule is on output: **escape every value with `htmlspecialchars` before it lands in HTML**, or the first user named `<script>` owns your page.
+PHP started as a templating language, and you can still use it as one. Write an HTML file with `<?= $expr ?>` in it, `include` it, and PHP prints the result. Always **escape every value with `htmlspecialchars` before it lands in HTML**, or a user can inject a `<script>` into your page.
 
 ```php
 <?php
@@ -95,7 +95,7 @@ $todos = ['Write the chapter', 'Escape <everything>'];
 </ul>
 ```
 
-The `foreach (...): ... endforeach;` form exists for exactly this interleaving. A two-line `e()` helper is the whole escaping story for HTML; attributes, URLs and JavaScript contexts each need their own encoding, which is the part template engines automate.
+The `foreach (...): ... endforeach;` form is easier to read when you mix it with HTML. The `e()` helper covers HTML text and quoted attributes; URLs and JavaScript need their own encoding, which some template engines handle for you.
 
 ## A complete application
 
@@ -147,9 +147,9 @@ match ($route) {
 };
 ```
 
-Three things to take from it. **The router is a `match` on method and path**, which scales to about ten routes before you want a real one. **PDO is the database API**, one interface for SQLite, MySQL, PostgreSQL and others, and `ERRMODE_EXCEPTION` turns every failure into a thrown `PDOException` instead of a `false` you forget to check. **The query uses a named placeholder and `execute()` binds the value**; the SQL text and the data never meet as a string, so there is no injection to worry about. PHP 8.4 adds driver-specific subclasses (`Pdo\Sqlite`, `Pdo\Mysql`, `Pdo\Pgsql`) through `Pdo::connect()`, exposing each driver's extras with proper types.
+**The router is a `match` on method and path**, which is enough for about ten routes. **PDO is the database API**, one interface for SQLite, MySQL, PostgreSQL and others, and `ERRMODE_EXCEPTION` turns every failure into a thrown `PDOException` instead of a `false` you forget to check. **The query uses a named placeholder and `execute()` binds the value**, so the data is never inserted into the SQL text and cannot inject SQL. PHP 8.4 adds driver-specific subclasses (`Pdo\Sqlite`, `Pdo\Mysql`, `Pdo\Pgsql`) through `Pdo::connect()`, with typed methods for each driver's extra features.
 
-Building the SQL with interpolation, `"WHERE id = $id"`, is the one habit from old PHP tutorials that the language still lets you keep. Do not.
+You will still find old PHP tutorials that build SQL with interpolation, as in `"WHERE id = $id"`. Never do that.
 
 ## Sessions and passwords
 
@@ -172,21 +172,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $csrf = $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 ```
 
-`password_hash` and `password_verify` from [Strings, Numbers, Dates, and JSON](ch10-standard-library.md) are the entire password story. Regenerate the session id on login. Put a random token in the session, print it as a hidden field in every form, and compare on submit with `hash_equals()`: that is CSRF protection in four lines, and every framework does the same under a nicer name.
+For passwords, use `password_hash` and `password_verify` from [Strings, Numbers, Dates, and JSON](ch10-standard-library.md). Regenerate the session id on login. Put a random token in the session, print it as a hidden field in every form, and compare on submit with `hash_equals()`: this protects you against CSRF, and frameworks do much the same.
 
 ## The standards layer
 
-Superglobals and `header()` work, but they are global state, which makes code hard to test and impossible to compose. The PHP-FIG answered with interfaces:
+Superglobals and `header()` work, but they are global state, which makes code hard to test. The PHP-FIG has published interfaces for this:
 
 - **PSR-7** defines immutable `RequestInterface` and `ResponseInterface` objects, so a request is a value you pass around and a response is a value you return.
 - **PSR-15** defines middleware: a handler takes a request and returns a response, and middleware wraps handlers. Authentication, CORS, logging, rate limiting are each one class.
 - **PSR-17** defines the factories that create those objects, so a library never depends on a specific implementation.
 - **PSR-18** defines an HTTP client, the outgoing side of the same objects.
 
-**A library written against PSR-7 and PSR-15 runs in any framework that speaks them**, which today is most of them. CakePHP, Laminas, Laravel, Symfony and Yii, and the micro-frameworks Mezzio and Slim, each add routing, dependency injection, templating and a database layer on top of these primitives; the primitives underneath are the ones you have just seen.
+**A library written against PSR-7 and PSR-15 runs in any framework that speaks them**, which today is most of them. CakePHP, Laminas, Laravel, Symfony and Yii, and the micro-frameworks Mezzio and Slim, add routing, dependency injection and other features on top of the primitives you have just seen.
 
 <img src="images/ch11-middleware-onion.png" alt="Concentric rings drawn like an onion cut in half, labelled from the outside in: logging, auth, CORS, and at the centre a small box labelled handler; an arrow labelled request enters from the left through every ring and an arrow labelled response exits to the right through the same rings" width="480">
 
-In production, the front controller stays the same. What changes is who calls it: PHP-FPM behind nginx, Apache or Caddy, or a long-running runtime such as FrankenPHP or RoadRunner. Nothing in this chapter needs to change for either.
+In production you keep the same front controller, called by PHP-FPM behind nginx, Apache or Caddy, or by a long-running runtime such as FrankenPHP or RoadRunner.
 
-The application above has no tests and no static analysis. [Tests, Static Analysis, and Tooling](ch12-tooling.md) fixes that.
+The application above has no tests and no static analysis. [Tests, Static Analysis, and Tooling](ch12-tooling.md) shows how to add both.

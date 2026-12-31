@@ -1,20 +1,20 @@
 # D - Useful Development Tools
 
-This book has already covered two of these properly. The rest are what to go install next: not exhaustive documentation of any one of them, just enough to know what each one is for and why working PHP developers bother.
+This appendix lists the development tools mentioned in the book, and a few others, with what you can use each one for.
 
 ## Composer
 
-Covered from [Chapter 7](ch07-01-hello-composer.md) onward, and again in depth in [Chapter 16](ch16-00-more-about-composer.md). Dependency management and autoloading. You will not write PHP professionally without it, and by this point in the book you already haven't.
+Covered from [Chapter 7](ch07-01-hello-composer.md) onward, and again in depth in [Chapter 16](ch16-00-more-about-composer.md). Use it to install packages and to load your classes.
 
 ## PHPUnit
 
-Covered in [Chapter 12](ch12-00-testing.md). The standard testing framework. If a PHP project has tests, they are very likely PHPUnit tests.
+Covered in [Chapter 12](ch12-00-testing.md). Use it to write and run tests.
 
 ## PHPStan and Psalm
 
-Static analysis tools: they read your code without running it and tell you where it's wrong, or at least where it's suspicious. Both understand PHP's type system more strictly than PHP itself does at runtime; they'll catch a call to a method that doesn't exist, a `null` passed where the type says it can't be, a return type that quietly stopped matching what the function returns. This is exactly the territory [Chapter 11](ch11-03-generic-style-code.md) touches on with docblock-based generics: PHP's own type system can't express "an array of `User` objects," but a docblock annotation combined with PHPStan or Psalm reading it can check that promise for you.
+Use these static analysis tools to find mistakes in your code without running it: a call to a method that doesn't exist, a `null` where the type does not allow it, or a function that does not return the declared type. They also read docblocks, so you can check that an array only contains `User` objects, as explained in [Chapter 11](ch11-03-generic-style-code.md).
 
-Neither ships with PHP. Both install via Composer, both run in CI, and both are worth adding to a project on day one rather than after the bugs they'd have caught have already shipped.
+Install one of them with Composer at the start of a project:
 
 ```console
 $ composer require --dev phpstan/phpstan
@@ -23,24 +23,24 @@ $ vendor/bin/phpstan analyse src
 
 ## PHP-CS-Fixer and PHP_CodeSniffer
 
-Code style enforcement: not "is this correct" but "is this formatted the way the team agreed to format it." Both can check a codebase against PSR-12 (PHP's standard style guide) and, more usefully, both can *fix* violations automatically rather than just listing them.
+Use one of these to give all your code the same formatting. Both can check your code against PSR-12, a style guide used by many PHP projects, and fix most of the differences automatically.
 
 ```console
 $ vendor/bin/php-cs-fixer fix src
 ```
 
-Pick one, wire it into your editor or a pre-commit hook, and stop having style debates in code review; let the tool have that argument instead.
+You can run it from your editor, or before each commit.
 
 ## Xdebug
 
-A step debugger and profiler for PHP. Instead of scattering `var_dump()` calls through your code and rerunning it, Xdebug lets you pause execution at a breakpoint, inspect every variable in scope, and step through line by line, from your editor, in real time. It also profiles, showing you exactly where a slow request spent its time. Covered properly, installation and all, in [Chapter 13](ch13-02-xdebug.md).
+Use it to pause a script at a breakpoint, look at every variable, and run the code line by line from your editor. You can also use it to find out where a slow request spends its time. Covered in [Chapter 13](ch13-02-xdebug.md).
 
 ## Editors and IDEs
 
-PHP doesn't require any particular editor, but two are worth knowing about:
+You can write PHP in any editor. Two common choices are:
 
-**PhpStorm**: a dedicated PHP IDE with deep, built-in understanding of the language (refactoring, navigation, and inline static analysis that rivals PHPStan without leaving the editor). Commercial, free for students and open source maintainers.
+**PhpStorm**: an IDE for PHP, with refactoring, navigation, and static analysis included. It is a commercial product, free for students and open source maintainers.
 
-**VS Code**, with the PHP extensions (Intelephense or the official PHP extension pack): free, general-purpose, and perfectly capable once configured. What most PHP developers who don't use PhpStorm reach for.
+**VS Code**, with the PHP extensions (Intelephense or the official PHP extension pack): a free, general-purpose editor. You have to install the extensions yourself.
 
-Either is a fine choice. What matters is picking one and learning it properly, rather than fighting a half-configured editor on top of learning the language.
+Choose one and take the time to configure it.

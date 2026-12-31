@@ -1,6 +1,6 @@
 # Appendix
 
-Three reference sections close the book, and each one exists so that you can check rather than trust.
+You can use these three reference sections to check what you read in the book.
 
 [A - Sources](appendix-01-sources.md) lists every figure used in the book, chapter by chapter, with the publisher, the URL, the date the data refers to and the date it was last checked. It closes with the figures I refused, and why.
 

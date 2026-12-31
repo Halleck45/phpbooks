@@ -1,8 +1,8 @@
 # H - Covered PHP Features
 
-Every chapter in this book introduces a piece of PHP: a keyword, an operator, a built-in interface, a language mechanism. This appendix pulls them all into one list, each one linked to its entry in the [PHP Dictionary](https://php-dictionary.readthedocs.io/en/latest/), an independent, ever-growing reference of PHP terms, keywords, functions, and jargon. Use it the way you'd use any glossary: when a term from an earlier chapter comes back and you want the short version again, without hunting back through the chapter that first introduced it.
+This appendix lists the PHP features covered in this book, each with a link to its entry in the [PHP Dictionary](https://php-dictionary.readthedocs.io/en/latest/), an independent reference of PHP terms. Use it when you want a short definition of a term from an earlier chapter.
 
-A handful of items below have no dictionary entry yet. They're listed anyway, plainly, without a link.
+A few items have no link, because they have no dictionary entry yet.
 
 ## Syntax and basics
 
@@ -22,7 +22,7 @@ A handful of items below have no dictionary entry yet. They're listed anyway, pl
 - [Spaceship operator `<=>`](https://php-dictionary.readthedocs.io/en/latest/index/spaceship.html): three-way comparison, returns `-1`, `0`, or `1`.
 - [Union types](https://php-dictionary.readthedocs.io/en/latest/index/union-type.html): a parameter or return type expressed as `int|string`.
 - [`TypeError`](https://php-dictionary.readthedocs.io/en/latest/index/typeerror.html): thrown when a value doesn't satisfy a type declaration.
-- [Array](https://php-dictionary.readthedocs.io/en/latest/index/array.html): PHP's one compound type doing double duty as list and map, from [Chapter 8](ch08-01-indexed-arrays.md).
+- [Array](https://php-dictionary.readthedocs.io/en/latest/index/array.html): the type you use for both lists and maps, from [Chapter 8](ch08-01-indexed-arrays.md).
 - [`array_key_exists()`](https://php-dictionary.readthedocs.io/en/latest/index/array_key_exists.html) and [`isset()`](https://php-dictionary.readthedocs.io/en/latest/index/isset.html): checking for a key versus checking for a non-null value.
 
 ## Control flow
@@ -69,7 +69,7 @@ A handful of items below have no dictionary entry yet. They're listed anyway, pl
 
 ## Error handling
 
-- [`Exception`](https://php-dictionary.readthedocs.io/en/latest/index/exception.html), [`Error`](https://php-dictionary.readthedocs.io/en/latest/index/error.html), [`Throwable`](https://php-dictionary.readthedocs.io/en/latest/index/throwable.html): PHP's two parallel throwable hierarchies, from [Chapter 9](ch09-00-error-handling.md).
+- [`Exception`](https://php-dictionary.readthedocs.io/en/latest/index/exception.html), [`Error`](https://php-dictionary.readthedocs.io/en/latest/index/error.html), [`Throwable`](https://php-dictionary.readthedocs.io/en/latest/index/throwable.html): the two families of errors you can catch, from [Chapter 9](ch09-00-error-handling.md).
 - [`try` / `catch` / `finally`](https://php-dictionary.readthedocs.io/en/latest/index/try-catch.html) and [`DivisionByZeroError`](https://php-dictionary.readthedocs.io/en/latest/index/divisionbyzeroerror.html): catching and handling failure.
 - [`RuntimeException`](https://php-dictionary.readthedocs.io/en/latest/index/predefined-exception.html): one of PHP's built-in exception subclasses, used as a base in the CLI project starting [Chapter 14](ch14-03-improving-error-handling-and-modularity.md).
 - **Custom exception classes** (`extends Exception`): a common idiom, but not yet its own dictionary entry.
@@ -117,5 +117,3 @@ A handful of items below have no dictionary entry yet. They're listed anyway, pl
 - [`register_shutdown_function()`](https://php-dictionary.readthedocs.io/en/latest/index/shutdown-function.html): a callback PHP guarantees to run at the end of a script, from [Chapter 21](ch21-03-shutdown-and-cleanup.md).
 - **`$this`** and **`STDIN`**: both used constantly from [Chapter 2](ch02-00-guessing-game-tutorial.md) onward, neither has its own dictionary entry yet.
 - **`random_int()`**: PHP's cryptographically secure random integer function, also not yet listed.
-
-The gaps are worth noticing as much as the links. A few things this book leans on hard (`$this`, `STDIN`, PSR-4, custom exception classes) don't have an entry in the dictionary yet. If you find yourself explaining one of them to someone else, that explanation is most of a dictionary entry already.

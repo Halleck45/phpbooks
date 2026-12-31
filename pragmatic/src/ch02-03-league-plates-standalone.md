@@ -1,6 +1,6 @@
 # Templating Without a Framework: League/Plates
 
-The moment a script has to produce HTML instead of a JSON blob or a log line, `echo` statements mixed into the logic become unreadable fast. **Plates is a templating engine written in plain PHP: no new syntax**, just PHP files with layouts, sections, and automatic escaping, usable from any script.
+When a script has to produce HTML, `echo` statements mixed into the logic quickly become hard to read. **With Plates, you write templates in plain PHP**, with layouts, sections, and an escaping helper, and you can use it from any script.
 
 ```bash
 composer require league/plates
@@ -37,7 +37,7 @@ echo $templates->render('profile', ['name' => 'Ada']);
 <?php $this->stop() ?>
 ```
 
-`$this->e()` escapes output. It is the same protection Twig or Blade gives you, spelled out instead of hidden behind a different syntax.
+`$this->e()` escapes output. Twig and Blade escape by default, but with Plates you have to call it yourself for every value.
 
 ## When to reach for this
 
@@ -45,6 +45,6 @@ A small internal tool, a report generator, or a script that renders a handful of
 
 ## When it's the wrong fit
 
-Once a project grows components, includes, and more than a handful of pages. A framework's own engine (Blade in Laravel, Twig in Symfony) then earns its keep with component reuse and asset compilation, features Plates leaves out on purpose to stay small.
+Once a project grows components, includes, and more than a handful of pages. You will then want a framework's own engine (Blade in Laravel, Twig in Symfony), which has features for component reuse that Plates leaves out to stay small.
 
-> **Under the hood:** Plates templates are PHP files, so there is no compile step and no template cache to reason about. That simplicity is the whole point of the library, and it is what a framework's own templating engine trades away in exchange for more features.
+> **Under the hood:** Plates templates are PHP files, so there is no compile step and no template cache. Blade and Twig compile their own syntax to PHP and cache the result.

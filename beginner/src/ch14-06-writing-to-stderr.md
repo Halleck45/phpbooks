@@ -1,10 +1,10 @@
 # Writing to Standard Error
 
-Since the first section, phpgrep has printed everything the same way. Matches, usage message, error text: all through `echo`, all onto the same stream. That has been a quiet problem the whole time, and this is where it bites.
+So far, phpgrep prints everything with `echo`: matches, usage message, and errors. This section explains why errors should go somewhere else.
 
-**Every process has two output streams, not one.** Standard output (`STDOUT`) is for the program's results. Standard error (`STDERR`) is for diagnostics, warnings and error messages. `echo` always writes to the first. So phpgrep's errors have been landing right next to its matches, which is fine as long as you only ever read the terminal directly. It stops being fine the moment someone sends phpgrep's output somewhere else, which is the entire reason command-line tools exist.
+**A program has two output streams.** Standard output (`STDOUT`) is for the program's results. Standard error (`STDERR`) is for diagnostics, warnings and error messages. `echo` writes to the first. In a terminal, you see both in the same place, but you need to separate them when you send the results to a file.
 
-## Watch it go wrong
+## The problem
 
 ```console
 $ php phpgrep.php apple missing.txt > results.txt
@@ -12,13 +12,13 @@ $ cat results.txt
 Error: Cannot read file: missing.txt
 ```
 
-The error message landed *inside* `results.txt`. Whatever reads that file next (another script, a report, a colleague trusting it holds only matches) now has a stray error line mixed into its data, with nothing marking it as different from a real result. This is exactly the mix-up the two streams exist to prevent.
+The error message is now *inside* `results.txt`. If another script reads that file, it will treat the error as a matching line.
 
 <img src="images/ch14-two-streams.png" alt="A program with two pipes coming out of it: STDOUT flows into a file named results.txt, STDERR flows to the screen. The two never meet" width="600">
 
-## Fixing it with `fwrite(STDERR, ...)`
+## The solution: `fwrite(STDERR, ...)`
 
-PHP exposes standard error as the constant `STDERR`, and `fwrite()` writes to it directly, bypassing `echo`:
+In PHP, the constant `STDERR` is standard error, and you write to it with `fwrite()`:
 
 ```php,norun
 <?php
@@ -55,7 +55,7 @@ function main(array $argv): int
 exit(main($argv));
 ```
 
-Two lines changed, `echo` became `fwrite(STDERR, ...)` on both error paths, and the behavior at the boundary is completely different:
+You only changed the two lines that print an error. Run the same command again:
 
 ```console
 $ php phpgrep.php apple missing.txt > results.txt
@@ -64,14 +64,12 @@ $ cat results.txt
 $
 ```
 
-The error still shows up on your terminal immediately. **`STDERR` is not hidden, it is a different stream**, one that redirecting `STDOUT` with `>` does not touch. And `results.txt` is now empty, exactly as it should be: no match was found because the search never ran, and no error text is posing as a result. Try it against a file that does have matches, and the split holds: results go to `results.txt`, errors stay on your screen, and the two never mix.
+You still see the error in your terminal, because **`>` only redirects `STDOUT`**, and `results.txt` is empty. Try it with a file that has matches: they go to `results.txt`.
 
-> Results go to `STDOUT`. Everything else goes to `STDERR`.
+## Exit codes
 
-## Exit codes, one more time
+The value returned by `main()` is the exit code of the program: `1` after an error, `0` otherwise, even when no line matches. A shell script can therefore check whether phpgrep worked without reading its output.
 
-`main()` still returns an `int`, and `exit(main($argv))` at the bottom of the file is still the only place the process ends. That discipline from two sections ago is doing double duty now. It is what let `SearchTest` call `search()` without launching a process, and it is why `main()`'s return value becomes the real exit code: `1` on either failure path, `0` when it reaches the end having printed whatever it found. Printing nothing at all is a successful outcome for a search tool, not a failure. A shell script or a CI pipeline can chain phpgrep with other commands and trust that code, the way it trusts every other well-behaved Unix tool, without parsing phpgrep's output to know whether it worked.
+phpgrep now reads its arguments, searches a file, reports errors on a separate stream, can ignore case, and has tests.
 
-That is phpgrep, for now. It accepts its arguments properly, reads a file and searches it, fails loudly and specifically when it cannot, is backed by tests of its real logic, respects an environment variable, and keeps results and errors on separate streams. A small program, with very little left to apologize for.
-
-One improvement remains. [Chapter 15](ch15-00-functional-features.md) introduces generators, and comes back to this exact project for one last pass.
+In [Chapter 15](ch15-00-functional-features.md), you will improve it once more, with generators.

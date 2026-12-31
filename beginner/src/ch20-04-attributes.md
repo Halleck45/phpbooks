@@ -1,12 +1,12 @@
 # Attributes
 
-"This method is a test." "This property maps to a database column." "This route handles `GET /users`." For years, PHP had exactly one place for that kind of note: a specially formatted comment, a docblock, that a framework parsed at runtime with a regular expression. It worked, and it was always a little uneasy. The language did not read the comment, did not check it, and a typo in it failed without a sound.
+Frameworks sometimes need information about your code: this method is a test, this property corresponds to a database column, this method handles `GET /users`. Before PHP 8, you wrote that information in a docblock comment, and the framework read it. PHP ignored it, so a typo did not cause any error.
 
-**PHP 8 made the note part of the language: an attribute, written `#[SomethingLikeThis]` right above the thing it describes.**
+**Since PHP 8, you can write it as an attribute, `#[SomethingLikeThis]`, just above the class, method or property.**
 
 ## Defining and attaching an attribute
 
-An attribute is a plain class. What turns it into an attribute is PHP's own `#[Attribute]` marker above it:
+An attribute is a class with `#[Attribute]` above it:
 
 ```php
 <?php
@@ -22,7 +22,7 @@ class Route
 }
 ```
 
-Once defined, hang it on a method with the `#[...]` syntax:
+Then add it to a method with the `#[...]` syntax:
 
 ```php
 <?php
@@ -43,13 +43,13 @@ class UserController
 }
 ```
 
-Run this file and nothing happens. **`#[Route(...)]` calls nothing on its own.** It is inert metadata, a tag hanging on the method, waiting for someone to come and read it.
+If you run this file, nothing happens. **PHP stores the attribute with the method, but does nothing with it until some code reads it.**
 
 <img src="images/ch20-attribute-tag.png" alt="A method drawn as a box with a luggage tag reading Route hanging from it; a magnifying glass labeled Reflection reads the tag and an arrow leads to a small routing table entry, GET /users to index" width="600">
 
-## Reading attributes back with Reflection
+## Reading attributes with Reflection
 
-That someone is Reflection, from earlier in this chapter. **`ReflectionMethod`, like `ReflectionClass` and `ReflectionProperty`, lists the attributes attached to whatever it reflects, and builds the attribute object on demand.**
+**To read attributes, use Reflection, from earlier in this chapter**, and call `getAttributes()`:
 
 ```php
 <?php
@@ -70,12 +70,10 @@ GET /users -> index()
 POST /users -> store()
 ```
 
-`getAttributes(Route::class)` finds every `Route` attribute on a method. `newInstance()` constructs it, running the constructor with the arguments you wrote in `#[Route(...)]`, and hands back a real `Route` object with `method` and `path` properties. This is how simple routing systems are built: scan a controller's methods, read off their `Route` attributes, fill a routing table with what you find. No separate configuration file to keep in sync.
+`getAttributes(Route::class)` finds every `Route` attribute on a method. `newInstance()` constructs it, running the constructor with the arguments you wrote in `#[Route(...)]`, and hands back a real `Route` object with `method` and `path` properties. A framework can build its list of routes in this way, by reading the `Route` attributes of your controllers, and you do not have to write them in a separate configuration file.
 
-> An attribute is a plain object, parked next to your code, that Reflection can pick up.
+## Attributes in frameworks
 
-## Where you have already seen this
+You saw PHPUnit's `#[Test]` and `#[Group]` in [Chapter 12](ch12-00-testing.md), and they work in the same way. You also write attributes for routes in Symfony, and to map properties to database columns with Doctrine.
 
-If you have read [Chapter 12](ch12-00-testing.md), this pattern is familiar. PHPUnit's `#[Test]` marks a method as a test case the way `#[Route]` marks one as a handler here: a plain class, read back through Reflection, driving real behavior. Frameworks lean on attributes constantly. Symfony uses them for routes and dependency injection configuration, Doctrine to map properties to database columns, PHPUnit for test metadata of every kind.
-
-You may not write many attributes of your own. You will read `#[...]` above methods and classes every day in modern PHP code, and now you know exactly what is happening when you do: a plain object, waiting to be read back through Reflection.
+You may never write an attribute class of your own, but you will often use the ones of your framework.

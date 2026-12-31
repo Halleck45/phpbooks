@@ -1,6 +1,6 @@
 # WordPress: The Built-In REST API
 
-Every current WordPress install already exposes a REST API, with no plugin and no configuration. **Posts, pages, media, users, and any post type marked `show_in_rest` can be queried right now:**
+Every current WordPress install exposes a REST API, with no plugin and no configuration. **You can already query posts, pages, media, users, and any post type marked `show_in_rest`:**
 
 ```bash
 curl https://example.com/wp-json/wp/v2/posts
@@ -8,7 +8,7 @@ curl https://example.com/wp-json/wp/v2/posts/42
 curl "https://example.com/wp-json/wp/v2/posts?search=laravel&per_page=5"
 ```
 
-The block editor itself runs on this API. It is exercised on every edit of every WordPress site, not bolted on for external consumers.
+The block editor uses this API too.
 
 Custom post types opt in with one flag (see [Custom Post Types and ACF as a CRUD Engine](ch05-04-wordpress-cpt-as-crud.md)):
 
@@ -41,6 +41,6 @@ A headless setup where WordPress is the content backend for a separate front end
 
 ## When it's the wrong fit
 
-A data model that looks nothing like posts, pages, or a custom post type. At that point you are fighting a content-shaped API, and a dedicated tool ([API Platform](ch06-01-api-platform-from-one-class.md), Laravel) fits better.
+A data model that looks nothing like posts, pages, or a custom post type. Use a dedicated tool instead ([API Platform](ch06-01-api-platform-from-one-class.md), Laravel).
 
-> **Under the hood:** The REST API's routing and response shaping are built on WordPress's hooks and filters, the same `add_action`/`add_filter` pattern behind themes and plugins. There is no separate API framework underneath: it is the extension mechanism WordPress has used since 2004, pointed at JSON instead of HTML.
+> **Under the hood:** The REST API's routing and response shaping are built on WordPress's hooks and filters, the same `add_action`/`add_filter` pattern behind themes and plugins. WordPress has used that extension mechanism since 2004.

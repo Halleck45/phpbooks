@@ -1,8 +1,8 @@
 # Cross-Ecosystem: SAST, Dependency Scanning, and CI Gates
 
-Everything so far in this chapter depends on the framework. This page covers what works the same whichever stack you ship with, and how to wire it so **a broken or vulnerable build never quietly reaches production.**
+This page covers the checks that work with any stack, and how to run them in CI so that **you cannot merge a change when one of them fails.**
 
-**Static analysis as lightweight SAST**: PHPStan and Psalm, already covered per framework, double as a first line of static application security testing (SAST). They catch SQL built from unsanitized input, or a variable used before it is guaranteed to be set.
+**Static analysis as lightweight SAST**: PHPStan and Psalm, already covered per framework, also give you some static application security testing (SAST). Psalm's taint analysis can find SQL built from unsanitized input, and both report a variable used before it is set.
 
 **GitHub CodeQL** goes deeper. It traces how untrusted input flows through the code toward a dangerous sink, a raw SQL query, an `eval()`, an unescaped output, instead of checking types.
 
@@ -14,7 +14,7 @@ Everything so far in this chapter depends on the framework. This page covers wha
 - uses: github/codeql-action/analyze@v3
 ```
 
-**Dependabot** watches your `composer.lock` and opens a pull request the moment a dependency has a known vulnerability with a fix available.
+**Dependabot** watches your `composer.lock` and opens a pull request when a dependency has a known vulnerability with a fix available.
 
 ```yaml
 # .github/dependabot.yml
@@ -25,11 +25,11 @@ updates:
     schedule: { interval: "weekly" }
 ```
 
-**Snyk ($)** covers similar ground with a paid product's polish: a dashboard, license compliance checks, and coverage beyond Composer dependencies, for a subscription past its free tier.
+**Snyk ($)** is a paid product with similar features, plus a dashboard, license compliance checks, and coverage beyond Composer dependencies. It has a free tier.
 
 ## Wiring it into CI
 
-The point of all of this is a gate, not a report nobody reads:
+Run these checks on every pull request:
 
 ```yaml
 # .github/workflows/ci.yml
@@ -41,6 +41,6 @@ jobs:
       - run: vendor/bin/pest # or php bin/phpunit
 ```
 
-If any step fails, the pull request cannot merge. That is the feature. Not that the tools exist, but that nobody has to remember to run them.
+Make this job a required check in your repository settings, so that nobody can merge a pull request when a step fails.
 
-> **Under the hood:** CodeQL models data flow. It follows a value from where it enters the program (a `$_GET` parameter, a form field) to where it is used, instead of checking each line on its own. That is a different, and more expensive, kind of analysis than the type checking PHPStan and Psalm perform.
+> **Under the hood:** CodeQL models data flow. It follows a value from where it enters the program (a `$_GET` parameter, a form field) to where it is used, which takes longer than type checking.

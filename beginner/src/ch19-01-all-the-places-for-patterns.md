@@ -1,8 +1,8 @@
 # Where `match` and Destructuring Can Be Used
 
-An assignment normally moves one value into one variable. **Destructuring is an assignment that unpacks: several values out of an array, into several variables, in a single statement.** You describe the shape you expect on the left-hand side, and PHP fills in the names.
+An assignment normally puts one value into one variable. **With destructuring, you take several values out of an array and put them into several variables, in a single statement.** You write the variables on the left, in the same structure as the array.
 
-## The two spellings
+## The two syntaxes
 
 PHP has had this for a long time, under the name `list()`:
 
@@ -30,13 +30,13 @@ echo "x={$x}, y={$y}\n";
 
 <img src="images/ch19-shape-stencil.png" alt="The pattern [$x, $y] drawn as a stencil laid over the array [4, 7], with each value dropping through its hole into the variable with the matching name" width="560">
 
-Both forms match by position: the first element goes to the first name, the second to the second, and so on. `list()` still lives in older codebases and in a few examples of PHP's own documentation, so recognize it when you meet it, but write the bracket form. It is shorter, and it looks like the array it takes apart.
+In both forms, the first element goes to the first variable, the second to the second, and so on. You will see `list()` in older code, but write the bracket form, which is shorter.
 
-Try it: change the array to `[4, 7, 9]` and run again. Nothing breaks. The third value simply has no name to land in, so it is left where it is.
+Try it: change the array to `[4, 7, 9]` and run again. PHP ignores the third value.
 
 ## Inside a foreach
 
-The first place destructuring really pays off is `foreach`, where you unpack each element as the loop hands it to you:
+You can also use destructuring in a `foreach`:
 
 ```php
 <?php
@@ -59,11 +59,11 @@ Bob is 25 years old.
 Carol is 35 years old.
 ```
 
-Without it, the loop body would read `$pair[0]` and `$pair[1]`, and whoever reads the code would have to guess what position 0 means. **`foreach ($pairs as [$name, $age])` states the shape of the data in the loop header**, the first line anyone looks at.
+Without it, the loop body would read `$pair[0]` and `$pair[1]`, and the next reader would have to guess what position 0 means. **With `foreach ($pairs as [$name, $age])`, each value has a name.**
 
 ## Skipping elements
 
-Sometimes an array offers more than you want. Leave a slot empty and PHP skips it, without shifting the ones that follow:
+If you do not need a value, leave its place empty:
 
 ```php
 <?php
@@ -75,6 +75,4 @@ $row = [1, 'Second', 'Third'];
 echo "{$second}, {$third}\n"; // Second, Third
 ```
 
-The comma with nothing before it says "skip the first one": the list of names has a gap where a name would normally go. A small thing, but it reads better than filling an `$unused` variable you will never touch.
-
-Flat arrays are the easy case. Real ones nest, most carry keys rather than positions, and destructuring follows them there, swap trick included.
+With nothing before the first comma, PHP skips the first value, and you do not need an `$unused` variable.

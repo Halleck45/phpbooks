@@ -1,6 +1,6 @@
 # Laravel: Breeze, Fortify, and Jetstream
 
-**Laravel ships three official answers to "add login," layered by how much you want handed to you.**
+**Laravel has three official packages for adding login. Choose according to how much code you want generated.**
 
 **Breeze** installs view files and controllers into your project. You get working registration, login, password reset, and email verification, as code you own and can edit right away.
 
@@ -19,7 +19,7 @@ php artisan vendor:publish --provider="Laravel\Fortify\FortifyServiceProvider"
 php artisan migrate
 ```
 
-**Jetstream** builds on Fortify and adds a full application shell: team management, API tokens, two-factor authentication, and a choice of Livewire or Inertia frontend. It is aimed at SaaS products that need accounts and teams from day one.
+**Jetstream** builds on Fortify and adds a full application shell: team management, API tokens, two-factor authentication, and a choice of Livewire or Inertia frontend. It is meant for SaaS products that need accounts and teams from the start.
 
 ```bash
 composer require laravel/jetstream
@@ -36,4 +36,4 @@ Breeze for a straightforward app where you want to see and customize the auth co
 
 A single-page marketing site with no user accounts, or a project where WordPress's built-in roles (see [WordPress: Roles, Capabilities, and Application Passwords](ch04-03-wordpress-roles-capabilities.md)) already cover the need without adding a framework.
 
-> **Under the hood:** All three packages lean on Laravel's `Hash` facade, which defaults to bcrypt or argon2id. Both algorithms are slow on purpose, so that brute-forcing stolen password hashes stays impractical. You never call a hashing function yourself; the authentication guard does it on every login attempt.
+> **Under the hood:** All three packages use Laravel's `Hash` facade, which defaults to bcrypt or argon2id. Both algorithms are slow on purpose, so that brute-forcing stolen password hashes stays impractical. You never call a hashing function yourself; the authentication guard does it on every login attempt.

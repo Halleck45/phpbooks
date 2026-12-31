@@ -1,10 +1,10 @@
 # Structuring a Small MVC-Style App
 
-Two routes, two closures, one file: the router from the previous section works. Add ten more routes and it stops being readable, because what each route *does* is tangled up with how it was *found*. Real applications pull those two apart. The classic split is **Model, View, Controller**, MVC for short, and even at our scale the shape is worth having: **a controller decides what should happen for a request, and a view decides how the result turns into HTML.** There is no model yet, because there is no data to hold. Two or three routes are enough to see the pattern.
+With ten more routes, `router.php` would be hard to read. A common way to organize a web application is **Model, View, Controller**, or MVC: **the controller decides what to do for a request, and the view contains the HTML.** The model is the part that handles the data; you do not need one here, because this application does not store anything.
 
 ## Controllers
 
-A controller, at this size, is a class whose methods each handle one route and return the response body as a string:
+Here, a controller is a class where each method handles one route and returns the response as a string:
 
 ```php
 <?php
@@ -29,13 +29,13 @@ class AboutController
 }
 ```
 
-Notice what is missing. Nothing here reads `$_SERVER`, nothing knows which URI led to it. That is the router's business. **A controller method has one job: produce a response.** That keeps it easy to read, and easy to test: call `(new HomeController())->index()` and look at the string that comes back.
+These methods do not read `$_SERVER`: only the router does. **You can therefore test a controller easily**: call `(new HomeController())->index()` and check the string it returns.
 
-## Views: PHP's original superpower
+## Views
 
-`render()` is where the view layer lives, and it leans on something PHP has been good at from day one. **PHP is a templating language underneath the programming language.** That was its original purpose, before it grew everything else. A view is an ordinary file with HTML in it and small islands of PHP for the moving parts, the same `<?php ... ?>`-in-HTML style as the very first pages this book showed you.
+The controllers call `render()`, which you will write below. **It loads a view: a file that contains HTML, with a little PHP for the parts that change.** You did the same in the guestbook.
 
-Create `views/home.php`. Unlike the other code samples in this book, this one is an HTML file with islands of PHP in it, not a PHP file in its own right, so it does not open with `<?php`:
+Create `views/home.php`. It starts with HTML, so there is no `<?php` at the top:
 
 ```html
 <!DOCTYPE html>
@@ -48,7 +48,7 @@ Create `views/home.php`. Unlike the other code samples in this book, this one is
 </html>
 ```
 
-And a small helper that includes a view file with data made available to it:
+Then write `render()`, a function that loads a view and gives it some data:
 
 ```php
 <?php
@@ -62,11 +62,11 @@ function render(string $view, array $data = []): string
 }
 ```
 
-Four lines, each with a job. **`extract()` turns each key of `$data` into a local variable**: `'title' => 'Welcome'` becomes `$title`, visible inside the included file. **`ob_start()` and `ob_get_clean()` are output buffering.** Without them, the included file's HTML would print straight to the browser. With them, it is caught in a buffer and handed back as a string, so the controller can return it like any other value.
+**`extract()` turns each key of `$data` into a local variable**: `'title' => 'Welcome'` becomes `$title`, visible inside the included file. **`ob_start()` and `ob_get_clean()` are output buffering.** Without them, PHP would send the HTML of the view directly to the browser. With them, you get the HTML as a string, and the controller can return it.
 
 <img src="images/ch21-output-buffer.png" alt="Without output buffering, a view's HTML flows straight to the browser; with ob_start(), a bucket catches it and hands it back to the controller as a string" width="600">
 
-Back in the view, `<?= ... ?>` is shorthand for `<?php echo ... ?>`, and `$title` goes through `htmlspecialchars()` before it is printed. That one call is what stops text that came from a user from being rendered as raw HTML. Make it a reflex.
+Back in the view, `<?= ... ?>` is shorthand for `<?php echo ... ?>`, and `$title` goes through `htmlspecialchars()` before it is printed. Do this for every value, as in [Chapter 10](ch10-02-validation-and-xss.md).
 
 ## Wiring the router to controllers
 
@@ -94,14 +94,14 @@ if (isset($routes[$uri])) {
 }
 ```
 
-`$routes` now maps each path to a `[class, method]` pair instead of a closure. The pair is destructured on the spot with `[$class, $method] = $routes[$uri]`, the syntax from [Chapter 19](ch19-02-destructuring.md); `new $class()` builds the controller, and `->{$method}()` calls the method on it.
+`$routes` now maps each path to a `[class, method]` pair instead of a closure. `[$class, $method] = $routes[$uri]` is the destructuring syntax from [Chapter 19](ch19-02-destructuring.md); `new $class()` builds the controller, and `->{$method}()` calls the method on it.
 
-Follow one request all the way through.
+Here is what happens for one request:
 
 <img src="images/ch21-request-path.png" alt="The round trip of one request: the browser asks for a path, the router finds the controller and method in its table, the controller calls render(), which fills the view and captures its HTML, and the HTML travels back to the browser" width="620">
 
-The browser asks for `/`. The router finds `HomeController` and `index` in its table, builds the controller, calls the method. The method calls `render('home', ...)`, which includes `views/home.php` with its output captured and returns the HTML as a string. The string travels back to the router, which echoes it. Response sent.
+The browser asks for `/`. The router finds `HomeController` and `index` in its table, builds the controller, and calls the method. The method calls `render('home', ...)`, which includes `views/home.php` with its output captured and returns the HTML as a string. The router prints it, and PHP sends it to the browser.
 
-**That round trip is what every framework's router is built on**: look at the request, find the class and method responsible for it, call them, return what they give you. The machinery is small, and it is the whole idea.
+**In a framework, these steps are similar**: it finds the class and the method for the request, calls the method, and sends the result.
 
 Try it: `/about` has a controller but no view. Write `views/about.php` on the model of `home.php`, with `$description` in it, and ask `curl` for `/about`.

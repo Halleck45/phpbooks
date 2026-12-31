@@ -1,10 +1,10 @@
 # Customizing Autoload and Scripts
 
-So far your `composer.json` has done two things: list dependencies, and map a namespace to a folder. Two more entries, a few lines each, are worth adding to your habits right away.
+So far, you have used `composer.json` to list dependencies and to map a namespace to a folder. This section covers two more entries.
 
 ## Scripts: shortcuts for commands you run constantly
 
-Think of the commands you type ten times a day in a project: the test suite, the linter, a cache clear. Each has its own name, its own flags, and a teammate who types it slightly differently. **Composer lets you give each of them a short name, in the `"scripts"` section of `composer.json`:**
+In a project, you often run the same commands, such as the tests or a code checker, each with its own options. **You can give each of them a short name, in the `"scripts"` section of `composer.json`:**
 
 ```json
 {
@@ -27,11 +27,11 @@ $ composer test
 $ composer check
 ```
 
-Saving a few keystrokes is the small win. The big one shows up on a team. Everyone runs `composer test`, whether the tool underneath is PHPUnit, Pest, or something else, and whatever flags it needs. Swap the tool or change a flag, and every developer and every CI pipeline picks up the change on its next run, with nothing to edit on their side. **The script name is the contract; the command behind it is a detail.**
+This is most useful in a team. **Everyone runs `composer test`, and if you change the tool or its options, you only change them in `composer.json`.**
 
 <img src="images/ch16-script-signpost.png" alt="A signpost reading composer test, and behind it a curtain hiding the real command with its tool and flags: the team only sees the sign, the command behind it can change" width="520">
 
-When a task genuinely needs more than one step, an entry can be a list of commands, run in order:
+An entry can also be a list of commands, run in order:
 
 ```json
 {
@@ -44,11 +44,11 @@ When a task genuinely needs more than one step, an entry can be a list of comman
 }
 ```
 
-Try it: `composer run --list` prints every script a project defines. It is the fastest way to learn your way around a repository you have just cloned.
+Try it: `composer run --list` prints every script a project defines. Run it when you start working on a project you do not know.
 
-## `"files"` autoloading: for code that isn't a class
+## `"files"` autoloading, for functions
 
-PSR-4, from [Chapter 7](ch07-06-psr4.md), works like a well-ordered library: ask for a class by name, and Composer knows which shelf and which file. A file full of plain functions has no class name to ask for, so PSR-4 walks straight past it. **For that, `composer.json` has a second mechanism, `"files"`: a list of files loaded every time the autoloader starts, no questions asked:**
+With PSR-4, from [Chapter 7](ch07-06-psr4.md), Composer finds a file from the name of a class. This does not work for a file that only contains functions. **List such files under `"files"`, and Composer's autoloader loads them every time:**
 
 ```json
 {
@@ -63,12 +63,10 @@ PSR-4, from [Chapter 7](ch07-06-psr4.md), works like a well-ordered library: ask
 }
 ```
 
-Everything defined at the top level of `src/helpers.php`, functions and constants, becomes available everywhere in the project as soon as `vendor/autoload.php` is included. No `use` statement, the same way a built-in like `strtolower()` needs none.
+Everything defined at the top level of `src/helpers.php`, functions and constants, becomes available everywhere in the project as soon as `vendor/autoload.php` is included.
 
 <img src="images/ch16-psr4-vs-files.png" alt="Two ways of loading code: on the left a librarian fetches one class file from a shelf only when it is asked for, on the right a stack of helper files sits open on the desk at all times" width="560">
 
-That convenience has a price. A PSR-4 class is loaded only when something references it. A `"files"` entry is loaded on every single request, whether the request uses it or not. Keep the list for a handful of small, truly global helpers, and let PSR-4 handle everything that reasonably belongs on a class.
+PHP loads a PSR-4 class only when your code uses it, but it loads these files on every request, even if you do not need them. Keep the list short, and put the rest of your code in classes.
 
-> PSR-4 loads a class when asked. `"files"` loads a file every time.
-
-After editing either section by hand, one step remains: `composer dump-autoload`, so Composer regenerates the autoloader to match what you wrote. `composer install` and `composer require` do it for you; a manual edit does not, until you ask.
+After editing `"autoload"` by hand, run `composer dump-autoload` to generate the autoloader again. `composer install` and `composer require` do it for you.

@@ -1,6 +1,6 @@
 # Functions and Closures
 
-**PHP functions look like TypeScript's with a `$` on every parameter, and closures capture by value, not by variable.** That second half is where the surprises live. The first half you can read at speed.
+**PHP functions look like TypeScript's with a `$` on every parameter, and closures copy the variables they capture.** You can read the part about functions quickly and slow down for the closures.
 
 ```php
 <?php
@@ -39,15 +39,15 @@ $options = ['greeting' => 'Hey', 'name' => 'Ada'];
 // greet(...$options) would call greet(name: 'Ada', greeting: 'Hey')
 ```
 
-A parameter declared `&$x` receives a reference: the function writes into the caller's variable. The standard library uses it for `sort()`, `preg_match()`'s `$matches` and a few others. In your own code, prefer returning the value. A function that changes its arguments is one your reader has to open to understand.
+A parameter declared `&$x` receives a reference: the function writes into the caller's variable. The standard library uses it for `sort()`, `preg_match()`'s `$matches` and a few others. In your own code, prefer returning the value. When a function changes its arguments, someone reading the call has to open the function to find out.
 
 Parameter types take everything the type system offers: `?string $label = null` for an optional value, `int|string $id` for a union, `Countable&Traversable $items` for an intersection. Write the `?` explicitly; a plain `string $x = null` still works but has been deprecated since PHP 8.4. For a function that accepts a function, two declarations exist: `callable` accepts closures and also the string and array forms below; `Closure` accepts only real closure objects. New code tends to declare `Closure` and let callers convert with `(...)`, because a `Closure` can be type-checked and a string cannot.
 
 Two return types describe functions that do not return normally. `void` means nothing comes back. `never` (PHP 8.1) means the function always throws or exits, so static analysers know that code after a `fail()` call is unreachable.
 
-## Functions are not values, but you can grab a handle
+## Functions as values
 
-A function name is not an expression. `$f = strlen;` is a syntax error, and the historical workaround was a string: `$f = 'strlen';` works because the `callable` type accepts a function name, a `[$object, 'method']` pair, or a `'Class::method'` string. That works, and nothing checks it until it runs.
+A function name is not an expression. `$f = strlen;` is a syntax error, and the historical workaround was a string: `$f = 'strlen';` works because the `callable` type accepts a function name, a `[$object, 'method']` pair, or a `'Class::method'` string. PHP does not check that string until the call runs.
 
 **The modern way is the first-class callable syntax (PHP 8.1): the name followed by `(...)`.**
 
@@ -95,7 +95,7 @@ $rate = 0.5; // too late, the closure already copied 0.2
 echo $withTax(100.0); // 120
 ```
 
-**The `use` clause copies the variables at the moment the closure is created.** Nothing in the enclosing scope is visible unless listed, and later changes to the outer variable do not reach the closure. JavaScript and Python close over the variable itself and would print 150 here. PHP hands the closure a snapshot.
+**The `use` clause copies the variables at the moment the closure is created.** Nothing in the enclosing scope is visible unless listed, and later changes to the outer variable do not reach the closure. JavaScript and Python close over the variable itself and would print 150 here.
 
 <img src="images/ch05-closure-snapshot.png" alt="A closure being created takes a photograph of the variable rate showing 0.2; afterwards the outer rate is changed to 0.5 on the desk, but the closure still holds the photo reading 0.2" width="560">
 
@@ -107,13 +107,13 @@ $fact = function (int $n) use (&$fact): int {
 };
 ```
 
-Arrow functions (PHP 7.4) drop the ceremony. **`fn` captures the whole enclosing scope automatically, by value, and holds a single expression:**
+Arrow functions (PHP 7.4) are shorter. **`fn` captures the whole enclosing scope automatically, by value, and holds a single expression:**
 
 ```php
 $withTax = fn(float $price): float => $price * (1 + $rate);
 ```
 
-No `use`, no `return`, no braces, and the same snapshot semantics. Most callbacks you write will be arrow functions. Reach for `function () use ()` when you need statements, or a by-reference capture.
+You write no `use`, no `return` and no braces, and the captured values are copies here too. Most callbacks you write will be arrow functions. Use `function () use ()` when you need statements, or a by-reference capture.
 
 Inside a class, a closure keeps `$this` automatically, which is what you expect. Mark it `static fn` or `static function` when it does not need the instance; that avoids keeping the object alive from inside a long-lived callback. `Closure::bind()` and `$closure->call($object)` rebind `$this` to another object, and are how frameworks reach private state from outside. You will rarely write them yourself.
 
@@ -167,6 +167,6 @@ PHP 8.5 also brings `#[\NoDiscard]`, an attribute for functions whose return val
 
 `func_get_args()` and `func_num_args()` read the arguments of a function declared without parameters. They predate `...$args` and survive in old code. `call_user_func()` and `call_user_func_array()` invoke a callable; `$callable(...$args)` does the same today. `create_function()` built closures from strings and was removed in 8.0. When you meet these, the modern replacement is one line away, and Rector can make the edit for you.
 
-> Closures snapshot their `use` variables, arrow functions snapshot everything, and a method becomes a value with `(...)`. Keep those three straight and PHP callbacks hold no further surprises.
+> To sum up: a closure copies the variables listed in `use`, an arrow function copies any outer variable it needs, and you turn a method into a value with `(...)`.
 
-Functions carry behaviour. The data they act on is mostly objects, and PHP's object model has changed more in the last five years than in the fifteen before. [Classes](ch06-classes.md) shows what it looks like now.
+PHP's object model has changed a lot since PHP 8.0, and [Classes](ch06-classes.md) shows how you write a class now.

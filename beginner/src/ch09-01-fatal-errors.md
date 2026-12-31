@@ -1,6 +1,6 @@
 # Unrecoverable Errors: Fatal Errors and `Error`
 
-Some problems have nothing to do with bad luck. No file went missing, no user typed nonsense: your code is wrong. You called a method that does not exist. You passed a string to a function that demanded an integer, with strict types on. You divided by zero. **There is nothing sensible a program can do about a bug except stop and let you fix it.**
+Some problems come from a mistake in your code: you called a method that does not exist, you passed a string to a function that expects an integer with strict types on, or you divided by zero. **When this happens, the program should stop so that you can fix it.**
 
 PHP represents this family with the `Error` class and its subclasses. Three you will meet constantly:
 
@@ -25,17 +25,17 @@ $user = null;
 $user->getName(); // Error: Call to a member function getName() on null
 ```
 
-`DivisionByZeroError`, `TypeError` and the plain `Error` you get from calling a method on `null` all do the same job: they tell you, as precisely as they can, that the program reached a state it had no business being in. Run the file. It stops at `double("four")`, the first wrong thing it actually executes. Comment that line out, run again, and the call on `null` takes its turn; call `half(3)` and the division does. This is exactly what `declare(strict_types=1)`, which you met in [Data Types](ch03-02-data-types.md), is for: making a wrong call fail loudly, on the spot, instead of letting it slide.
+`DivisionByZeroError`, `TypeError` and the plain `Error` you get from calling a method on `null` each tell you what went wrong and on which line. Run the file. It stops at `double("four")`, the first mistake it executes. Comment that line out, run again, and the call on `null` takes its turn; call `half(3)` and the division does. You get the `TypeError` because of `declare(strict_types=1)`, which you met in [Data Types](ch03-02-data-types.md).
 
-## Why this used to be worse
+## Before PHP 7
 
-Code written before PHP 7 is full of `null` checks and `is_int()` guards scattered through function bodies, and there was a reason for them. Back then, most of these situations threw nothing you could catch. Calling a method on `null` was a fatal error that halted the script, full stop; no `try` in the world could step in. A type mismatch might silently convert the value, or print a warning to a log nobody watched, and carry on with garbage.
+In code written before PHP 7, you will see many `null` checks and `is_int()` checks inside functions. At that time, you could not catch most of these problems. When you called a method on `null`, the script stopped with a fatal error. When you passed the wrong type, PHP could convert the value or print a warning, and continue.
 
-PHP 7 introduced `Error` to fix this, and PHP 8 sharpened it further. **Nearly everything in this family is now a real object implementing `Throwable`, the same interface `Exception` implements.** So you *can* write `catch (Error $e)` and keep the program running. You very often should not.
+PHP 7 introduced `Error`, and PHP 8 uses it in more situations. **Nearly all of these problems are now objects implementing `Throwable`, the same interface `Exception` implements.** You can therefore write `catch (Error $e)` and keep the program running, but you usually should not.
 
-## Catchable doesn't mean "should catch"
+## When to catch an `Error`
 
-The question is not whether PHP can hand you the problem as an object. Since PHP 8, it almost always can. The question is whether catching it fixes anything. Compare:
+Before you catch an error, ask what you will do with it. Compare:
 
 ```php,norun
 <?php
@@ -57,11 +57,11 @@ try {
 }
 ```
 
-The first `try` handles a situation that really can happen: JSON from the outside world is sometimes malformed, and falling back to an empty config is a defensible choice. The second `try` catches the symptom of a bug and hides it behind a plausible number. Six months later, someone is wondering why totals are occasionally zero, with no exception, no log line, no clue, because the `catch` block ate the only evidence.
+The first `try` handles a situation that really can happen: JSON from the outside world is sometimes malformed, and falling back to an empty config can be a good choice. The second `try` hides a bug: when `$order` is `null`, the total is zero. Six months later, someone notices that some totals are zero, and has no exception and no log line to find out why.
 
 <img src="images/ch09-catch-eats-evidence.png" alt="A catch block drawn as a creature swallowing an error message whole, while a developer later searches the empty floor with a magnifying glass and finds nothing" width="560">
 
 > [!WARNING]
-> A broad `catch (\Error $e)` is not a safety net. It is a shredder for the stack trace you will need later.
+> When you catch `\Error` and do nothing with it, you lose the message and the stack trace that you need to find the bug.
 
-**Catch `Error` and its subclasses only with a good reason and a narrow, specific type.** If your own code produces a `TypeError`, the fix is to correct the call, not to wrap it in `try`. [To Throw or Not to Throw](ch09-03-to-throw-or-not-to-throw.md) draws this line more precisely. For now, read `Error` as PHP telling you something is broken, and exceptions, next, as PHP telling you something needs a decision.
+**Catch `Error` and its subclasses only with a good reason and a narrow, specific type.** If your own code produces a `TypeError`, correct the call. [To Throw or Not to Throw](ch09-03-to-throw-or-not-to-throw.md) comes back to this.

@@ -1,6 +1,6 @@
 # The Language in 2026
 
-Is this a language you would want to write for a few years? No benchmark answers that; you answer it by reading code. **PHP today is an object-oriented, garbage-collected language with declared types enforced at runtime at function and property boundaries, with enums, immutability, closures, attributes and a package manager.** One example is enough to judge it, and every construct younger than 2022 carries the version that introduced it, so you know what a given project can use.
+To know whether you would want to write PHP for a few years, you have to read some. **PHP today is an object-oriented, garbage-collected language with declared types enforced at runtime at function and property boundaries, with enums, immutability, closures, attributes and a package manager.** The examples below give the version that introduced each construct younger than 2022, so you know what a given project can use.
 
 ## One complete example
 
@@ -58,11 +58,11 @@ Read it the way you would read a pull request. `declare(strict_types=1)` switche
 
 The rest of the syntax you already know from elsewhere: named arguments at the call site, `?` for nullable types, `static` as a return type, `fn` for one-line closures, and a `match` that compares strictly, never falls through and throws when no arm matches.
 
-What the example does not show matters as much. Every boundary in it is typed, though the language does not require that; a read of an undefined variable is a warning in PHP 8, and the static analysers turn it into an error. The `$` sigil on variables and the `->` arrow for member access are the two pieces of syntax that look foreign to everyone else, and they stop being visible after an hour.
+Every boundary in the example is typed, though the language does not require that. A read of an undefined variable is a warning in PHP 8, and the static analysers turn it into an error. The `$` sigil on variables and the `->` arrow for member access are the two pieces of syntax that look foreign if you come from another language, and you will get used to them quickly.
 
 ## The recent additions
 
-The last two releases changed how code is written, and a project on PHP 8.4 or later will use what they added.
+With the last two releases, developers write some things differently, and you will see these additions in projects on PHP 8.4 or later.
 
 ```php
 // PHP 8.4
@@ -105,16 +105,16 @@ The `trim(...)` form is a first-class callable (PHP 8.1), a reference to a funct
 
 **Types are declared on parameters, return values, properties and class constants, and the engine enforces them at runtime.** Union types (`int|string`), intersection types (`Countable&Traversable`), nullable types, `never`, `mixed` and enums are all part of the language. A type error is an exception, not a warning, and in strict mode there is no implicit coercion between scalars, except the widening of an `int` into a `float`.
 
-You should hear from me now what is missing, rather than discover it in week three. **There are no generics in the language.** A `list<Order>` cannot be expressed in a signature; the parameter is `array`. The ecosystem answers with a docblock syntax that both static analysers, PHPStan and Psalm, understand and enforce. `@param list<Order> $orders` is checked at analysis time, in the editor and in continuous integration, along with template types, conditional types and shape types richer than anything the language itself can express, so a typed PHP project runs an analyser at its strictest level on every build and treats its output as compiler errors. Whether that is an acceptable substitute for language-level generics is your call, against your own habits. It is a substitute, and you should weigh it as one.
+**There are no generics in the language.** A `list<Order>` cannot be expressed in a signature; the parameter is `array`. Developers use a docblock syntax for this, which both static analysers, PHPStan and Psalm, understand and enforce. `@param list<Order> $orders` is checked at analysis time, in the editor and in continuous integration, along with template types, conditional types and shape types richer than anything the language itself can express, so on a typed PHP project the team runs an analyser at its strictest level on every build and treats its output as compiler errors. You will have to decide whether that is an acceptable substitute for generics in the language.
 
 The other absence comes from the runtime rather than the language: no threads in userland and no built-in event loop. [Concurrency](ch04-concurrency.md) describes what exists instead.
 
 ## The standard library
 
-`strpos` sits next to `str_replace`, `array_key_exists` next to `in_array`, and some functions take the needle first while others take the haystack. That inconsistency is historical, it is real, and it is not going away. Since PHP 8.0 new functions follow one naming scheme (`str_contains`, `array_is_list`, `array_find`), internal functions throw `TypeError` and `ValueError` on bad input instead of returning `false`, and every editor with a PHP language server completes the names, which is how a team lives with the rest. The second wart is that strings are byte sequences: `strlen('é')` is 2, and text handling goes through the `mb_` family. Those are the two you will meet first.
+`strpos` sits next to `str_replace`, `array_key_exists` next to `in_array`, and some functions take the needle first while others take the haystack. That inconsistency is historical, and it will stay. Since PHP 8.0 new functions follow one naming scheme (`str_contains`, `array_is_list`, `array_find`), internal functions throw `TypeError` and `ValueError` on bad input instead of returning `false`, and an editor with a PHP language server completes the names for you. The second wart is that strings are byte sequences: `strlen('é')` is 2, and text handling goes through the `mb_` family.
 
-> The limit: PHP's type system is enforced at runtime and at the boundaries of functions and properties, not inside expressions and not across generic containers. A team that wants compile-time guarantees over collections gets them from a static analyser, not from the language.
+> The limit: the engine checks types at runtime, at the boundaries of functions and properties. It does not check expressions or the contents of an array, so a team that wants those guarantees before running the code needs a static analyser.
 
 ## What to verify yourself
 
-Install PHP 8.5 (your package manager, or the official Docker image `php:8.5-cli`), paste the first example into a file and run it with `php file.php`. Then break it: pass a string where the `Status` enum is expected, remove `strict_types`, write a `match` over the enum and leave a case out, then call it with that case. The error messages are the part of a language you live with, and five minutes are enough to judge them. For the type system, run PHPStan or Psalm at its strictest level on any open-source PHP project of a size you care about, and read the first twenty findings; they show you what the analyser catches that the engine does not.
+Install PHP 8.5 (your package manager, or the official Docker image `php:8.5-cli`), paste the first example into a file and run it with `php file.php`. Then break it: pass a string where the `Status` enum is expected, remove `strict_types`, write a `match` over the enum and leave a case out, then call it with that case. You will read these error messages often, so check whether they are clear to you. For the type system, run PHPStan or Psalm at its strictest level on any open-source PHP project of a size you care about, and read the first twenty findings; they show you what the analyser catches that the engine does not.

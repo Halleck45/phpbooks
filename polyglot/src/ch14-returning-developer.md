@@ -1,8 +1,8 @@
 # Returning to PHP After Years Away
 
-You wrote PHP once. Maybe a lot of it, maybe in 2008, maybe in 2015 on a project that was already old. You remember `mysql_query`, `array()`, `require_once` at the top of every file, and a language that let you get away with anything. Now you are back, and the first thing to know is this: **almost every habit you remember has a modern replacement, and most of the old forms are deprecated or gone.**
+You used to write PHP, maybe in 2008, maybe in 2015 on a project that was already old. You remember `mysql_query`, `array()`, `require_once` at the top of every file, and a language that accepted almost anything. **Almost every habit you remember has a modern replacement, and most of the old forms are deprecated or gone.**
 
-This chapter is a list of pairs. On the left, what you remember. On the right, what you write today. The rest of the book explains each replacement in depth; this is the map.
+This chapter goes through what you remember and shows what you would write today, with links to the chapters that explain each replacement.
 
 <img src="images/ch14-before-after.png" alt="Two columns of code on a whiteboard. Left column, crossed out in ink: mysql_query, array(), require_once, global. Right column, in blue: PDO, brackets, Composer autoload, constructor injection. A small elephant holds the marker" width="560">
 
@@ -24,17 +24,17 @@ $stmt->execute(['id' => (int) ($_GET['id'] ?? 0)]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 ```
 
-`mysqli` still exists and is fine, but PDO speaks to every database with one API. [A Web Request, Without a Framework](ch11-web-request.md) shows it in context.
+`mysqli` still exists and is fine, but with PDO you use the same API for every database. [A Web Request, Without a Framework](ch11-web-request.md) shows it in context.
 
 ## Loading code
 
-You remember a wall of `require_once` lines, or a home-made `__autoload()` function. **Today one line loads everything: `require __DIR__ . '/vendor/autoload.php';`.** Composer generates that file from a namespace-to-folder map in `composer.json`, and `__autoload()` itself was removed in 8.0. Classes live one per file, named after the class, and are found on first use. [Namespaces, Composer, and Autoloading](ch09-composer-and-namespaces.md) covers the setup, which takes five minutes.
+You remember a wall of `require_once` lines, or a home-made `__autoload()` function. **Today one line loads everything: `require __DIR__. '/vendor/autoload.php';`.** Composer generates that file from a namespace-to-folder map in `composer.json`, and `__autoload()` itself was removed in 8.0. Classes live one per file, named after the class, and are found on first use. [Namespaces, Composer, and Autoloading](ch09-composer-and-namespaces.md) covers the setup.
 
 Composer also replaced the habit of copying a library into your project. Since 2012, `composer require vendor/package` fetches it from Packagist, pins the version in a lockfile, and updates it when you ask.
 
 ## Syntax that got shorter
 
-Small changes, but you will see them on every line.
+You will see these changes everywhere in recent code.
 
 ```php,norun
 // then
@@ -56,7 +56,7 @@ $callback = $obj->method(...);
 $callback(1);
 ```
 
-`[]` arrived in 5.4, `??` in 7.0, arrow functions `fn` in 7.4, and the first-class callable syntax `$obj->method(...)` in 8.1. String callables like `'Class::method'` and `call_user_func()` still work; nobody writes them anymore because the new form is checked by the editor and the analyser, and a callable is simply called with parentheses.
+`[]` arrived in 5.4, `??` in 7.0, arrow functions `fn` in 7.4, and the first-class callable syntax `$obj->method(...)` in 8.1. String callables like `'Class::method'` and `call_user_func()` still work, but prefer the new form: the editor and the analyser can check it, and you call a callable with parentheses.
 
 ## Types
 
@@ -107,7 +107,7 @@ function label(Status $status): string
 
 ## Classes
 
-You remember a private property, a getter, and a setter, times ten per class. **Constructor promotion and `readonly` collapse that to one line per property.**
+You remember writing a private property, a getter and a setter, ten times per class. **With constructor promotion and `readonly`, you write one line per property.**
 
 ```php
 <?php
@@ -127,13 +127,13 @@ echo $price->cents; // 1999
 $price->cents = 0;  // Error: Cannot modify readonly property
 ```
 
-Promotion arrived in 8.0, `readonly` in 8.1. Property hooks (PHP 8.4) handle the case where a getter really did compute something, by attaching `get` and `set` blocks to the property itself. [Classes](ch06-classes.md) shows all of it.
+Promotion arrived in 8.0, `readonly` in 8.1. Property hooks (PHP 8.4) cover the getters that computed something, by attaching `get` and `set` blocks to the property itself. [Classes](ch06-classes.md) shows all of it.
 
 Two things you remember are now removed or deprecated. PHP 4 style constructors, where the method was named after the class, were removed in 8.0. Dynamic properties, assigning `$obj->whatever` without declaring it, have been deprecated since 8.2 and are planned to become an error in the next major version.
 
 ## Errors
 
-You remember `@mysql_connect(...) or die('no db')`, and warnings printed into the middle of the page. **Today errors are exceptions, and you catch them.** Internal functions throw `TypeError` and `ValueError` instead of returning `false` with a warning, division by zero throws, and frameworks convert the remaining warnings into exceptions with an error handler. `@` still exists. Treat it as a smell. [Errors and Exceptions](ch08-errors-and-exceptions.md) explains the hierarchy.
+You remember `@mysql_connect(...) or die('no db')`, and warnings printed into the middle of the page. **Today errors are exceptions, and you catch them.** Internal functions throw `TypeError` and `ValueError` instead of returning `false` with a warning, division by zero throws, and frameworks convert the remaining warnings into exceptions with an error handler. `@` still exists, but avoid it. [Errors and Exceptions](ch08-errors-and-exceptions.md) explains the hierarchy.
 
 ## Globals
 
@@ -151,9 +151,9 @@ final class UserRepository
 }
 ```
 
-The object that needs a database receives one. It can be tested with a different one. Frameworks automate the wiring with a container; the idea needs none.
+The object receives the database connection it needs, so you can pass a different one in a test. Frameworks automate the wiring with a container, but you can also do it by hand.
 
-`register_globals`, which turned every request parameter into a variable, was removed in 5.4. `$_REQUEST` still exists and nobody uses it: read `$_GET` or `$_POST` and say which you mean. `extract()` and variable variables (`$$name`) are still legal and appear in no modern codebase.
+`register_globals`, which turned every request parameter into a variable, was removed in 5.4. `$_REQUEST` still exists, but read `$_GET` or `$_POST` so that the source is clear. `extract()` and variable variables (`$$name`) are still legal, and you should avoid them.
 
 ## Text and dates
 
@@ -179,14 +179,14 @@ echo $due->modify('+30 days')->format('Y-m-d'); // 2026-03-31
 
 ## Getting a PHP 5 codebase onto PHP 8
 
-It will not run as is. The `mysql_*` calls alone guarantee that. The mechanical part, at least, is automated: **Rector rewrites old syntax to new syntax**, version by version, from a config that names your target. Point it at the code, review the diff, run the tests you hopefully have, and repeat. PHPStan or Psalm then find what Rector could not. [Tests, Static Analysis, and Tooling](ch12-tooling.md) introduces both.
+It will probably not run as is, and certainly not if it calls `mysql_*` functions. You can automate the mechanical part: **Rector rewrites old syntax to new syntax**, version by version, from a config that names your target. Point it at the code, review the diff, run the tests if there are any, and repeat. PHPStan or Psalm then find what Rector could not. [Tests, Static Analysis, and Tooling](ch12-tooling.md) introduces both.
 
-Plan for the work. A site still running PHP 5 today is running a version that stopped receiving security fixes in 2018. It is a liability before it is a codebase.
+Plan time for this work. PHP 5 stopped receiving security fixes in 2018, so a site that still runs it is exposed.
 
 ## The rhythm of releases
 
-PHP now ships one minor version every November: 8.0 in 2020, 8.1 in 2021, and so on to 8.5 in 2025. Each version gets two years of active support and two more of security fixes; [php.net/supported-versions](https://www.php.net/supported-versions) has the dates. A yearly release means a yearly, small, deprecation list to read, and a codebase that never drifts far from current.
+PHP now ships one minor version a year, in November or early December: 8.0 in 2020, 8.1 in 2021, and so on to 8.5 in 2025. Each version gets two years of active support and two more of security fixes; [php.net/supported-versions](https://www.php.net/supported-versions) has the dates. If you upgrade every year, you have a short deprecation list to read each time.
 
-> Judge the language by its release notes, not by the codebase you are returning to. The codebase is a snapshot of when it was written. The language kept moving.
+> The codebase you are returning to shows PHP as it was when the code was written. To see what the language offers now, read the release notes.
 
 [Where to Go from Here](ch15-where-to-go.md) lists the places to keep up.

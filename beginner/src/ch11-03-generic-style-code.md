@@ -1,6 +1,6 @@
 # Generic-Style Code with Docblocks and Static Analysis
 
-PHP does not have generics. Plenty of documentation dances around that sentence, so here it is plainly. In a language that has them (Java's `List<String>`, TypeScript's `Array<Product>`), the compiler refuses to let the wrong type into a typed container. **PHP's type system stops at the array boundary.** You can type-hint a parameter as `array`, but "an array of what" is not a question the language will ever answer at runtime.
+Some languages have generics: with Java's `List<String>` or TypeScript's `Array<Product>`, the compiler refuses a value of the wrong type in the list. **PHP does not have generics.** You can declare a parameter as `array`, but you cannot declare what the array contains.
 
 ```php
 <?php
@@ -15,11 +15,11 @@ function totalPrice(array $products): float
 }
 ```
 
-Nothing stops you from calling `totalPrice([1, 2, 3])` or `totalPrice(['not', 'products'])`. PHP runs the loop happily and blows up on `$product->price` the moment it meets something without a `price` property. At runtime, in production if you are unlucky, instead of the moment you wrote the bug. Try it: add `totalPrice([1, 2, 3]);` at the bottom of the file and read what PHP says.
+PHP accepts calls such as `totalPrice([1, 2, 3])` or `totalPrice(['not', 'products'])`, and you only see the problem when it runs `$product->price`. Try it: add `totalPrice([1, 2, 3]);` at the bottom of the file and read what PHP says.
 
-## The workaround: docblocks that static analysis tools understand
+## Docblocks and static analysis
 
-The PHP ecosystem's answer is not a language feature. It is a convention. **You write what the array contains in a docblock comment, and a separate tool, run before you ship, checks that promise against how the code is actually used.**
+**You can write what the array contains in a docblock comment, and check it with a static analysis tool, which reads your code without running it.**
 
 ```php
 <?php
@@ -37,17 +37,15 @@ function totalPrice(array $products): float
 }
 ```
 
-`@param Product[] $products` means nothing to the PHP interpreter. It is a comment, and `php totalPrice.php` runs identically with or without it. It means a great deal to [PHPStan](https://phpstan.org/) or [Psalm](https://psalm.dev/), the two dominant static analysis tools in the PHP world. Run one of them on this file and it traces every call site. If another function passes an array containing an `int`, or a `Refund` where a `Product` was promised, the analyzer flags it. Same category of error a generics-aware compiler would catch, caught by a separate program instead of the language.
+PHP ignores `@param Product[] $products`, because it is a comment. But you can run [PHPStan](https://phpstan.org/) or [Psalm](https://psalm.dev/), two static analysis tools, on your code. They check every call to `totalPrice()`, and report an error if you pass an array containing an `int`, or a `Refund` instead of a `Product`.
 
 <img src="images/ch11-two-checkpoints.png" alt="A conveyor belt carrying boxes toward production passes two checkpoints: an inspector labeled PHPStan reads a sign saying @param Product[] and stops a banana, then a small elephant labeled php waves everything through" width="620">
 
-Two checkpoints stand on the road to production. The analyzer reads your docblock and stops anything that does not match; `php` itself waves everything through without looking. Only the first checkpoint ever refuses a banana, and it only exists if you set it up.
+You have to install the tool and run it yourself: PHP does not do this check.
 
-> A docblock is a promise. PHP ignores it. The analyzer holds you to it.
+## `@template`
 
-## `@template`: closer to real generics
-
-For genuinely generic structures, say a collection class that could hold any single type consistently, both tools understand a richer annotation, modeled on how generics read in other languages:
+Suppose you write a collection class that can hold any type, but only one type per collection. Both tools understand the `@template` annotation for this:
 
 ```php
 <?php
@@ -78,7 +76,7 @@ final class TypedCollection
 }
 ```
 
-Used with a matching `@var` annotation at the call site:
+When you create a collection, write its type in a `@var` annotation:
 
 ```php,norun
 <?php
@@ -88,8 +86,8 @@ $products = new TypedCollection();
 $products->add(new Product('Keyboard', 49.90));
 ```
 
-PHPStan tracks `T` as `Product` for the rest of that variable's life, and complains the moment you `add()` anything else. Look at the real signature: `mixed`. That is what PHP sees and permits at runtime, anything at all. **The `@template T` annotation is the layer above, understood only by the analyzer, that narrows `mixed` down to one specific type for as long as static analysis is watching.**
+PHPStan then knows that `T` is `Product` for this variable, and reports an error if you `add()` anything else. The parameter is declared as `mixed`, so **PHP itself accepts any value: only the static analysis tool reads `@template T`.**
 
-## Where this leaves you
+## In your projects
 
-Nothing to apologize for. This is how PHP's type system works today, and the ecosystem has settled comfortably around it. Real projects run PHPStan or Psalm as a required step in CI, often at a strict level, and treat a docblock mismatch like a compiler error: it fails the build. The runtime stays permissive by design, a habit as old as the language, but nothing forces you to *ship* code that only the runtime has checked. Annotate every `array` parameter whose contents matter, install one of the two tools, and you get most of what a generics-checking language gives you, one step earlier instead of inside `php` itself.
+Install one of the two tools, and write a docblock for every `array` parameter to say what it contains. Many teams run PHPStan or Psalm automatically on every change, and refuse the change if the tool reports an error.

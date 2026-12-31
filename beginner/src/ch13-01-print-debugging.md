@@ -1,14 +1,14 @@
 # Print Debugging with `var_dump()` and `print_r()`
 
-`echo $count` prints `5`. Is `$count` the number five, or the text `"5"`? `echo` will never tell you, and that difference is often the entire bug.
+`echo $count` prints `5`. Is `$count` the number five, or the text `"5"`? You cannot tell from the output of `echo`, and the difference can cause a bug.
 
-You met `var_dump()` briefly in [Chapter 3](ch03-02-data-types.md): it shows a value's type along with the value itself. `var_dump($count)` prints `int(5)` or `string(1) "5"`, and now you know. **That is what turns it from an inspection tool into a debugging tool: a bug is very often a value with the wrong *type*, not the wrong contents.**
+You met `var_dump()` briefly in [Chapter 3](ch03-02-data-types.md): it shows a value's type along with the value itself. `var_dump($count)` prints `int(5)` or `string(1) "5"`. **Use it when you debug, because the cause is often a value with the wrong *type*.**
 
 <img src="images/ch13-echo-vs-var-dump.png" alt="The same two values, the integer 5 and the text 5, printed by echo look identical, while var_dump shows int(5) and string(1) 5 and makes the difference visible" width="560">
 
 ## `var_dump()` on structured data
 
-`var_dump()` is not limited to a single value. Hand it an array or an object and it walks through the whole thing, showing you its shape:
+You can also give `var_dump()` an array or an object, and it shows everything inside:
 
 ```php
 <?php
@@ -41,11 +41,11 @@ array(4) {
 }
 ```
 
-Look at `"age"`: it came back as `string(2) "32"`, not `int(32)`. If this array came from a form (the kind of data [Chapter 10](ch10-01-forms-and-superglobals.md) reads out of `$_POST`), that is expected, because everything in `$_POST` arrives as text. Code further down that assumes `$user['age']` is already an integer is a bug waiting to happen. **`var_dump()` catches in seconds what a quiet wrong answer three functions later would take an hour to trace back.**
+Look at `"age"`: it is `string(2) "32"`, not `int(32)`. If this array came from a form (the kind of data [Chapter 10](ch10-01-forms-and-superglobals.md) reads out of `$_POST`), that is expected, because everything in `$_POST` arrives as text. If you then compare `$user['age'] === 32`, the result is `false`, and **with `var_dump()` you see why immediately.**
 
 Try it: change `'32'` to `32` in the array and run the script again. The `"age"` line becomes `int(32)`.
 
-`var_dump($name, $age, $roles)` dumps all three in turn, shorter than three separate calls.
+`var_dump($name, $age, $roles)` shows all three.
 
 ## `print_r()`: easier to read, less precise
 
@@ -72,9 +72,9 @@ Array
 )
 ```
 
-Notice what got lost. `true` became `1`, and nothing says whether `32` is a number or text. That is the trade: **reach for `print_r()` to see the shape of something quickly, and for `var_dump()` the moment a value's exact type is in question**, which it usually is once you are hunting a bug.
+`true` is shown as `1`, and you cannot tell whether `32` is a number or text. **Use `print_r()` to see the contents of a large array quickly, and `var_dump()` when you need the types.**
 
-`print_r()` has one more trick. Pass `true` as a second argument and it *returns* the formatted text instead of printing it, which lets you send a snapshot to a log rather than to the screen:
+If you pass `true` as a second argument, `print_r()` *returns* the text instead of printing it, so you can write it to a log:
 
 ```php
 <?php
@@ -83,10 +83,10 @@ $snapshot = print_r($user, true);
 error_log("user state: {$snapshot}");
 ```
 
-A third function, `var_export()`, sits between the two. It shows roughly what `print_r()` shows, but formats it as valid PHP source: `var_export($user)` prints something you could paste straight back into a script as an array literal. Handy for capturing a real value as a test fixture.
+A third function, `var_export()`, prints the value as PHP code. You can paste the result of `var_export($user)` into a script, for example to use it in a test.
 
 ## The limits of printing things
 
-All three functions share the same weakness. **You have to suspect *where* the problem is before you know where to put the call**, and every time you want to look somewhere new, you edit the file and rerun the program. Point the flashlight, look, move it, look again.
+**With all three functions, you have to guess where the problem is before you add the call.** Each time you want to look somewhere else, you edit the file and run the program again.
 
-For a script the size of anything in this book so far, that works. It stops working once a bug depends on the exact sequence of several function calls, or only shows up on the fifth turn of a loop, or lives inside a library you would rather not edit. At that point printing things stops being surgical and becomes trial and error. Xdebug is the tool for that moment: it lets you pause a running script and look around, instead of guessing in advance where to point the light.
+That works for a small script. It takes much longer when a bug depends on several function calls, only appears on the fifth turn of a loop, or is inside a library. In those cases, use Xdebug to pause the script and look at all the variables.

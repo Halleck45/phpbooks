@@ -1,21 +1,21 @@
 # Evaluating a New Stack in a Day
 
-A new client, a new tool, a framework you have never shipped anything in. This book covers the options that exist today; new ones will exist tomorrow, and clients do not wait for the next edition. **One day, four steps, and you know whether to commit project time to it.**
+New tools will appear after this edition, and a client may ask you to use one you have never tried. **Spend one day on the four steps below before you commit project time to it.**
 
 ## Morning: scaffold and orient
 
-Run the tool's own quickstart, as documented, no shortcuts. Note how long it took, how much was decided for you, and how much freedom is left. [Scaffolding a First Project in Under a Minute](ch01-02-scaffolding-a-first-project.md) shows what this looked like for the frameworks and CMSes in this book.
+Follow the tool's own quickstart exactly as documented. Note how long it took, how much was decided for you, and how much freedom is left. [Scaffolding a First Project in Under a Minute](ch01-02-scaffolding-a-first-project.md) shows what this looked like for the frameworks and CMSes in this book.
 
-## Midday: build one real, small thing
+## Midday: build one small feature
 
-Not a "hello world." A login form, a data table, a single API endpoint. Time it, and note where you got stuck in the documentation. That friction is the most honest signal you will get about what a project in this tool will feel like.
+Go further than a "hello world": build a login form, a data table, or a single API endpoint. Time it, and note where you got stuck in the documentation, because you will probably meet similar problems in a full project.
 
-## Afternoon: check the edges
+## Afternoon: check testing, deployment and support
 
-Look for what every chapter of this book treats as decision-relevant. Is there an official, maintained path for testing (see [Shipping Confidence](ch14-00-shipping-confidence.md))? For deployment (see [Shipping to Production](ch16-00-shipping-to-production.md))? Does a stuck question get answered in hours rather than weeks (see [Communities Worth Joining](ch17-02-communities-worth-joining.md))?
+Answer three questions. Is there an official, maintained path for testing (see [Shipping Tests and Checks](ch14-00-shipping-confidence.md))? For deployment (see [Shipping to Production](ch16-00-shipping-to-production.md))? When someone asks for help, do they get an answer within hours or within weeks (see [Communities Worth Joining](ch17-02-communities-worth-joining.md))?
 
-## Evening: decide against the brief, not the marketing
+## Evening: decide from the brief
 
-Every tool's homepage claims to be fast, modern and developer-friendly. None of that matters as much as the question [Chapter 1](ch01-01-framework-cms-or-headless.md) asked first: framework, CMS or headless? And does this option fit the feature you were asked to build?
+Ignore the claims on the tool's homepage and go back to the question in [Chapter 1](ch01-01-framework-cms-or-headless.md): do you need a framework, a CMS or a headless API? Then check that the tool fits the feature you were asked to build.
 
-> **Under the hood:** The same practice (quickstart, then a small feature, then the edges) evaluates tools outside PHP too. What is specific to this book is the list of edges: PHP's ecosystem has mature answers for testing, deployment and community support, so a new tool lacking any of them deserves to be treated as a yellow flag, not a minor gap.
+> **Under the hood:** You can use the same steps for tools outside PHP. In the PHP ecosystem you already have established options for testing, deployment and community support, so be careful with a new tool that lacks one of them.

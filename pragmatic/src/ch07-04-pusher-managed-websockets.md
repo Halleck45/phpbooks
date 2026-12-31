@@ -1,6 +1,6 @@
 # Pusher ($): Managed WebSockets Without Running Your Own Server
 
-Pusher does one thing: it runs the WebSocket infrastructure for you. **A feature that would need [Reverb](ch07-01-laravel-reverb-livewire.md) or [Mercure](ch07-02-symfony-ux-turbo-mercure.md) running as a service you operate becomes an API call and an npm package.**
+Pusher runs the WebSocket infrastructure for you. **Instead of operating [Reverb](ch07-01-laravel-reverb-livewire.md) or [Mercure](ch07-02-symfony-ux-turbo-mercure.md) yourself, you call an API and install an npm package.**
 
 ```bash
 composer require pusher/pusher-php-server
@@ -33,10 +33,10 @@ Pusher bills by concurrent connections and messages per day. The free tier cover
 
 ## When to reach for this
 
-A team that does not want to operate WebSocket infrastructure at all, or a project with traffic unpredictable enough that a managed, auto-scaling connection layer beats self-hosting Reverb or a Mercure hub.
+A team that does not want to operate WebSocket infrastructure at all, or a project with traffic so unpredictable that you would rather not size a Reverb server or a Mercure hub yourself.
 
 ## When it's the wrong fit
 
 Predictable, modest real-time traffic. Reverb and Mercure are free and self-hosted, and cost nothing beyond the server you are probably already running.
 
-> **Under the hood:** Because Laravel's broadcasting abstraction was designed against Pusher's API shape, swapping Pusher for Reverb is a configuration change, not a code change. The lesson generalizes: a good abstraction is what makes "self-host it" versus "pay someone to run it" a decision you can defer, or reverse, without a rewrite.
+> **Under the hood:** Because Laravel's broadcasting abstraction was designed against Pusher's API shape, you switch from Pusher to Reverb by changing the configuration. You can therefore start with one and move to the other later.

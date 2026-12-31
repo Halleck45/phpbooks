@@ -1,6 +1,6 @@
 # Footprint
 
-Your first question is who actually runs on this, at what scale, and whether the answer is a list of logos or a list of documents. **PHP is the server-side language of about seven websites in ten among those whose language can be detected, and that share has been falling for a decade**. Both halves of that sentence matter, and neither means much until you know what the survey counts.
+Your first question is who runs on PHP, at what scale, and which documents say so. **PHP is the server-side language of about seven websites in ten among those whose language can be detected, and that share has been falling for a decade**. To read that figure correctly, you need to know what the survey counts.
 
 ## What the web share measures
 
@@ -8,21 +8,21 @@ Your first question is who actually runs on this, at what scale, and whether the
 
 W3Techs, the survey company behind the figure, inspects a sample of more than twenty million websites every day and detects the server-side language from response headers, cookies, file extensions and similar traces. The percentage is taken over the sites whose language could be detected at all, so a site behind a framework that leaves no trace is not counted. Each site is counted once, and the whole of wordpress.com or wix.com weighs as much as a personal blog. A site may also use several languages, which is why the columns do not add up to one hundred.
 
-On the same date JavaScript on the server stands at 7.5 percent, Ruby at 7.1, Java at 5.4, Scala at 5.0, ASP.NET at 4.2 and Python at 1.1. Within its limits the survey is stable in what it says: the bulk of the addressable web runs on PHP, mostly through WordPress, and the languages people talk about more are small on this measure. Scala ahead of ASP.NET is the reminder that the survey counts what its detection can see, and that a few platforms leave a signature out of proportion to their use.
+On the same date JavaScript on the server stands at 7.5 percent, Ruby at 7.1, Java at 5.4, Scala at 5.0, ASP.NET at 4.2 and Python at 1.1. Within its limits the survey is stable in what it says: the bulk of the addressable web runs on PHP, mostly through WordPress, and the languages people talk about more are small on this measure. Scala's place ahead of ASP.NET shows a limit of the method: W3Techs counts what it can detect, and a few platforms leave a signature out of proportion to their use.
 
 {{#include charts/ch01-server-side-trend.svg}}
 
-PHP's share on this measure was 80.6 percent on 1 January 2015, 75.2 on 1 January 2025 and 72.4 on 1 January 2026, then 69.9 in September 2026. **The trend is down, and you should see it before anything else.** The decline accelerated in 2025 and 2026, and the share that left PHP went mostly to server-side JavaScript, which W3Techs noted in July 2026 had overtaken Ruby as the second language. Two facts sit side by side here: an installed base on the public web that nothing else matches, and a curve that is not moving in PHP's favour.
+PHP's share on this measure was 80.6 percent on 1 January 2015, 75.2 on 1 January 2025 and 72.4 on 1 January 2026, then 69.9 in September 2026. **PHP's share has gone down for more than ten years.** The decline accelerated in 2025 and 2026, and the share that left PHP went mostly to server-side JavaScript, which W3Techs noted in July 2026 had overtaken Ruby as the second language. PHP still has the largest installed base on the public web, and that base is shrinking.
 
 ## The platforms
 
-Most of that installed base is products, not custom code. WordPress alone runs 40.2 percent of all websites, which is 58.8 percent of the sites that use a detectable content management system, and the next PHP-based systems, Joomla, Drupal, PrestaShop and TYPO3, are each under two percent. WooCommerce, the commerce plugin for WordPress, is on 8.0 percent of all websites and represents 47.7 percent of detected e-commerce systems.
+Most of that installed base consists of off-the-shelf products. WordPress alone runs 40.2 percent of all websites, which is 58.8 percent of the sites that use a detectable content management system, and the next PHP-based systems, Joomla, Drupal, PrestaShop and TYPO3, are each under two percent. WooCommerce, the commerce plugin for WordPress, is on 8.0 percent of all websites and represents 47.7 percent of detected e-commerce systems.
 
 {{#include charts/ch01-cms.svg}}
 
 The platforms also publish their own counts, each with its own bias. Moodle, the learning platform, reports 146,634 registered sites and 531 million users, counting only the sites that chose to register. Nextcloud reports more than 500,000 servers. Drupal counts 470,795 sites reporting their version through its update module, an undercount of sites that disabled it. PrestaShop states nearly 250,000 sites and more than 22 billion euros of sales through them in 2024, a self-reported figure. Shopware cites an EHI study placing it on 115 of the 1,000 largest German B2C shops in 2025, and Matomo, the analytics platform, states more than 1.4 million websites. Adobe publishes no merchant count for Adobe Commerce, so I give none.
 
-No single number in that list matters as much as its shape. Content management, commerce, learning, file sharing and analytics are the categories where a product is installed on a server and left to run for years, and they are the categories that PHP software dominates. That is where the share of the previous section comes from.
+These products cover content management, commerce, learning, file sharing and analytics: people install them on a server and leave them running for years, which explains much of the web share in the previous section.
 
 <img src="images/ch01-backstage.png" alt="A theatre seen from the wings. On the stage, in a spotlight, a few small animals of different shapes take a bow. Backstage, in the half-light, a row of calm elephants operate the ropes, the counterweights and the lighting board that make the show run" width="560">
 
@@ -44,15 +44,15 @@ A company appears here only when its own engineers or its own documents say it r
 
 ## Who left, and who never was
 
-The list of companies that stopped using PHP is as instructive as the list above, and it is shorter than the reputation suggests.
+Some well-known companies have stopped using PHP, and two others are often cited as PHP users by mistake.
 
-Meta and Slack are the two names most often cited for PHP at scale, and neither runs PHP. Both run Hack, a language Facebook announced in 2014, on HHVM, a virtual machine it had developed for PHP since 2011 and which dropped compatibility with PHP in 2019. Slack removed its last PHP code for the move to HHVM 4 and today maintains about five million lines of Hack. Both companies show that a codebase started in PHP can grow very large, and neither says anything about the PHP interpreter, so I never count them.
+Meta and Slack are the two names most often cited for PHP at scale, and neither runs PHP. Both run Hack, a language Facebook announced in 2014, on HHVM, a virtual machine it had developed for PHP since 2011 and which dropped compatibility with PHP in 2019. Slack removed its last PHP code for the move to HHVM 4 and today maintains about five million lines of Hack. Both companies started a codebase in PHP and grew it very large, but they no longer run the PHP interpreter, so I never count them.
 
 Zalando rewrote its Magento shop in Java in 2010, by the account of a former engineer. Trivago replaced a large PHP codebase with a TypeScript application between 2020 and 2021. Dailymotion, which served its site from PHP and Symfony from 2005, states in a 2026 job posting that it is "gradually reducing PHP" and that new development happens in Go, Java and Python. BlaBlaCar, a Symfony shop in 2015, describes in its postings a migration "from a PHP/Symfony stack towards a Java/JS-dominated one". Those are the cases I found with a primary source, and they share a pattern: a company whose product had outgrown a web monolith moved its services to a compiled or JVM language, as companies leaving Ruby or Python do at the same stage.
 
 ## The developer population
 
-Web share measures servers. Surveys measure people, and they place PHP lower.
+The web share above counts sites. When surveys count developers, PHP ranks lower.
 
 | Measure | Where PHP stands | Source and date |
 |---|---|---|
@@ -65,10 +65,10 @@ Web share measures servers. Surveys measure people, and they place PHP lower.
 
 Each of these measures something different, and each has a known bias: the Stack Overflow sample is self-selected among its users, the JetBrains sample is weighted toward its customers, GitHub counts open-source activity, and TIOBE counts search results. Read together, they say that between one developer in six and one in five wrote PHP in the past year, that PHP is a first language for fewer people than it is a second, and that its activity on public repositories is steady. JetBrains describes PHP as in "long-term decline" alongside Ruby and Objective-C, while the same report's PHP-specific survey found that 58 percent of PHP developers do not plan to migrate to another language. What this means for hiring is a question for [Cost of Ownership](ch08-cost.md).
 
-> The limit: the footprint is wide and old. Its width comes from products more than from custom applications, its age shows in the share of the installed base still on unsupported versions, and the language's share of developers is smaller than its share of running servers. If you are choosing a language for a new service, weigh the second fact more than the first.
+> The limit: most of this footprint comes from installed products, much of it still runs on unsupported versions, and PHP's share of developers is smaller than its share of websites. If you are choosing a language for a new service, give more weight to the share of developers than to the share of websites.
 
 ## What to verify yourself
 
-Open the W3Techs pages for server-side languages and for content management systems; they are updated daily and the historical view is public. For Wikimedia, the Phabricator tasks I cite are readable without an account and show the migration work as it happened, with dates. For any company named here, search its engineering blog and its job postings yourself, and treat the absence of PHP in recent postings as the signal it is.
+Open the W3Techs pages for server-side languages and for content management systems; they are updated daily and the historical view is public. For Wikimedia, the Phabricator tasks I cite are readable without an account and show the migration work as it happened, with dates. For any company named here, search its engineering blog and its job postings yourself, and if PHP is absent from its recent postings, count that as evidence too.
 
-Scale of deployment says nothing about how a request is served. That is where the runtime comes in.
+None of these counts tells you how PHP serves a request, which is the subject of [The Runtime](ch02-runtime.md).

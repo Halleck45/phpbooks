@@ -7,7 +7,7 @@ One row per construct, the spelling you know on the left, the modern PHP spellin
 | Variable | `x = 1` | `let x = 1` | `int x = 1;` | `$x = 1;` |
 | Constant | `X = 1` (convention) | `const X = 1` | `static final int X = 1;` | `const X = 1;` |
 | String interpolation | `f"hi {name}"` | `` `hi ${name}` `` | `"hi " + name` | `"hi {$name}"` |
-| String concat | `a + b` | `a + b` | `a + b` | `$a . $b` |
+| String concat | `a + b` | `a + b` | `a + b` | `$a. $b` |
 | Multi-line string | `"""..."""` | `` `...` `` | `"""..."""` | `<<<TXT ... TXT;` |
 | Integer division | `a // b` | `Math.trunc(a / b)` | `a / b` | `intdiv($a, $b)` |
 | Exponent | `a ** b` | `a ** b` | `Math.pow(a, b)` | `$a ** $b` |
@@ -49,7 +49,7 @@ One row per construct, the spelling you know on the left, the modern PHP spellin
 | Run a script | `python a.py` | `node a.js` | `java A.java` | `php a.php` |
 | REPL | `python` | `node` | `jshell` | `php -a` |
 
-## Four things that are different, not just spelled differently
+## Four differences in behaviour
 
 - **A request starts from nothing and ends with nothing.** No process stays alive between two requests. [How PHP Runs](ch01-how-php-runs.md).
 - **Arrays are values.** Assign or pass one and you get a copy. Objects are handles. [Arrays](ch04-arrays.md).

@@ -1,6 +1,6 @@
 # Improving Our CLI Project
 
-Point `phpgrep` at a two-gigabyte log file and watch. Nothing happens for a long while. Then every matching line pours out at once. The `search()` you wrote in [Chapter 14](ch14-00-a-cli-project.md) is the reason:
+If you run `phpgrep` on a two-gigabyte log file, nothing happens for a long time, then all the matching lines appear at once. To see why, look at this version of `search()`, similar to the one from [Chapter 14](ch14-00-a-cli-project.md):
 
 ```php
 <?php
@@ -29,11 +29,11 @@ function search(GrepOptions $options): array
 }
 ```
 
-Two things are happening at once. `file_get_contents()` reads the *entire* file into one string before `search()` does anything else, and `$matches` keeps growing for as long as the loop runs. With half a million matching lines, `search()` hands back nothing until it has built an array holding all of them. **The whole file and every match are sitting in memory at the same time**, and the user sees nothing until the last line has been checked.
+`file_get_contents()` reads the *entire* file into one string, and `$matches` grows with each matching line. **You keep the whole file and every match in memory**, and the user sees nothing until `search()` has checked the last line.
 
 ## Rewriting `search()` as a generator
 
-Now that you know `yield`, the first fix is direct: stop collecting into `$matches`, and `yield` each match the moment you find it. A second change goes with it. `file_get_contents()` would still load the whole file up front, so swap it for `fopen()` and `fgets()`, which read one line at a time. Otherwise the generator would be lazy about a file that was already entirely in memory, which defeats half the point:
+You need two changes. First, `yield` each match as soon as you find it, without collecting them in `$matches`. Second, replace `file_get_contents()`, which loads the whole file, with `fopen()` and `fgets()`, which read one line at a time:
 
 ```php
 <?php
@@ -63,13 +63,13 @@ function searchLines(GrepOptions $options): Generator
 
 <img src="images/ch15-grep-stream.png" alt="Before: the whole file is lifted into memory and matches pile up while the screen stays blank. After: lines flow one at a time through the function to the screen, and memory holds a single line" width="600">
 
-The file is now read a line at a time, and each match leaves through `yield` as soon as it is found, before the next line is even read. **At any moment, the function holds one line and nothing else.** The error check moved as well: with no `file_get_contents()` left to fail, it is `fopen()` that reports a missing file, with the same `RuntimeException` you met in [Chapter 9](ch09-02-exceptions.md).
+**The function now only keeps one line in memory at a time.** The error check has moved to `fopen()`, and throws the same `RuntimeException`, from [Chapter 9](ch09-02-exceptions.md).
 
-That exception hides a subtlety, and it deserves a straight explanation. Because the body of `searchLines()` contains `yield`, calling `searchLines($options)` runs none of it, `fopen()` included. **The exception does not fire when you call the function. It fires when someone starts iterating.** That changes where you have to catch it.
+Be careful with this exception. Because `searchLines()` contains `yield`, PHP runs none of its code when you call it, `fopen()` included. **PHP throws the exception when the `foreach` starts**, so you have to catch it there.
 
 ## Updating `phpgrep.php`
 
-The main script barely changes: it still loops over what the search gives it and prints each line. But the `try`/`catch` must now wrap the loop, not just the call:
+In the main script, put the whole loop inside the `try`:
 
 ```php,norun
 <?php
@@ -89,12 +89,8 @@ try {
 }
 ```
 
-Try it the wrong way: keep the `try` around the call alone, put the `foreach` after the `catch`, and run `phpgrep` on a file that does not exist. The `try` block finishes without a complaint, since nothing has opened the file yet, and the exception bursts out of the `foreach` a few lines later, uncaught, with a stack trace instead of your tidy error message.
+To see the difference, keep only the call inside the `try`, put the `foreach` after the `catch`, and run `phpgrep` on a file that does not exist. PHP throws the exception in the `foreach`, outside the `try`, and you see a stack trace instead of your error message.
 
-> With a generator, the error happens where the values are pulled, not where the function is called. Catch it there.
+## The result
 
-## Why this is worth doing
-
-Point `phpgrep` at that two-gigabyte log again. With the array-returning `search()`, you wait for the entire file to be scanned, and then half a million lines print in one burst, after the program has held every one of them in memory. With `searchLines()`, **the first match appears almost immediately**, before the rest of the file has been read, because `foreach` only needed one value to start printing. And memory stays flat for the whole run, whatever the file size and the number of matches, because the program holds exactly one line at a time. Never "all matches so far", never the whole file.
-
-That is the trade a generator offers: earlier results, and a memory ceiling that does not move no matter how big the input gets.
+Run `phpgrep` on the two-gigabyte log again. **It prints each match as soon as it finds it**, without waiting for the end of the file. It also uses the same amount of memory for a small file and a large one.

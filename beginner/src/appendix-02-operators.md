@@ -1,6 +1,6 @@
 # B - Operators and Symbols
 
-A reference table, grouped by what the operators actually do rather than alphabetically. Alphabetical order is great for dictionaries and terrible for remembering anything.
+Here are PHP's operators, grouped by what they do.
 
 ## Arithmetic
 
@@ -22,7 +22,7 @@ A reference table, grouped by what the operators actually do rather than alphabe
 | `.=` | Concatenate, then assign |
 | `%=` `**=` | Modulo / exponentiate, then assign |
 
-Each compound assignment operator is shorthand: `$x += 1` is exactly `$x = $x + 1`, just shorter and, once you're used to it, easier to read at a glance.
+Each compound assignment operator is shorthand: `$x += 1` is exactly `$x = $x + 1`.
 
 ## Comparison
 
@@ -35,7 +35,7 @@ Each compound assignment operator is shorthand: `$x += 1` is exactly `$x = $x + 
 | `<` `>` `<=` `>=` | Less than, greater than, and their "or equal" variants |
 | `<=>` | Spaceship |
 
-The spaceship operator (`<=>`) compares two values and returns `-1`, `0`, or `1`, meaning less than, equal, or greater than, which is exactly the three-way answer sorting callbacks expect:
+The spaceship operator (`<=>`) compares two values and returns `-1`, `0`, or `1`, meaning less than, equal, or greater than. Use it in the function you pass to `usort()`:
 
 ```php
 <?php
@@ -43,8 +43,6 @@ The spaceship operator (`<=>`) compares two values and returns `-1`, `0`, or `1`
 $numbers = [5, 3, 8, 1];
 usort($numbers, fn($a, $b) => $a <=> $b);
 ```
-
-Before it existed, that comparison took three lines of `if`. Now it's one operator doing what it says.
 
 Prefer `===` over `==` by default, for the reasons covered in [Chapter 3](ch03-02-data-types.md).
 
@@ -57,7 +55,7 @@ Prefer `===` over `==` by default, for the reasons covered in [Chapter 3](ch03-0
 | `!` | Not |
 | `and` `or` `xor` | Word forms of and/or/exclusive-or |
 
-`and`/`or` do the same job as `&&`/`||`, but at much lower precedence, low enough to lose to `=`. This compiles, and does not do what it looks like it does:
+`and`/`or` do the same job as `&&`/`||`, but at much lower precedence, low enough to lose to `=`. The result can surprise you:
 
 ```php
 <?php
@@ -66,7 +64,7 @@ $result = false or true;
 var_dump($result); // bool(false)
 ```
 
-`=` binds tighter than `or`, so that line is actually `($result = false) or true`: `$result` gets `false`, and the `or true` is discarded as an unused expression. Swap in `||` and it works as expected. Stick to `&&` and `||`; leave `and`/`or`/`xor` alone unless you have specifically memorized their precedence table, which is not a thing worth memorizing.
+PHP reads this line as `($result = false) or true`, so `$result` is `false`. With `||`, it is `true`. Always use `&&` and `||`.
 
 ## String
 
@@ -82,7 +80,7 @@ var_dump($result); // bool(false)
 | `+` | Union: keys from the left array win on conflict |
 | `...` | Spread: unpacks one array's elements into another, or into a function call |
 
-Array `+` is not array merging; see [Chapter 8](ch08-00-common-collections.md) for the difference between `+` and `array_merge()`, which handle duplicate keys in opposite ways.
+Array `+` is different from `array_merge()`: when both arrays have the same string key, `+` keeps the value from the left array, and `array_merge()` keeps the value from the right one.
 
 ## Null-related
 
@@ -101,7 +99,7 @@ $config['retries'] ??= 3;             // set only if not already set
 $city = $user?->address?->city;       // null, not a fatal error, if either is null
 ```
 
-All three are covered properly in [Chapter 6](ch06-00-enums.md).
+The nullsafe operator is covered in [Chapter 6](ch06-03-match-and-nullsafe.md).
 
 ## Other symbols
 
@@ -112,4 +110,4 @@ All three are covered properly in [Chapter 6](ch06-00-enums.md).
 | `::` | Access a static property, static method, class constant, or parent from within a class |
 | `#[...]` | Attribute: structured metadata attached to a class, method, or property |
 
-Attributes are the newest of the four, and get a full treatment in [Chapter 20](ch20-04-attributes.md).
+Attributes are covered in [Chapter 20](ch20-04-attributes.md).

@@ -1,6 +1,6 @@
 # WordPress: Roles, Capabilities, and Application Passwords
 
-WordPress has shipped a complete user and permissions system since long before "auth as a service" was a category. **If the site is built on WordPress, accounts are already solved**, not a feature to add.
+WordPress has included a user and permissions system for a long time. **If the site is built on WordPress, you already have accounts.**
 
 Out of the box, WordPress ships five roles: Subscriber, Contributor, Author, Editor, and Administrator. Each carries a set of capabilities (`edit_posts`, `publish_posts`, `manage_options`, and dozens more). Registration, login, and password reset screens already exist at `/wp-login.php`.
 
@@ -27,10 +27,10 @@ curl -u "admin:xxxx xxxx xxxx xxxx xxxx xxxx" \
 
 ## When to reach for this
 
-Any WordPress project. Reimplementing authentication next to WordPress core, instead of extending its role system, is wasted effort and a security liability.
+Any WordPress project. Extend its role system instead of writing your own authentication, which would take time and could introduce security problems.
 
 ## When it's the wrong fit
 
 A headless setup that wants token-based auth (JWT, OAuth) instead of Application Passwords. That flow is not part of WordPress core, so it needs a dedicated plugin, such as the JWT Authentication plugin.
 
-> **Under the hood:** WordPress capabilities are plain strings checked with `current_user_can()`, stored as serialized PHP data against each role in the database. There is no formal permissions engine, which is why adding a custom capability is so easy: a string in an array, not a schema migration.
+> **Under the hood:** WordPress capabilities are plain strings checked with `current_user_can()`, stored as serialized PHP data against each role in the database. To add a custom capability, you add a string to an array, without a schema migration.

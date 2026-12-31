@@ -1,6 +1,6 @@
 # Laravel: Pest, Larastan, and `composer audit`
 
-**Pest** is a testing framework built on PHPUnit, designed so a test reads close to plain English. Tests that are easy to read get written.
+**Pest** is a testing framework built on PHPUnit, designed so that a test reads close to plain English.
 
 ```bash
 composer require pestphp/pest --dev --with-all-dependencies
@@ -47,7 +47,7 @@ parameters:
 vendor/bin/phpstan analyse
 ```
 
-**`composer audit`** checks your installed dependencies against a database of known vulnerabilities. The day a package you depend on gets a CVE, this command tells you, before an attacker does.
+**`composer audit`** checks your installed dependencies against a database of known vulnerabilities. Run it regularly, so you know when a package you depend on gets a CVE.
 
 ```bash
 composer audit
@@ -55,10 +55,10 @@ composer audit
 
 ## When to reach for this
 
-Every Laravel project past the prototype stage. **Tests and static analysis are cheapest on day one and most expensive to retrofit** onto a codebase that has already grown without them.
+Every Laravel project past the prototype stage. **Add tests and static analysis at the start**, because it takes much longer to add them to a large codebase.
 
 ## When it's the wrong fit
 
-There is no wrong fit here. The failure mode is skipping this page under deadline pressure.
+A prototype that you will throw away. Every other project needs these checks, even under deadline pressure.
 
-> **Under the hood:** PHPStan, and Larastan with it, reads your type hints, including union types, `readonly` properties and enums, and reasons about what is possible without executing anything. The stricter your types, the more bugs it catches before a single test runs.
+> **Under the hood:** PHPStan, and Larastan with it, reads your type hints, including union types, `readonly` properties and enums, and reasons about what is possible without executing anything. With stricter types, it finds more bugs.

@@ -12,9 +12,9 @@ The terms I use that you may not know if you come from another ecosystem, in alp
 
 **Hack and HHVM.** Hack is a language that forked from PHP at Facebook in 2014, and HHVM is its virtual machine. HHVM dropped support for PHP itself in 2019. Organisations that run Hack do not run PHP, and I do not count them as PHP users.
 
-**JIT.** The just-in-time compiler that has shipped inside OPcache since PHP 8.0, compiling hot code paths to machine code. It benefits CPU-bound code far more than typical web requests, and I say so wherever a JIT figure appears.
+**JIT.** The just-in-time compiler that has shipped inside OPcache since PHP 8.0, compiling hot code paths to machine code. It speeds up CPU-bound code far more than typical web requests.
 
-**NTS and ZTS.** Non-thread-safe and Zend-thread-safe builds of the interpreter. The standard build is NTS, because the process model never needed threads. ZTS builds exist for embedding and for the `parallel` extension.
+**NTS and ZTS.** Non-thread-safe and Zend-thread-safe builds of the interpreter. The standard build is NTS, because the process model does not need threads. ZTS builds are used for embedding and for the `parallel` extension.
 
 **OPcache.** The extension that keeps the compiled form of every PHP file in shared memory, so that a file is parsed and compiled once rather than on every request. It has been standard in production since PHP 5.5.
 
@@ -48,4 +48,4 @@ The terms I use that you may not know if you come from another ecosystem, in alp
 
 **W3Techs.** A web survey company that publishes the usage of server-side technologies across a sample of more than twenty million websites. Its figures count only the sites whose language can be detected, which biases them in ways I state when I use them.
 
-**Worker mode.** A way of running PHP in which the application is booted once and kept in memory, and each worker process handles many requests in sequence. FrankenPHP and RoadRunner offer it, among others. It removes the per-request startup cost at the price of the shared-nothing guarantee.
+**Worker mode.** A way of running PHP in which the application is booted once and kept in memory, and each worker process handles many requests in sequence. FrankenPHP and RoadRunner offer it, among others. You no longer pay the startup cost on each request, and you lose the shared-nothing guarantee.

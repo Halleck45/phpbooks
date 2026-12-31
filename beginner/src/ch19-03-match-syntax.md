@@ -1,10 +1,10 @@
 # `match` Pattern Syntax
 
-Chapter 6 gave `match` its proper introduction, next to enums, where it shines most. Three details did not fit there, and you will want all three the first time you write a `match` with more than two or three arms.
+Chapter 6 introduced `match` with enums. This section covers three more details, which you will need when a `match` has more than two or three arms.
 
 ## Multiple conditions per arm
 
-An arm does not have to test a single value. Separate several with commas, and the arm matches if any one of them equals the subject:
+You can write several values in one arm, separated by commas. PHP chooses the arm if any one of them is equal to the value:
 
 ```php
 <?php
@@ -20,11 +20,11 @@ $dayType = match ($dayNumber) {
 echo $dayType; // Weekend
 ```
 
-**Read the comma as "or".** `1, 2, 3, 4, 5 =>` means "if the subject is 1, or 2, or 3, or 4, or 5". Without it you would write five arms that all return `'Weekday'`, which is exactly the repetition `match` exists to remove.
+**Read the comma as "or".** `1, 2, 3, 4, 5 =>` means "if the value is 1, or 2, or 3, or 4, or 5".
 
 ## Order matters: first match wins
 
-`match` checks its arms from top to bottom and stops at the first one that fits. Most of the time you never think about it, because well-designed conditions do not overlap. Pair `match (true)` (testing boolean conditions instead of a single value, as in [Chapter 3](ch03-05-control-flow.md)) with conditions that can overlap, and order stops being a formality:
+PHP checks the arms from top to bottom and stops at the first one that fits. This matters with `match (true)`, from [Chapter 3](ch03-05-control-flow.md), because several conditions can be true at the same time:
 
 ```php
 <?php
@@ -43,14 +43,14 @@ echo $grade; // B
 
 <img src="images/ch19-first-match-wins.png" alt="Three sieves stacked from finest to coarsest, labeled 90 or more, 80 or more, 70 or more; a ball marked 85 falls through the first and is caught by the second, which is marked B" width="520">
 
-Move `$score >= 70` to the top, and 85 satisfies it before the `B` arm gets a look. So does 95. The `A` and `B` arms become unreachable code, and PHP will not say a word about it. Try it: reorder the arms and run the file again.
+If you move `$score >= 70` to the top, 85 and 95 both give `C`, and PHP does not warn you. Try it: change the order of the arms and run the file again.
 
 > [!TIP]
 > **When arms can overlap, put the most restrictive condition first**, like sieves stacked from finest to coarsest.
 
-## Arms are expressions, not just values
+## Expressions in arms
 
-An arm does not have to be a bare literal. **Every arm of a `match` is a full expression, evaluated and returned only when that arm is chosen.** Call a function, construct an object, run anything PHP accepts as an expression:
+**On the right of the arrow, you can write any expression, and PHP only runs it when it chooses that arm.** You can call a function or create an object, for example:
 
 ```php
 <?php
@@ -78,4 +78,4 @@ $output = match ($level) {
 echo $output; // [WARNING] Disk usage above 80%
 ```
 
-The last arm builds an exception and calls a method on it, in one go; the parentheses around `new RuntimeException(...)` are needed so PHP knows to call `getMessage()` on the finished object rather than parsing the line some other way. Arms have no obligation to be short or trivial. They have to be expressions, and in PHP that covers almost everything, which is what makes `match` a real replacement for a lot of small helper functions, not just a tidier `switch`.
+The last arm creates an exception and calls a method on it. The parentheses around `new RuntimeException(...)` are required before PHP 8.4.

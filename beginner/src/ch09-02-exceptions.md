@@ -1,10 +1,10 @@
 # Recoverable Errors with Exceptions
 
-The previous section was about bugs. This one is about trouble your code should expect: a file that might not exist, an age that might be negative, an API that might refuse the request. None of it means the program is broken. It means a decision is needed, and the function that spots the problem is rarely the one equipped to make it. **An exception is how a function says "here is a problem, and here is what I know about it" to whoever, higher up the call stack, can deal with it.**
+The previous section was about bugs. This one is about problems your code should expect: a file that might not exist, an age that might be negative, an API that might refuse the request. The function that finds the problem often does not know what to do about it. **By throwing an exception, it reports the problem to the code that called it.**
 
 ## `try`, `catch`, `finally`
 
-The shape is the same as in most languages that have exceptions:
+The syntax is similar to most languages that have exceptions:
 
 ```php
 <?php
@@ -31,13 +31,13 @@ try {
 }
 ```
 
-Run it with no `config.json` next to the file. `readConfig()` reaches the `throw`, and normal execution stops right there: nothing after the `throw` runs, and neither does the `echo "Loaded..."` line back in the caller. **Control jumps to the nearest enclosing `catch` whose type matches, skipping everything in between, however many function calls deep that turns out to be.**
+Run it with no `config.json` next to the file. `readConfig()` reaches the `throw`, and normal execution stops right there: nothing after the `throw` runs, and neither does the `echo "Loaded..."` line back in the caller. **PHP jumps to the nearest enclosing `catch` whose type matches, even if it is several function calls away.**
 
 <img src="images/ch09-exception-climbs.png" alt="An exception rising through three floors of a building, from the function that threw it, past a function that never sees it, up to a catch block on the top floor that stops it" width="500">
 
-Think of a leak on the ground floor of a building. Nobody there can fix it, so the alarm climbs, floor by floor, and every floor it crosses drops what it was doing, until someone with a net catches it. If nobody does, the alarm reaches the roof, and PHP stops the program, printing the message and the path the exception took.
+In the drawing, each floor of the building is a function. The exception goes up floor by floor until a `catch` stops it. If no `catch` does, PHP stops the program and prints the message and the stack trace.
 
-`finally` runs whatever happened: exception caught, exception not caught, or no exception at all. That makes it the place for cleanup that must happen no matter what, like closing a file or releasing a lock.
+PHP runs the `finally` block in every case, with or without an exception. Use it for cleanup, like closing a file or releasing a lock.
 
 > [!TIP]
 > Try it: create a `config.json` containing `{"debug": true}` and run again. The `catch` block is skipped this time, and `finally` still prints its line.
@@ -48,9 +48,9 @@ PHP's exception hierarchy has two parallel branches growing from the same interf
 
 <img src="images/ch09-throwable-tree.png" alt="A tree with Throwable at the root and two branches: Exception, with RuntimeException, InvalidArgumentException and JsonException as leaves, and Error, with TypeError and DivisionByZeroError as leaves" width="520">
 
-`Exception` and its subclasses (`InvalidArgumentException`, `RuntimeException`, `JsonException`) are for conditions a well-written program can anticipate and recover from. `Error` and its subclasses (`TypeError`, `DivisionByZeroError`) are the bugs of the previous section.
+`Exception` and its subclasses (`InvalidArgumentException`, `RuntimeException`, `JsonException`) are for problems you can expect and recover from. `Error` and its subclasses (`TypeError`, `DivisionByZeroError`) are the bugs of the previous section.
 
-The split is what lets a `catch` be precise. **`catch (\Exception $e)` catches exceptions and lets an `Error` fly past; `catch (\Throwable $e)` catches both.** Reach for `\Throwable` only at the very edge of an application, in a top-level handler that logs whatever nobody else handled before the process exits. Never use it as a routine catch type in ordinary code: catching it casually is how bugs turn into "handled" cases that never get fixed.
+**`catch (\Exception $e)` catches exceptions but not an `Error`; `catch (\Throwable $e)` catches both.** Use `\Throwable` only at the top level of an application, to log whatever nobody else handled before the program stops. Elsewhere, you would hide bugs with it.
 
 ## Catching several types at once
 
@@ -69,11 +69,11 @@ try {
 }
 ```
 
-If the handling differs between the two, write two `catch` blocks. The `|` is for when the response really is identical, not a shortcut to avoid a second block.
+If you handle them differently, write two `catch` blocks.
 
 ## Writing your own exception
 
-`RuntimeException` and `InvalidArgumentException` cover a lot of ground, but naming your own exceptions is one of the most common things you will do in real PHP. **A specific exception type tells the caller exactly what went wrong, and lets them catch that and nothing else**, instead of guessing from a message string:
+You can use `RuntimeException` and `InvalidArgumentException` in many cases, but you will also write your own. **With a specific exception class, the caller can catch that problem and nothing else**, without reading the message:
 
 ```php
 <?php
@@ -106,6 +106,6 @@ try {
 }
 ```
 
-Extending `\Exception` brings the whole standard machinery for free: `getMessage()`, `getCode()`, `getPrevious()`, and a stack trace through `getTraceAsString()`. The call to `parent::__construct()` is what wires your message into that machinery; skip it and `getMessage()` comes back empty. Beyond that, the class is yours. `InvalidAgeException` keeps the offending `$age` in a readonly property, so the `catch` block gets structured data to work with, not just a string to parse.
+Because you extend `\Exception`, you get its methods: `getMessage()`, `getCode()`, `getPrevious()`, and a stack trace through `getTraceAsString()`. Pass your message to `parent::__construct()`, otherwise `getMessage()` returns an empty string. `InvalidAgeException` also keeps `$age` in a readonly property, so you can use it in the `catch` block.
 
-This small pattern, a specific exception carrying the context that caused it, comes back in [Chapter 14](ch14-00-a-cli-project.md). Get comfortable with it now, because the harder question is not how to throw. It is when.
+You will write another one in [Chapter 14](ch14-00-a-cli-project.md).

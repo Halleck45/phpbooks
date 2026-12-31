@@ -1,9 +1,9 @@
 # Final Project: Building a Simple Web Application
 
-You have all the pieces. Classes and constructor promotion, namespaces and Composer, arrays and collections, exceptions, interfaces: the previous chapters handed you the working vocabulary of modern PHP, one word at a time. **This chapter assembles those pieces into one small, coherent thing: a web application built from nothing but PHP itself.**
+**In this chapter, you use what you have learned to build a small web application in PHP, without any library or framework.**
 
-No framework, on purpose. You will probably use Laravel or Symfony at work, and you should. But using one before you have built something without it means taking its conveniences on faith. Router, controller, view: these are only names for patterns that fall out naturally when you solve the small problems every web application faces. Build them once by hand, at this scale, and everything a framework does later reads as "that is the thing I already understand" instead of magic.
+At work, you will probably use a framework such as Laravel or Symfony. In both, you write controllers and views, and a router chooses which one to use. If you build a small version of each yourself first, you will understand more easily what the framework does.
 
-The build has three steps. First, the smallest router that could work: one file, PHP's own development server, and a few `if` statements deciding what to send back. Then that file grows into something shaped like MVC, with real controller classes and PHP's oldest talent, templating, put to proper use. Last, a look at how a request's life actually ends, and how to run cleanup code at that exact moment, which brings back the request model from [Chapter 18](ch18-01-request-model.md).
+There are three steps. First, you write a small router in one file, and run it with PHP's development server. Then you move the code of each page into controllers and views. Last, you run some cleanup code at the end of each request.
 
-Well under two hundred lines in total. What you keep afterwards is bigger than the code: a clear picture of what happens underneath the frameworks you will reach for next.
+In total, you will write fewer than two hundred lines.

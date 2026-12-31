@@ -1,6 +1,6 @@
 # Scaffolding a First Project in Under a Minute
 
-Reading about a stack tells you what it claims. **Running its scaffolding command for sixty seconds tells you what it feels like.** Here is the fastest path into each of the main options this book covers.
+**Run the scaffolding command of each stack you are considering, to see what you get.** Here is a quick way to start each of the main options this book covers.
 
 ## Laravel
 
@@ -10,7 +10,7 @@ cd my-app
 php artisan serve
 ```
 
-A running application at `http://localhost:8000`, with routing, a database connection, and an ORM already wired together.
+You get a running application at `http://localhost:8000`, with routing, a database connection, and an ORM already wired together.
 
 ## Symfony
 
@@ -43,10 +43,10 @@ cd my-api
 docker compose up -d
 ```
 
-A running API skeleton with an interactive OpenAPI docs page, ready for the moment a single PHP class becomes a full CRUD API.
+You get a running API skeleton with an interactive OpenAPI docs page.
 
 ## What to compare
 
-Not install time: they are all under a minute. Compare what is already decided for you when the install finishes. Laravel and Symfony hand you an empty application and a lot of freedom. WordPress hands you a working, editable site with nothing custom in it yet. API Platform hands you a fully documented, empty API. The one that feels closest to "done" for your brief is usually the one to keep building on.
+Compare what you have when the install finishes. With Laravel and Symfony you get an empty application and a lot of freedom, with WordPress a working, editable site with nothing custom in it yet, and with API Platform a documented, empty API. Keep the one that already covers the most of your brief.
 
-> **Under the hood:** All four are Composer projects: PHP's package manager resolves a dependency tree and generates an autoloader. WordPress is the outlier. It predates Composer's popularity and can run without it, though WordPress development today almost always uses Composer for plugins and dependencies too.
+> **Under the hood:** Laravel, Symfony and API Platform are Composer projects: PHP's package manager resolves a dependency tree and generates an autoloader. WordPress predates Composer's popularity and can run without it, though many WordPress developers now use Composer for plugins and dependencies too.

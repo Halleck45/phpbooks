@@ -1,6 +1,6 @@
 # Classes
 
-**A modern PHP class is short, typed, and mostly immutable.** The constructor declares the properties, the types are checked at runtime, and most of the boilerplate you remember from Java, or from PHP 5, is gone. Here is one, whole:
+**A modern PHP class is short, typed, and mostly immutable.** The constructor declares the properties, the types are checked at runtime, and you write far less boilerplate than in Java or PHP 5. Here is a complete one:
 
 ```php
 <?php
@@ -37,13 +37,13 @@ $invoice->addLine('Hosting', 1200)->addLine('Support', 800);
 echo $invoice->number, ': ', $invoice->total(), PHP_EOL; // 2026-0042: 2000
 ```
 
-Read it top to bottom. `namespace` puts the class in `App\Billing`, so its full name is `App\Billing\Invoice` (the [Composer chapter](ch09-composer-and-namespaces.md) explains how that maps to a file). `final` forbids subclassing; modern PHP code makes classes `final` by default and opens them on purpose. The constructor has no body: **writing `public readonly string $number` in the parameter list declares the property, types it, and assigns it**, all in one line. This is constructor promotion (PHP 8.0), and it removed most of the ceremony from PHP classes. `readonly` (PHP 8.1) makes the property assignable once, in the constructor, and never again. `static` as a return type means "the class of the object this was called on", which is what a fluent method wants.
+`namespace` puts the class in `App\Billing`, so its full name is `App\Billing\Invoice` (the [Composer chapter](ch09-composer-and-namespaces.md) explains how that maps to a file). `final` forbids subclassing; modern PHP code makes classes `final` by default and opens them on purpose. The constructor has no body: **writing `public readonly string $number` in the parameter list declares the property, types it, and assigns it**, all in one line. This is constructor promotion (PHP 8.0). `readonly` (PHP 8.1) makes the property assignable once, in the constructor, and never again. `static` as a return type means "the class of the object this was called on", which is what a fluent method wants.
 
 Two symbols do all the member access. `->` reaches an instance member, `::` reaches a static one or a constant. `$this` is the current object, and you always write it: there is no implicit `this`.
 
 ## Objects travel by handle
 
-Arrays copy when you assign them (the [Arrays chapter](ch04-arrays.md) has the details). Objects do not. **Assigning or passing an object copies a handle to the same object**, the way Java, Python and JavaScript do it:
+Arrays copy when you assign them (the [Arrays chapter](ch04-arrays.md) has the details), and objects behave differently. **Assigning or passing an object copies a handle to the same object**, the way Java, Python and JavaScript do it:
 
 ```php
 <?php
@@ -64,7 +64,7 @@ addApple($cart);
 echo count($cart->items), PHP_EOL; // 1, the caller sees the change
 ```
 
-No `&` is involved: reference parameters (`&$x`) are a different mechanism, for variables, and you almost never need them with objects.
+Reference parameters (`&$x`) are a different mechanism, and you almost never need them with objects.
 
 `clone $cart` makes a shallow copy: a new object whose properties hold the same values, so an object stored inside is shared between the two copies. Define `__clone()` if the copy needs its own inner objects.
 
@@ -74,9 +74,9 @@ Two comparisons exist. `==` compares state, property by property; `===` asks whe
 
 ## Immutability without getters
 
-The classic PHP 5 class had a private property, a getter, and sometimes a setter. Three modern features replace that pattern, and you will see all three in codebases written after 2024.
+The classic PHP 5 class had a private property, a getter, and sometimes a setter. In codebases written after 2024, you will see three newer features used instead.
 
-`readonly` you have met. When every property is readonly, mark the class instead (PHP 8.2):
+The first is `readonly`, shown above. When every property is readonly, mark the class instead (PHP 8.2):
 
 ```php
 <?php
@@ -119,7 +119,7 @@ echo $c->count; // 1
 $c->count = 5;  // Error: Cannot modify private(set) property Counter::$count
 ```
 
-That is the getter, gone. Where you need logic on read or write, property hooks (PHP 8.4) attach it to the property itself, like a C# property or Python's `@property`:
+You no longer need a getter. Where you need logic on read or write, property hooks (PHP 8.4) attach it to the property itself, like a C# property or Python's `@property`:
 
 ```php
 // PHP 8.4
@@ -150,7 +150,7 @@ To the caller these are plain properties. Inside, `set` validates and normalises
 
 Interfaces and abstract classes work as they do in Java and C#: an interface lists method signatures and constants, an abstract class may carry implementation, a class implements many interfaces and extends one parent. `#[\Override]` (PHP 8.3) on a method makes PHP check that the parent really has it, which catches typos in overrides.
 
-Traits are the part with no exact equivalent in most languages. **A trait is a block of methods and properties that the compiler copies into every class that `use`s it.** Ruby's mixins are the closest anchor; Rust's traits are not, despite the name.
+Most languages have no exact equivalent for traits. **A trait is a block of methods and properties that the compiler copies into every class that `use`s it.** Ruby's mixins are the closest anchor; Rust's traits are not, despite the name.
 
 ```php
 <?php
@@ -175,13 +175,13 @@ $a = new Article();
 $a->touch();
 ```
 
-Traits are handy for cross-cutting helpers and easy to overuse. A class that `use`s five traits is five files you have to read to know what it does. Prefer composition where you can.
+Traits are handy for cross-cutting helpers and easy to overuse. To know what a class with five traits does, you have to read five more files. Prefer composition where you can.
 
-`static` versus `self` is a one-paragraph subject. `self` names the class where the code is written; `static` names the class of the object at runtime. In a static factory method inside a parent class, `new static()` builds the subclass that was actually called; `new self()` always builds the parent.
+`self` names the class where the code is written; `static` names the class of the object at runtime. In a static factory method inside a parent class, `new static()` builds the subclass that was actually called; `new self()` always builds the parent.
 
 ## Construction
 
-PHP has one constructor per class and no method overloading. Two idioms fill the gap: named arguments (PHP 8.0) for optional parameters, and static factory methods for alternative ways to build:
+PHP has one constructor per class and no method overloading. Instead, use named arguments (PHP 8.0) for optional parameters, and static factory methods for alternative ways to build:
 
 ```php
 <?php
@@ -259,6 +259,6 @@ There are no generics. A `Collection` class holds `mixed` as far as the engine i
 
 A function that receives an object and "just tweaks it a bit" tweaks the caller's object too. If you meant a local modification, `clone` first, or design the class as readonly and return a new instance.
 
-And `readonly` is shallow. It freezes the property slot, not what the slot points to. A `readonly array $items` cannot be reassigned, but a `readonly Cart $cart` still lets anyone holding `$cart` push items into it. Immutability of the whole graph is a design decision, not a keyword.
+And `readonly` is shallow: you cannot reassign the property, but you can still change the object it holds. A `readonly array $items` cannot be reassigned, but a `readonly Cart $cart` still lets anyone holding `$cart` push items into it. If you want the whole object graph to be immutable, make every class in it readonly.
 
-With classes in hand, the question is how PHP represents a fixed set of choices. [Enums and match](ch07-enums-and-match.md) answers it.
+For a fixed set of choices, PHP has enums, covered in [Enums and match](ch07-enums-and-match.md).

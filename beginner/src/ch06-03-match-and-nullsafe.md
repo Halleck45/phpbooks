@@ -1,10 +1,10 @@
 # Concise Control Flow with `match` and `?->`
 
-Some values are not one of three or four cases. They are one of two: something, or nothing at all. That is the last fixed set this chapter deals with, and it earns a piece of syntax of its own.
+This section covers values that may be `null`, and then `match` without enums.
 
 ## The nullsafe operator
 
-`null` means "no value here", as [Data Types](ch03-02-data-types.md) put it, and `->` reaches into an object for a property or a method, as in [Chapter 5](ch05-01-defining-classes.md). Put the two together and you get a question every program eventually asks: what happens when you use `->` on something that might be `null`?
+`null` means "no value here", as [Data Types](ch03-02-data-types.md) put it, and `->` reaches into an object for a property or a method, as in [Chapter 5](ch05-01-defining-classes.md). What happens when you use `->` on something that might be `null`?
 
 ```php
 <?php
@@ -32,7 +32,7 @@ $customer = new Customer('Ada');
 echo $customer->address->city; // Error: Attempt to read property "city" on null
 ```
 
-Ada has no address on file, so `$customer->address` is `null`, and reaching one step further with `->city` fails on the spot: there is no property to read on nothing. The classic fix is a guard before the access:
+Ada has no address on file, so `$customer->address` is `null`, and reaching one step further with `->city` does not work. You can check for `null` first:
 
 ```php
 <?php
@@ -45,9 +45,9 @@ if ($customer->address !== null) {
 echo $city ?? 'No address on file';
 ```
 
-It works, and it does not scale. Chain a few more levels, `$order->customer->address->city` say, and you either nest one guard per link, or write one long condition that checks three things at once and names none of them.
+With more levels, such as `$order->customer->address->city`, you would need one check per level.
 
-**The nullsafe operator, `?->`, does the guard for you:**
+**The nullsafe operator, `?->`, is a shorter way to write this check:**
 
 ```php
 <?php
@@ -58,18 +58,16 @@ $city = $customer->address?->city;
 echo $city ?? 'No address on file';
 ```
 
-`?->` looks at what stands on its left before going any further. If it is `null`, the whole expression becomes `null` right there, with no error and no exception, ready for `??` or whatever else you do with a missing value. If it is not `null`, `?->` behaves exactly like `->`. In a longer chain, `$order?->customer?->address?->city` stops at the first `null` it meets and gives `null` for the entire expression, without trying the accesses after it.
+If the value on the left of `?->` is `null`, the whole expression is `null`, without any error, and you can use `??` to replace it. If it is not `null`, `?->` behaves exactly like `->`. In a longer chain, `$order?->customer?->address?->city` stops at the first `null` it meets and gives `null` for the entire expression, without trying the accesses after it.
 
 <img src="images/ch06-nullsafe-chain.png" alt="A chain of three links, order, customer and address, leading to city; the address link is missing and, instead of breaking, the chain hands back a single null" width="600">
 
-> `?->` stops at the first `null` and hands it back. Everything after it is skipped.
-
 > [!WARNING]
-> `?->` is for values that may legitimately be absent: an optional address, a related record that may not exist yet. It is not a way to avoid deciding whether `null` belongs there at all. Sprinkled everywhere out of habit, it hides a design that never settled what is optional. Where absence is not normal, keep the plain `->` and let the error tell you something is wrong.
+> `?->` is for values that may legitimately be absent: an optional address, a related record that may not exist yet. If a value should always be there, use `->`, so that you get an error when it is missing.
 
-## `match` as the clean alternative to a long `if`/`elseif` chain
+## Replacing a long `if`/`elseif` chain with `match`
 
-Enums are where `match` looks best, but it does not need them. **`match` is PHP's answer to any `if`/`elseif` chain that checks one value against several known possibilities.** Here is such a chain:
+You can use `match` without enums. **It can replace any `if`/`elseif` chain that checks one value against several known possibilities.** Here is such a chain:
 
 ```php
 <?php
@@ -106,8 +104,8 @@ function shippingCost(string $countryCode): float
 }
 ```
 
-Shorter, yes. More important, every branch is visibly an alternative to every other one, at a glance, where the `elseif` version has to be read in order to be sure nothing slips between two steps.
+It is shorter, and you see at a glance that every arm compares the same value.
 
 <img src="images/ch06-chain-vs-table.png" alt="Before and after: a winding staircase of if and elseif questions on the left, and the same decisions laid out as a flat four-row table on the right" width="600">
 
-That gives you a rule of thumb to carry through the rest of the book. Reach for `if`/`elseif` when the conditions are genuinely different kinds of checks: a range here, a combination of two flags there. Reach for `match` the moment you notice the question is "which one of these known values is it?" Enums make that question obvious. It comes up everywhere else too.
+As a rule of thumb, use `if`/`elseif` when each condition checks something different, such as a range and then a combination of two flags. Use `match` when you ask "which one of these known values is it?"

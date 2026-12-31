@@ -1,6 +1,6 @@
-# File Storage Without Buying Into a Framework: League/Flysystem
+# File Storage Without a Framework: League/Flysystem
 
-Reading and writing files sounds simple until "files" means the local disk in development, S3 in production, and FTP for one stubborn client. **Flysystem is a filesystem abstraction: you code against one interface and choose where the files live in configuration.** It is also the library behind Laravel's `Storage` facade (see [Laravel: Filesystem Abstraction and S3-Compatible Storage](ch08-02-laravel-filesystem-s3.md)), available here with no framework attached.
+You may have to store files on the local disk in development, on S3 in production, and over FTP for one client. **With Flysystem, you code against one interface and choose where the files are stored in configuration.** It is also the library behind Laravel's `Storage` facade (see [Laravel: Filesystem Abstraction and S3-Compatible Storage](ch08-02-laravel-filesystem-s3.md)).
 
 ```bash
 composer require league/flysystem-aws-s3-v3
@@ -44,6 +44,6 @@ A script, a worker, or a small service that reads or writes files and has to beh
 
 ## When it's the wrong fit
 
-Inside Laravel, use the `Storage` facade instead of installing Flysystem separately. It is already there, already configured per environment, and it is the same library with a friendlier API on top.
+Inside Laravel, use the `Storage` facade instead of installing Flysystem separately. It uses the same library, and it is already installed and configured per environment.
 
-> **Under the hood:** Flysystem defines a small interface (`write`, `read`, `delete`, `fileExists`, and a handful of others) and lets each adapter implement it however the underlying storage works. That is ordinary interface-based polymorphism, the same idea behind PHP's built-in interfaces, applied to a problem developers hit often enough to deserve a library.
+> **Under the hood:** Flysystem defines a small interface (`write`, `read`, `delete`, `fileExists`, and a handful of others) and lets each adapter implement it however the underlying storage works. This is ordinary interface-based polymorphism, as with PHP's built-in interfaces.

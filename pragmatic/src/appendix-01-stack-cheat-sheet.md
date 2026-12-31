@@ -1,6 +1,6 @@
 # A - The Stack Cheat Sheet
 
-One page: the need on the left, the pick on the right. A `$` marks anything that is not open source. Where two picks appear, the first is usually the faster start.
+Find what you need on the left, and what to use on the right. A `$` marks anything that is not open source. Where two picks appear, the first is usually the faster start.
 
 | You need to ship... | Reach for | Chapter |
 |---|---|---|

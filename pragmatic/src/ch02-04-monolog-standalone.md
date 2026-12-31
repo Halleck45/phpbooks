@@ -1,6 +1,6 @@
-# Logging That Just Works: Monolog
+# Logging: Monolog
 
-When a script fails outside a browser, with nobody watching, a log line is the only trace it leaves. **Monolog is the logger nearly every PHP framework wraps**: Laravel's `Log` facade and Symfony's `logger` service are both Monolog with a friendlier front end. Use it directly and every project, framework or not, ends up with logs shaped the same way.
+When a script fails while nobody is watching, you need a log to know what happened. **Many PHP frameworks use Monolog**: Laravel's `Log` facade and Symfony's `logger` service both rely on it. If you also use it in your standalone scripts, all your projects log in the same format.
 
 ```bash
 composer require monolog/monolog
@@ -28,14 +28,14 @@ try {
 }
 ```
 
-One logger writes to several places at once: the console, a rotating file, a service like Sentry (see [Catching It in Production](ch14-05-sentry-flare-error-tracking.md)). Each destination is one more handler.
+You can write to several places from one logger: the console, a rotating file, a service like Sentry (see [Catching It in Production](ch14-05-sentry-flare-error-tracking.md)). Add one handler per destination.
 
 ## When to reach for this
 
-Any script or service that runs outside a request and response cycle: a queue worker, a cron job, a CLI import. If nobody is staring at the terminal when it fails, it needs a log.
+Any script or service that runs outside a request and response cycle: a queue worker, a cron job, a CLI import.
 
 ## When it's the wrong fit
 
 Inside Laravel or Symfony, use the framework's own `Log` facade or `logger` service. They are Monolog underneath, already configured with sensible handlers, and consistent with how the rest of the app logs.
 
-> **Under the hood:** Monolog implements PSR-3, the standard logging interface most PHP frameworks and libraries expect. That is why a library you `composer require` can accept "a logger" in its constructor without caring whether it gets Monolog itself or a framework's wrapper around it.
+> **Under the hood:** Monolog implements PSR-3, the standard logging interface most PHP frameworks and libraries expect. A library that asks for a PSR-3 logger in its constructor therefore accepts Monolog or a framework's wrapper around it.

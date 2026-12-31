@@ -1,10 +1,10 @@
 # Packages and Autoloading
 
-`composer require` puts a package in `vendor/`, and `require 'vendor/autoload.php'` makes every class in it available. You have watched it work. What you have not seen is *how* the second half works, and the answer explains why the rest of this chapter exists.
+`composer require` puts a package in `vendor/`, and `require 'vendor/autoload.php'` makes every class in it available. This section explains how the second part works.
 
-## The problem autoloading solves
+## Without autoloading
 
-Picture PHP without it. A `Cart` class in one file, a `Product` class in another, and a script that needs both:
+Suppose you have a `Cart` class in one file, a `Product` class in another, and a script that needs both:
 
 ```php,norun
 <?php
@@ -17,13 +17,13 @@ $cart = new Cart();
 $cart->add($product);
 ```
 
-Two classes, two `require` lines, kept in sync by hand. Manageable. Now picture forty classes across a dozen packages you did not write, each depending on others in an order you would have to work out yourself. **Loading files by hand does not scale past a handful of classes**, and it breaks the day you rename one. Nobody does it anymore.
+With two classes, you write two `require` lines. **With forty classes from a dozen packages, you would have to write forty lines, in the right order**, and update them each time a file is renamed.
 
 <img src="images/ch07-require-pile.png" alt="Before and after: a script whose top is buried under a tall pile of require lines, next to the same script with a single require of vendor/autoload.php" width="600">
 
 ## `spl_autoload_register()`
 
-PHP has a built-in hook for exactly this. **`spl_autoload_register()` hands PHP a function to call the first time it meets a class name it does not know.** Instead of failing on the spot, PHP gives your function a chance to go find the file and load it:
+**With `spl_autoload_register()`, you give PHP a function to call the first time it meets a class name it does not know.** In that function, you can find the file and load it:
 
 ```php,norun
 <?php
@@ -39,17 +39,17 @@ spl_autoload_register(function (string $className): void {
 $cart = new Cart(); // Cart.php is loaded automatically, on first use
 ```
 
-`new Cart()` runs, PHP has never heard of `Cart`, so it calls your function with the string `'Cart'`. The function builds a path, finds `Cart.php` and requires it. The class now exists, and `new` goes ahead as if nothing had happened. Try it: put a `Cart` class in `Cart.php` next to this script, run it, then rename the file and run it again.
+`new Cart()` runs, PHP has never heard of `Cart`, so it calls your function with the string `'Cart'`. The function builds a path, finds `Cart.php` and requires it. The class now exists, and PHP creates the object. Try it: put a `Cart` class in `Cart.php` next to this script, run it, then rename the file and run it again.
 
 <img src="images/ch07-autoloader-librarian.png" alt="Autoloading as a library counter: the program asks for Cart, the autoloader walks to the shelf, finds the file Cart.php and brings it back" width="600">
 
-Plenty of projects wrote their own version of this before Composer existed. It works, until a package you depend on ships its own hand-rolled autoloader with slightly different rules, and you are back to coordinating by hand.
+Before Composer, projects wrote their own version of this, each with its own rules. Composer now does it for you, with the same rules for every package.
 
-## What Composer actually generates
+## What Composer generates
 
-Every `composer install` or `composer require` regenerates the files in `vendor/composer/`. One of them, `autoload_psr4.php`, is a plain PHP array mapping namespace prefixes to directories. `vendor/autoload.php` builds one autoloader from that map and registers it with `spl_autoload_register()`. From then on, every class from every installed package resolves on its own.
+Every `composer install` or `composer require` regenerates the files in `vendor/composer/`. One of them, `autoload_psr4.php`, is a plain PHP array mapping namespace prefixes to directories. `vendor/autoload.php` builds one autoloader from that map and registers it with `spl_autoload_register()`.
 
-It works because packages do not dump their files into a shared pile. **Each package declares, in its own `composer.json`, which namespace prefix lives in which directory.** Here is what that declaration looks like (you will write one for your own project in [PSR-4](ch07-06-psr4.md)):
+**Each package declares, in its own `composer.json`, which namespace prefix lives in which directory.** Here is what that declaration looks like (you will write one for your own project in [PSR-4](ch07-06-psr4.md)):
 
 ```json
 {
@@ -61,10 +61,8 @@ It works because packages do not dump their files into a shared pile. **Each pac
 }
 ```
 
-> A namespace is a promise about where the file is. PSR-4 is the rule that turns the promise into a path. Composer's autoloader just applies the rule, fast.
+## Why you need namespaces for this
 
-## Why this needs namespaces at all
+**Class names must be unique across every package installed in your project.** If you had a `Product` in your own code and another one in an e-commerce package, PHP would not know which `Product.php` to load.
 
-The whole scheme rests on one condition: **class names must stay unique across every package installed in your project.** A `Product` from your own code and a `Product` from some e-commerce package would be indistinguishable. PHP would not know which `Product.php` to load, and neither would you, reading the code six months from now.
-
-Namespaces remove the collision by making `Product` short for something more precise: `App\Models\Product` on one side, `Vendor\Ecommerce\Product` on the other. Two names, two files, nothing to guess. That is the next section.
+With namespaces, each class has a longer, unique name: `App\Models\Product` for yours, `Vendor\Ecommerce\Product` for the other. The next section shows how to write them.

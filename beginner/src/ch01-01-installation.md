@@ -2,7 +2,7 @@
 
 ## Opening a terminal
 
-**A terminal is a conversation with your computer.** You type a sentence, press Enter, and the computer answers on the next line. No buttons, no menus, just words going back and forth. Every example in this book happens there, so the first job is to find yours.
+**A terminal is a conversation with your computer.** You type a command, press Enter, and the computer answers on the next line. You will run the examples of this book there, so start by finding yours.
 
 <img src="images/ch01-terminal-chat.png" alt="A terminal drawn as a conversation: the person types a command, the computer answers" width="520">
 
@@ -28,7 +28,7 @@ Now read the answer. There are three possibilities:
 
 - **It starts with `PHP 8`.** PHP is installed and recent enough. Skip ahead to [Hello, World!](ch01-02-hello-world.md).
 - **It starts with `PHP 7` or lower.** You have an old version. Install a new one below.
-- **It says something like `command not found`.** The computer simply does not know the word `php` yet. That is not a mistake on your part: it just means nothing is installed. Read on.
+- **It says something like `command not found`.** PHP is not installed yet. Read on.
 
 ## Installing PHP
 
@@ -54,23 +54,23 @@ Distribution packages can lag a year or two behind. If the version you get is to
 $ docker run --rm -it php:8.3-cli bash
 ```
 
-This gives you a temporary shell, with PHP ready to go, inside a small isolated environment. Everything you type happens in that box, and closing it leaves your computer untouched.
+This gives you a temporary shell, with PHP ready to go, inside a small isolated environment. What you do there does not change the rest of your computer.
 
 ## Checking it worked
 
 **Close your terminal, open a new one**, and run `php -v` again. You should see a version number this time.
 
 > [!TIP]
-> A terminal learns the list of programs it knows when it starts. If you installed PHP and the terminal still says `command not found`, nine times out of ten the fix is simply to open a new one.
+> A terminal learns the list of programs it knows when it starts. If you installed PHP and the terminal still says `command not found`, open a new one: that is usually enough.
 
-## Good to know: PHP wears two hats
+## Good to know: two ways to run PHP
 
-While reading about PHP online, you will run into names like `php-cli`, `php-fpm`, and `mod_php`. **They are the same language wearing different hats.**
+While reading about PHP online, you will run into names like `php-cli`, `php-fpm`, and `mod_php`. **They are the same language, run in different ways.**
 
 <img src="images/ch01-two-hats.png" alt="PHP with two hats: one for the terminal, where it runs scripts directly, one for the web server, where it answers page requests" width="520">
 
-The first hat, **`php-cli`**, is the one you just installed. It runs a script from your terminal and prints the result, the way Python or Ruby would.
+You just installed the first one, **`php-cli`**. With it, you run a script from your terminal and see the result, as you would with Python or Ruby.
 
-The second hat is **the web server version**. It sits behind a server like nginx or Apache and answers page requests.
+The second one is **the web server version**, used behind a server like nginx or Apache to answer page requests.
 
-This book only needs the first hat for a long while. When the web arrives, you will already know the language, and only the hat will change.
+You will only need the first one until the chapters about the web.

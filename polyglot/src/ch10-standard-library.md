@@ -1,12 +1,12 @@
 # Strings, Numbers, Dates, and JSON
 
-**PHP ships with a large standard library, and most of it is functions, not methods.** You do not call `$s.upper()`. You call `strtoupper($s)`. There is no string class, no number class, no receiver: values go in as arguments, results come out as return values. Once you accept that, the library is wide, fast, and documented function by function on php.net, where each page has the signature, the changelog by version, and examples worth reading.
+**PHP ships with a large standard library, and most of it is plain functions.** Where you would write `s.upper()` in Python, you write `strtoupper($s)`: there is no string class and no number class, so you pass the value as an argument. On php.net, each function has a page with its signature, its changelog by version, and examples.
 
-The names are inconsistent. `strlen` sits next to `str_replace`, `array_key_exists` takes the key first and `in_array` takes the needle first, `strpos` returns `false` on failure, and so does `array_search`, but `preg_match` returns 0. This is the residue of thirty years of growth, and it is not going away. **Your editor's autocomplete and the php.net page are the fix**, not memorisation. After a week you stop noticing.
+The names are inconsistent. `strlen` sits next to `str_replace`, `array_key_exists` takes the key first and `in_array` takes the needle first, `strpos` returns `false` on failure, and so does `array_search`, but `preg_match` returns 0. The functions were added over thirty years, and the old names will stay. **Rely on your editor's autocomplete and the php.net page** instead of memorising them.
 
 ## Strings are bytes
 
-A PHP string is a sequence of bytes. Not code points, not grapheme clusters, bytes. `strlen('é')` is 2. `strrev('héllo')` scrambles the accent. `substr` can cut a multibyte character in half.
+A PHP string is a sequence of bytes, so `strlen('é')` is 2. `strrev('héllo')` scrambles the accent. `substr` can cut a multibyte character in half.
 
 ```php
 <?php
@@ -20,7 +20,7 @@ echo strtoupper($word), PHP_EOL;  // CAFé
 echo mb_strtoupper($word), PHP_EOL; // CAFÉ
 ```
 
-**For any text a human will read, use the `mb_` family**: `mb_strlen`, `mb_substr`, `mb_strtoupper`, `mb_str_pad`, and since PHP 8.4 `mb_trim`, `mb_ucfirst` and `mb_lcfirst`. They assume UTF-8 by default. The plain functions stay useful for what they were made for: binary data, ASCII protocols, hashes, and anything where a byte really is the unit.
+**For any text a human will read, use the `mb_` family**: `mb_strlen`, `mb_substr`, `mb_strtoupper`, `mb_str_pad`, and since PHP 8.4 `mb_trim`, `mb_ucfirst` and `mb_lcfirst`. They assume UTF-8 by default. Use the plain functions for binary data, ASCII protocols, hashes, and anything you count in bytes.
 
 For anything locale-aware, the `intl` extension wraps ICU: `Normalizer` to canonicalise composed and decomposed forms, `Collator` to sort "é" next to "e" in the user's language, `NumberFormatter` for currencies and plurals, `IntlDateFormatter` for dates spelled out the way a French or Japanese reader expects.
 
@@ -44,7 +44,7 @@ echo sprintf('%05.2f|%-6s|%03d', 3.14159, 'ok', 7), PHP_EOL; // 03.14|ok    |007
 echo number_format(1234567.891, 2), PHP_EOL;     // 1,234,567.89
 ```
 
-`sprintf` is C's, `printf` prints instead of returning, and `number_format` is what you reach for before you discover `NumberFormatter`.
+`sprintf` is C's, `printf` prints instead of returning, and `number_format` covers simple cases where you do not need `NumberFormatter`.
 
 Two syntaxes handle multi-line text. **Heredoc interpolates, nowdoc does not**, and both strip the indentation of the closing marker:
 
@@ -91,11 +91,11 @@ echo preg_replace_callback(
 ), PHP_EOL; // a2 b44 c666
 ```
 
-`preg_match` returns 1, 0, or `false` on a malformed pattern. Named groups land in the match array under their name. `preg_split`, `preg_quote` and `preg_match_all` round out the family.
+`preg_match` returns 1, 0, or `false` on a malformed pattern. Named groups land in the match array under their name. You also have `preg_split`, `preg_quote` and `preg_match_all`.
 
 ## Numbers
 
-**`int` is a signed 64-bit integer, and when it overflows PHP silently switches to `float`.** No exception, no wrap-around, a float. That is fine for a counter and wrong for an ID or a money amount.
+**`int` is a signed 64-bit integer, and when it overflows PHP silently switches to `float`.** You get no exception and no wrap-around. A float is fine for a counter and wrong for an ID or a money amount.
 
 ```php
 <?php
@@ -139,7 +139,7 @@ echo $r->getBytesFromString('abcdef0123456789', 8), PHP_EOL; // PHP 8.3
 
 ## Dates
 
-**Use `DateTimeImmutable` and never `DateTime`.** Both exist, they share an interface, and the mutable one is a trap: `$date->modify('+1 day')` changes `$date` in place and returns it, so every reference to that object shifts with it. The immutable version returns a new object and leaves the original alone, the way you would expect from Java's `java.time` or Python's `datetime`.
+**Use `DateTimeImmutable` and never `DateTime`.** Both exist and they share an interface, but on a `DateTime`, `$date->modify('+1 day')` changes `$date` in place and returns it, so every reference to that object shifts with it. The immutable version returns a new object and leaves the original alone, the way you would expect from Java's `java.time` or Python's `datetime`.
 
 ```php
 <?php
@@ -173,7 +173,7 @@ The parser behind `new DateTimeImmutable('...')` and `modify()` accepts English 
 
 ## JSON
 
-`json_encode` and `json_decode` are built in and fast. **Pass `JSON_THROW_ON_ERROR` every time**, otherwise a failure returns `false` or `null` and you find out three functions later.
+`json_encode` and `json_decode` are built in and fast. **Pass `JSON_THROW_ON_ERROR` every time**, otherwise a failure returns `false` or `null` and you only find out later in the code.
 
 ```php
 <?php
@@ -191,9 +191,9 @@ echo $asArray['tags'][0], ' ', $asObject->tags[1], PHP_EOL;         // php json
 var_dump(json_validate('{"ok": true}')); // true (PHP 8.3), without building the tree
 ```
 
-The second argument of `json_decode` decides between associative arrays and `stdClass`. Arrays are what most code wants. Objects of your own classes serialise through the `JsonSerializable` interface: implement `jsonSerialize(): mixed` and return the array shape you want. The reverse direction, JSON to typed object, is not in the language; libraries and frameworks provide it.
+The second argument of `json_decode` decides between associative arrays and `stdClass`. Most code uses arrays. Objects of your own classes serialise through the `JsonSerializable` interface: implement `jsonSerialize(): mixed` and return the array shape you want. The reverse direction, JSON to typed object, is not in the language; libraries and frameworks provide it.
 
-One pitfall deserves its own sentence, and [Arrays](ch04-arrays.md) explains why: **an array whose keys are not `0, 1, 2...` encodes as a JSON object, not a list.** `array_filter` leaves holes, `json_encode` sees holes, your API returns `{"0": ..., "2": ...}`. Wrap it in `array_values()` first.
+As [Arrays](ch04-arrays.md) explains, **an array whose keys are not `0, 1, 2...` is encoded as a JSON object.** After an `array_filter` that leaves holes in the keys, your API returns `{"0": ..., "2": ...}`. Wrap the array in `array_values()` first.
 
 Large integers survive a round trip only while they fit in 64 bits; beyond that, decode with `JSON_BIGINT_AS_STRING`. Floats print with up to 17 significant digits by default (`serialize_precision`), so `0.1` stays `0.1`.
 
@@ -240,9 +240,9 @@ var_dump(password_verify('correct horse battery staple', $hash)); // true
 echo hash('sha256', 'payload'), PHP_EOL;
 ```
 
-**`password_hash` picks the algorithm, generates the salt, and encodes everything into one string**; `password_verify` reads it back. That is the whole password story, and `PASSWORD_DEFAULT` moves to stronger algorithms across versions without you changing code. `hash` covers everything else, from `sha256` to `xxh3`, and `hash_hmac` signs.
+**`password_hash` picks the algorithm, generates the salt, and encodes everything into one string**; `password_verify` reads it back. With `PASSWORD_DEFAULT`, you get stronger algorithms in newer PHP versions without changing your code. `hash` covers everything else, from `sha256` to `xxh3`, and `hash_hmac` signs.
 
-Since PHP 8.5, URLs are parsed by a real parser rather than the loose `parse_url`:
+Since PHP 8.5, you can parse URLs with the `uri` extension, which follows the standards more strictly than `parse_url`:
 
 ```php
 // PHP 8.5
@@ -253,4 +253,4 @@ echo $uri->getHost(), ' ', $uri->getPort(), ' ', $uri->getPath(), PHP_EOL;
 
 `Uri\WhatWg\Url` in the same extension applies the browser rules instead of the RFC ones, for when you need to agree with what an `<a href>` will do.
 
-That is the standard library you will touch in a normal week. The next question is what PHP gives you when the input is not a string in a variable but an HTTP request. [A Web Request, Without a Framework](ch11-web-request.md) answers it with no library at all.
+PHP also handles HTTP requests without any library, as shown in [A Web Request, Without a Framework](ch11-web-request.md).

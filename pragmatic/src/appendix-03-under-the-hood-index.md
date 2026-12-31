@@ -1,6 +1,6 @@
 # C - Index of "Under the Hood" Boxes
 
-Every optional aside in this book, in reading order, for the day one of them stuck with you and you want to find it again.
+Every optional aside in this book, in reading order.
 
 | Chapter | What it covers |
 |---|---|
@@ -10,7 +10,7 @@ Every optional aside in this book, in reading order, for the day one of them stu
 | [Guzzle](ch02-02-guzzle-http-client.md) | PSR-7 and PSR-18, the interfaces that let HTTP clients interoperate |
 | [League/Plates](ch02-03-league-plates-standalone.md) | Why plain-PHP templates need no compile step |
 | [Monolog](ch02-04-monolog-standalone.md) | PSR-3, the standard logging interface |
-| [Respect/Validation](ch02-05-respect-validation.md) | Validation libraries leaning on PHP's own type system |
+| [Respect/Validation](ch02-05-respect-validation.md) | Validation libraries using PHP's own type system |
 | [League/Flysystem](ch02-06-league-flysystem-standalone.md) | Interface-based polymorphism applied to storage |
 | [WordPress Block Themes](ch03-01-wordpress-block-themes.md) | Blocks stored as structured HTML, not PHP templates |
 | [TYPO3 Structured Content](ch03-02-typo3-structured-content.md) | TCA as metadata-driven UI generation |
@@ -30,7 +30,7 @@ Every optional aside in this book, in reading order, for the day one of them stu
 | [Laravel Reverb/Livewire](ch07-01-laravel-reverb-livewire.md) | PHP Fibers, and how they make a WebSocket server possible |
 | [Symfony Mercure/Turbo](ch07-02-symfony-ux-turbo-mercure.md) | Server-Sent Events as a plain HTTP feature |
 | [Nextcloud Talk](ch07-03-nextcloud-talk.md) | Nextcloud's app system and PHP's own autoloading conventions |
-| [Pusher](ch07-04-pusher-managed-websockets.md) | Why a good abstraction makes "self-host or pay" a reversible decision |
+| [Pusher](ch07-04-pusher-managed-websockets.md) | How you switch between Pusher and Reverb in the configuration |
 | [Nextcloud Storage](ch08-01-nextcloud-ready-made-drive.md) | Chunked uploads and ETags for efficient sync |
 | [Laravel Storage/S3](ch08-02-laravel-filesystem-s3.md) | Pre-signed URLs and cryptographic signatures |
 | [WordPress Media Library](ch08-03-wordpress-media-library.md) | Eager thumbnail generation with GD/Imagick |
@@ -47,19 +47,19 @@ Every optional aside in this book, in reading order, for the day one of them stu
 | [Symfony AI Bundle](ch12-02-symfony-ai-bundle.md) | Dependency injection applied to an AI agent |
 | [WordPress AI Plugins](ch12-03-wordpress-ai-plugins.md) | Why WordPress ships its own portable HTTP client |
 | [TYPO3 Multilingual Trees](ch13-01-typo3-multilingual-trees.md) | Translations as linked records, not extra columns |
-| [WordPress Multisite/WPML](ch13-02-wordpress-multisite-wpml.md) | Two structural answers to two different problems |
+| [WordPress Multisite/WPML](ch13-02-wordpress-multisite-wpml.md) | How Multisite and WPML store their data |
 | [Symfony Translation](ch13-03-symfony-translation-component.md) | Translation files compiled into cached PHP arrays |
 | [Laravel Pest/Larastan](ch14-01-laravel-pest-larastan.md) | Static analysis reasoning over type hints without running code |
 | [Symfony PHPStan/Rector](ch14-02-symfony-phpunit-phpstan-rector.md) | Rector rewriting code by parsing and modifying its AST |
 | [WordPress Testing](ch14-03-wordpress-phpunit-phpcs-wpscan.md) | Test isolation through database transaction rollback |
 | [Cross-Ecosystem SAST](ch14-04-cross-ecosystem-sast-ci-gates.md) | Data-flow analysis versus type checking |
 | [Sentry/Flare](ch14-05-sentry-flare-error-tracking.md) | Hooking into PHP's own exception and error handlers |
-| [FrankenPHP/Octane](ch15-01-frankenphp-laravel-octane.md) | Worker mode as the mirror image of Fibers |
+| [FrankenPHP/Octane](ch15-01-frankenphp-laravel-octane.md) | How worker mode differs from Reverb's Fibers |
 | [TYPO3 Caching](ch15-02-typo3-caching-framework.md) | Tag-based cache invalidation |
-| [Nextcloud Scaling](ch15-03-nextcloud-scaling.md) | Storage adapters again, this time under scaling pressure |
+| [Nextcloud Scaling](ch15-03-nextcloud-scaling.md) | Storage adapters, and moving from local disk to S3 |
 | [Blackfire](ch15-04-blackfire-profiling.md) | Profiling through a Zend Engine extension |
-| [Laravel Forge/Vapor](ch16-01-laravel-forge-vapor.md) | Statelessness as the enabler of serverless deployment |
-| [Cloud Hosting](ch16-02-cloud-hosting-aws-gcp-azure.md) | The same PHP process, whichever cloud runs it |
+| [Laravel Forge/Vapor](ch16-01-laravel-forge-vapor.md) | Why a PHP application can run on Lambda |
+| [Cloud Hosting](ch16-02-cloud-hosting-aws-gcp-azure.md) | The same PHP on all three clouds |
 | [Platform.sh](ch16-03-platform-sh.md) | Infrastructure as versioned configuration |
 | [WordPress Managed Hosting](ch16-04-wordpress-managed-hosting.md) | Object caching with Redis/Memcached |
 | [Nextcloud AIO](ch16-05-nextcloud-aio-docker.md) | Container orchestration through the mastercontainer pattern |

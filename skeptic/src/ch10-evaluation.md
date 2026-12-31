@@ -1,6 +1,6 @@
 # An Evaluation in One Week
 
-Nothing I wrote should be the reason for your decision. The reason should be a measurement you made on your own workload, and it does not take long to make one. **Five working days are enough to install the language, read it, run it under load, build a slice of your product, and check the ecosystem and the governance for yourself.** You need a laptop, a small virtual machine and nobody else, and what you hold at the end is a page of numbers that nobody handed you.
+Before you decide, measure PHP on your own workload. **Five working days are enough to install the language, read it, run it under load, build a slice of your product, and check the ecosystem and the governance for yourself.** You can do it alone, with a laptop and a small virtual machine, and you will end the week with a page of your own numbers.
 
 ## Day one: the language
 
@@ -14,7 +14,7 @@ composer require --dev vimeo/psalm
 vendor/bin/psalm --init src 1 && vendor/bin/psalm
 ```
 
-What the analyser catches and the engine does not is the practical answer to the question of generics. Record the time it took you to read the codebase, and whether the findings were things you would want caught.
+Note what the analyser catches and the engine does not, so you can judge whether you would miss generics. Record the time it took you to read the codebase, and whether the findings were things you would want caught.
 
 ## Day two: the runtime
 
@@ -34,17 +34,17 @@ Pick the one feature of your product that best represents it: an authenticated e
 
 ## Day four: the slice under load
 
-Load the slice from day three the way you loaded the hello-world, at the concurrency you expect in production and at ten times that. Profile one slow request with Xdebug's profiler or with `hrtime()` around the suspect calls and see where the time goes; on most slices it is in the database, and the language is a thin layer at each end. Record the throughput and the 99th percentile at both concurrencies, and the share of a request spent outside PHP.
+Load the slice from day three the way you loaded the hello-world, at the concurrency you expect in production and at ten times that. Profile one slow request with Xdebug's profiler or with `hrtime()` around the suspect calls and see where the time goes; on most slices it is in the database. Record the throughput and the 99th percentile at both concurrencies, and the share of a request spent outside PHP.
 
-Then do the one thing benchmarks never do. Kill a worker mid-request, fill the memory limit, throw an uncaught exception in a queue job, and record what the user saw, what the logs said, and what recovered by itself.
+Then test some failures, which the benchmarks do not cover. Kill a worker mid-request, fill the memory limit, throw an uncaught exception in a queue job, and record what the user saw, what the logs said, and what recovered by itself.
 
 ## Day five: the ecosystem and the governance
 
-Search Packagist for the three libraries your product cannot live without, and record the date of each one's last release and its open issue count. Open wiki.php.net/rfc and read the RFC currently under vote, then the internals thread behind it. Open php.net's supported versions page and write down the date your chosen version stops receiving security fixes. Open the foundation's Open Collective page and read the last month of transactions, then the three most recent php-src security advisories, with their time from report to fix. The whole of it fits in an afternoon, and it is the raw material that [Governance and Longevity](ch07-governance.md) summarised for you.
+Search Packagist for the three libraries your product cannot live without, and record the date of each one's last release and its open issue count. Open wiki.php.net/rfc and read the RFC currently under vote, then the internals thread behind it. Open php.net's supported versions page and write down the date your chosen version stops receiving security fixes. Open the foundation's Open Collective page and read the last month of transactions, then the three most recent php-src security advisories, with their time from report to fix. Allow an afternoon for all of it. I used the same pages to write [Governance and Longevity](ch07-governance.md).
 
 ## The decision
 
-The week produced numbers, and a decision needs weights that only you can set. Each question below has its public evidence in one chapter and your own answer in one day of the week.
+Now you have to decide how much each of your numbers matters. Each question below has its public evidence in one chapter and your own answer in one day of the week.
 
 | Question | Public evidence | Your result from the week |
 |---|---|---|
@@ -56,10 +56,10 @@ The week produced numbers, and a decision needs weights that only you can set. E
 | Can I hire for it, host it, and afford the yearly upgrade? | [Cost of Ownership](ch08-cost.md) | Your job boards, your platform team |
 | Is it running, at scale, at organisations I would trust to have checked? | [Footprint](ch01-footprint.md) | Their public documents |
 
-Some outcomes recur. When the workload is request-and-response, the throughput on day two exceeded your need by a margin and the libraries on day five were alive, my evidence and yours agree, and the decision is about your team rather than the language. When day four showed a CPU-bound or connection-bound core, the honest conclusion is a different language for that core, with PHP possibly around it. And when the week was pleasant but the job boards of your city were empty, or the retention figures of [Cost of Ownership](ch08-cost.md) worry you more than the runtime does, that is a legitimate reason to decline. I will not argue with it, even under the umbrella of the language's own foundation.
+Here is how I would read some likely outcomes. When the workload is request-and-response, the throughput on day two exceeded your need by a margin and the libraries on day five were alive, PHP fits your product, and you only have to decide whether it fits your team. When day four showed a CPU-bound or connection-bound core, use a different language for that core, possibly with PHP around it. And when the week was pleasant but the job boards of your city were empty, or the retention figures of [Cost of Ownership](ch08-cost.md) worry you more than the runtime does, that is a good reason to decline.
 
-> The limit: a week measures a slice, not a product, and the team that runs the slice is not the team that will run the product for ten years. The week removes the reputation from the decision, and leaves the judgment.
+> The limit: a week measures a slice, not a product, and the team that runs the slice is not the team that will run the product for ten years.
 
 ## What to verify yourself
 
-Everything above. If one figure in these pages turns out wrong when you check it, the sources appendix gives the URL where the correct one lives, and the repository behind this book accepts corrections. That is the arrangement you should expect from any document that asks for your time.
+Everything above. If one figure in these pages turns out wrong when you check it, the sources appendix gives the URL where you will find the correct one, and you can send corrections to the book's repository.

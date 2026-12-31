@@ -1,17 +1,17 @@
 # A Single-File Router with PHP's Built-in Server
 
-A browser asks for `/about`. Somewhere on the server, a piece of code has to answer. Which one? **The part of a web application that turns a URL into a piece of code is called a router**, and every framework has one, however large the framework. Before you use theirs, build the smallest one that could possibly work, so you can see exactly what it does.
+When a browser asks for `/about`, the server has to choose which code to run. **The part of a web application that does this is called a router.** Web frameworks include one. In this section, you write a very small one yourself.
 
 ## PHP's built-in development server
 
-A request has to be received by a web server, and PHP has one hiding inside the `php` command itself. No Apache, no nginx, nothing to install. It is not made for production. For development, and for learning, it is exactly right:
+You need a web server to receive the requests, and there is one inside the `php` command. Use it only for development, not in production:
 
 ```console
 $ php -S localhost:8000 router.php
 [Thu Aug 20 10:00:00 2026] PHP 8.3.0 Development Server (http://localhost:8000) started
 ```
 
-That command starts a server on port 8000 and sends *every* incoming request through `router.php`. Nothing gets matched to a file on disk automatically. Your script decides, for each request, what to send back. Total visibility, which is exactly what we want.
+That command starts a server on port 8000 and sends *every* incoming request through `router.php`. For each request, your script decides what to send back.
 
 ## The router itself
 
@@ -45,7 +45,7 @@ Read it from the top. **`$_SERVER['REQUEST_URI']` is where PHP puts the path the
 
 <img src="images/ch21-router-switchboard.png" alt="A request for /about arrives at a lookup table with one row per path; the matching row leads to the code that answers, and a bin at the bottom collects everything else as a 404" width="560">
 
-Then `$routes` is an associative array, a plain lookup table: a path on the left, and on the right a closure that produces the response. **The router looks up the path; if it is a key we know, it calls the closure and echoes what comes back.** Otherwise it answers 404, the way any server does for a page that does not exist.
+`$routes` is an associative array, with a path on the left, and on the right a closure that returns the response. **If the path is in the array, the router calls the closure and prints the result.** Otherwise it answers with a 404 error.
 
 Try it, with the server still running in another terminal:
 
@@ -62,10 +62,8 @@ $ curl http://localhost:8000/nonexistent
 
 Now add a route of your own: a `/contact` key with a closure returning any text you like. Save, and ask `curl` for it. No restart needed, since the server runs `router.php` fresh on every request.
 
-## What this is (and isn't) doing
+## What is missing
 
-This router knows nothing about path parameters (`/users/{id}`), nothing about HTTP methods (`GET` versus `POST` at the same path), nothing about middleware. Real routers add all of that. Structurally, though, they do what these fifteen lines do: inspect something about the incoming request, and dispatch to a piece of code based on it.
+With this router, you cannot use parameters in a path (`/users/{id}`), or run different code for `GET` and `POST` on the same path. You can do both with the router of a framework.
 
-> A router is a lookup table with a 404 at the bottom.
-
-Fifteen lines are enough to see the mechanism. They are not enough to grow on: the moment each route needs real HTML, the closures in that array turn into a tangle. The next section gives each route a proper home.
+If you wrote the HTML of each page inside these closures, the file would soon be hard to read. In the next section, you move it elsewhere.

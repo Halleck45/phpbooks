@@ -1,6 +1,6 @@
 # Reading a File
 
-phpgrep parses its arguments and searches nothing. Time to give it a file. Create one right next to `phpgrep.php`:
+phpgrep reads its arguments but does not search anything yet. Create a file to search, next to `phpgrep.php`:
 
 ```console
 $ cat fruits.txt
@@ -10,11 +10,11 @@ Banana bread is better
 cherry clafoutis
 ```
 
-Four lines, two of them about apples, one with a capital letter and one without. That detail is deliberate, and it comes back later.
+Two of the four lines are about apples, one with a capital letter and one without. You will need this difference later.
 
 ## Reading the whole file into lines
 
-**PHP's `file()` function reads a file straight into an array, one element per line**, exactly the shape a line-by-line search needs:
+**PHP's `file()` function reads a file straight into an array, one element per line**:
 
 ```php,norun
 <?php
@@ -24,11 +24,11 @@ $lines = file($options->filename, FILE_IGNORE_NEW_LINES);
 
 <img src="images/ch14-file-to-lines.png" alt="A sheet of paper going through file(), coming out as a stack of separate strips, one per line, then through a sieve labeled str_contains that keeps only the strip containing the word" width="600">
 
-The `FILE_IGNORE_NEW_LINES` flag strips the trailing `\n` from each line as it reads, which saves a `trim()` on every single one afterward. You could get the same result with `file_get_contents()` followed by `explode("\n", ...)`, and you will see that pair often in real code, particularly when the raw contents are needed for something else too. For a tool that thinks in lines, `file()` is the direct match.
+The `FILE_IGNORE_NEW_LINES` flag strips the trailing `\n` from each line as it reads. You will also see `file_get_contents()` followed by `explode("\n", ...)`, which gives a similar result.
 
 ## Searching each line
 
-With the lines in hand, `str_contains()` does the matching. It arrived in PHP 8, after years of everyone hand-rolling `strpos($haystack, $needle) !== false`, and it reads like what it does:
+To find the lines that match, use `str_contains()`, available since PHP 8:
 
 ```php
 <?php
@@ -72,9 +72,9 @@ $ php phpgrep.php apple fruits.txt
 apple sauce for the win
 ```
 
-Only the lowercase `apple` line matched. **`str_contains()` is case-sensitive**: `"Apple pie recipe"` does not contain the substring `"apple"`, capital A and all. Keep that fixture and that behavior in mind. Two sections from now, they become the exact test case for case-insensitive matching.
+Only the lowercase `apple` line matched. **`str_contains()` is case-sensitive**: `"Apple pie recipe"` does not contain the substring `"apple"`. Two sections from now, you will add an option to ignore case.
 
-## The file that isn't there
+## When the file does not exist
 
 Point phpgrep at a file that does not exist:
 
@@ -84,9 +84,9 @@ $ php phpgrep.php apple missing.txt
 Warning: file(missing.txt): Failed to open stream: No such file or directory in phpgrep.php on line 20
 ```
 
-A warning, and then nothing. `file()` returns `false` when it cannot open its target, our `foreach` treats that `false` like an empty array, and the program ends with no matches and no explanation. **The tool looks like it ran and found nothing, when it never read anything at all.** That is the worst kind of failure, the quiet kind.
+`file()` returns `false` when it cannot open the file, so the `foreach` has nothing to loop over, and the program ends normally. **On a server where warnings are not displayed, the user would think that phpgrep found nothing, when it did not read the file.**
 
-Let's patch it with the bluntest tool available, a check before the read:
+You can add a check before reading:
 
 ```php
 <?php
@@ -104,8 +104,8 @@ $ php phpgrep.php apple missing.txt
 Error: file "missing.txt" not found.
 ```
 
-Better, because at least it is honest. But look at what the check buys, and what it does not. `file_exists()` only answers "is there something at this path". It says nothing about whether *you* can read it: a file that exists with its permissions locked down passes this check and then fails at `file()` exactly as before, warning and all. And every place in this program that will ever open a file would need the same check pasted in front of it, with every copy a chance to forget one.
+The message is now clear, but this check has two problems. `file_exists()` does not tell you whether you have permission to read the file: if you do not, `file()` still fails as before. You would also have to copy the check everywhere you open a file.
 
 <img src="images/ch14-locked-door.png" alt="Two doors side by side: the first is missing, only an empty frame; the second exists but carries a padlock. file_exists() only notices the first problem, is_readable() notices both" width="520">
 
-A clumsy, incomplete guard, standing in for something PHP has a proper mechanism for. Time to reach for it.
+The next section solves both.

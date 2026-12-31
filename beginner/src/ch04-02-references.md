@@ -1,6 +1,6 @@
 # Passing by Value vs. by Reference
 
-Copy a variable, change the copy, and the original stays put. That is PHP's default, and it has a name: **passing by value**. It is what happens everywhere in PHP unless you ask for something else. This section is about how to ask, and about the one place where PHP gives you something else whether you asked or not: objects.
+Copy a variable, change the copy, and the original stays put. That is PHP's default, and it has a name: **passing by value**. This section shows how to ask for something else, and how objects differ.
 
 ## Explicit references with `&`
 
@@ -17,11 +17,9 @@ $b = 20;
 echo $a; // 20
 ```
 
-After `$b = &$a`, `$a` and `$b` are not two variables holding equal values. **They are two labels stuck on the same box.** Change the value through either label and you have changed it for both, because there was only ever one box.
+After `$b = &$a`, **`$a` and `$b` are two labels stuck on the same box.** If you change the value through either label, you see the change through both.
 
 <img src="images/ch04-two-labels.png" alt="A single box holding the value 20, with two labels stuck on it, $a and $b: a reference is a second name for the same storage" width="340">
-
-> A reference is a second label on the same box.
 
 The same `&` works on a function parameter:
 
@@ -42,16 +40,16 @@ addTax($cart);
 var_dump($cart); // book => 12.00, pen => 2.40, modified in place
 ```
 
-Compare this with the `addTax()` of the [previous section](ch04-01-copy-on-write.md): same body, but the `&` before `$prices` changes everything for the caller. Without it, the function got a value it could mutate without consequence. With it, `$prices` inside the function *is* `$cart` outside: no copy at all, not even a lazy one. **A reference parameter lets a function modify the caller's variable in place.** That is exactly how `sort()` works, a real built-in that rearranges your array through a reference instead of handing you back a new one.
+Compare this with the `addTax()` of the [previous section](ch04-01-copy-on-write.md): same body, but the `&` before `$prices` changes everything for the caller. Without it, the function works on its own copy. With it, `$prices` inside the function is another name for `$cart`. **A reference parameter lets a function modify the caller's variable in place.** PHP's built-in `sort()` works like this: it rearranges your array and does not return a new one.
 
 > [!WARNING]
-> `&` is easy to overuse. A function whose signature carries it quietly changes its contract from "give me data, get data back" to "let me reach into your variable and change it", and that is a bigger promise than it looks. Reach for it when in-place mutation is the whole point (sorting, filling a buffer) and return a value everywhere else. Code that returns its result can be read and tested on its own. Code sprinkled with `&` parameters sends the reader to every call site to find out what might have changed.
+> Use `&` rarely. When you read a call to a function, you cannot see that it changes your variable: you have to look at the function's signature. Use it when changing the variable is the purpose of the function (sorting, for example), and return a value everywhere else.
 
-## Arrays copy, objects don't
+## Objects are not copied
 
-This is the surprise the whole chapter has been building towards. Read it slowly, because it catches almost everyone the first time.
+Read this part slowly, because it surprises many people the first time.
 
-You know arrays copy. Objects do not. Assign an object to a variable, pass it into a function, store it in an array: PHP never duplicates the object itself. **Every variable that "holds" an object really holds a handle to the one instance living in memory.** Copy the variable all you like, you are copying the handle, not the thing on the other end.
+When you assign an object to a variable, pass it to a function, or store it in an array, PHP does not duplicate it, as it would an array. **Every variable that "holds" an object really holds a handle to the one instance living in memory.** When you copy the variable, you copy the handle, and both handles lead to the same object.
 
 ```php
 <?php
@@ -74,15 +72,15 @@ var_dump($cartB->items); // ["book", "pen"]
 
 If `class` and `new` are new to you, [Chapter 5](ch05-00-classes.md) explains them properly. For now, read `new Cart()` as "make one cart" and `->items` as "its list of items".
 
-`$cartB = $cartA` looks exactly like `$copy = $original` did with arrays. It behaves nothing like it. There is one `Cart` here, and `$cartA` and `$cartB` are two labels on it. Add a pen through either label and the other one sees it immediately, because there is nothing else to see.
+`$cartB = $cartA` looks like `$copy = $original` did with arrays, but here there is only one `Cart`, and both `$cartA` and `$cartB` lead to it. If you add a pen through one, you see it through the other.
 
 <img src="images/ch04-arrays-copy-objects-alias.png" alt="Side by side: two array variables are two separate boxes with the same content, while two object variables are two name tags tied to the same shopping cart" width="600">
 
-This is the most common cause of "why did my function change something it was not supposed to touch" in beginner PHP code, and it runs in the opposite direction from the array confusion. People expect objects to copy like arrays, get burned once, then overcorrect and assume everything aliases like objects. Neither is right.
+When a function changes something you did not expect, check first whether you passed it an object.
 
-> Arrays copy, objects alias.
+> Assigning an array gives you a copy. Assigning an object gives you a second handle to the same object.
 
-Passing an object into a function never protects the caller's data the way passing an array does. The function receives a handle to the very same instance, and anything it does through that handle is visible the moment it returns, no `&` required:
+The same happens when you pass an object to a function. The function receives a handle to the same instance, so the caller sees every change, without any `&`:
 
 ```php
 <?php
@@ -99,11 +97,11 @@ addItem($cart, "notebook");
 var_dump($cart->items); // ["notebook"], visible outside the function, no & needed
 ```
 
-No `&` anywhere in `addItem()`, and none needed. Objects are always "passed by handle". You will hear it called "passed by reference", which is close but not the precise PHP term: inside the function you can still reassign `$cart` to a different object without affecting the caller's variable. Try it: make `$cart = new Cart();` the first line of `addItem()`. The notebook now goes into a cart nobody else holds, and the caller's `$cart->items` stays empty. What you cannot do is change the object a handle points to without the change showing everywhere else that object is held.
+You will hear people say that objects are "passed by reference", but that is not quite right: inside the function you can still reassign `$cart` to a different object without affecting the caller's variable. Try it: make `$cart = new Cart();` the first line of `addItem()`. The notebook now goes into a cart nobody else holds, and the caller's `$cart->items` stays empty.
 
-## `clone`, the escape hatch
+## Copying an object with `clone`
 
-Sometimes you do want a second, independent `Cart`, one that starts with the same items and then goes its own way. That is what `clone` is for:
+When you want a second, independent `Cart` that starts with the same items, use `clone`:
 
 ```php
 <?php
@@ -119,4 +117,4 @@ var_dump($cartA->items); // ["book"], untouched
 var_dump($cartB->items); // ["book", "pen"]
 ```
 
-**`clone` creates a new object with the same property values, and from then on the two are fully independent**, the behavior you might have expected from plain assignment. One caveat to flag now: `clone` copies one level deep. If one of `Cart`'s properties were itself an object rather than a plain array, the clone and the original would still share that nested object, handle and all, unless you do something about it. PHP gives classes a `__clone()` method for exactly this, and the book gets to it once you have spent more time with classes, starting in [Chapter 5](ch05-00-classes.md).
+**`clone` creates a new object with the same property values.** You can then change one without changing the other. Note that `clone` only copies one level deep. If one of `Cart`'s properties were itself an object rather than a plain array, the clone and the original would still share that nested object. You can change this by writing a `__clone()` method in the class. Classes start in [Chapter 5](ch05-00-classes.md).
