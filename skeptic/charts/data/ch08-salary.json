@@ -1,9 +1,9 @@
 {
   "type": "hbar",
-  "title": {"en": "Median yearly salary reported by developers using each language, US dollars", "fr": "Salaire annuel médian déclaré par les développeurs de chaque langage, dollars"},
-  "desc": {"en": "Horizontal bars: Erlang 100,636, Ruby 90,221, Go 76,433, Rust 76,292, Python 67,723, C# 66,066, TypeScript 65,907, JavaScript 63,694, Java 61,714, PHP 49,586", "fr": "Barres horizontales : Erlang 100 636, Ruby 90 221, Go 76 433, Rust 76 292, Python 67 723, C# 66 066, TypeScript 65 907, JavaScript 63 694, Java 61 714, PHP 49 586"},
-  "source": {"en": "Stack Overflow Developer Survey 2024, \"Top paying technologies\", programming languages, median in US dollars. The 2025 edition did not publish this table.", "fr": "Stack Overflow Developer Survey 2024, « Top paying technologies », langages, médiane en dollars. L'édition 2025 n'a pas publié ce tableau."},
-  "note": {"en": "Self-reported, worldwide, not adjusted for country. PHP was the second-lowest of fifty languages listed.", "fr": "Auto-déclaré, mondial, non corrigé du pays. PHP était l'avant-dernier des cinquante langages listés."},
+  "title": {"en": "Median yearly salary reported by developers using each language, US dollars", "fr": "Salaire annuel médian déclaré par les développeurs de chaque langage, dollars", "zh-CN": "各语言开发者自报的年薪中位数（美元）"},
+  "desc": {"en": "Horizontal bars: Erlang 100,636, Ruby 90,221, Go 76,433, Rust 76,292, Python 67,723, C# 66,066, TypeScript 65,907, JavaScript 63,694, Java 61,714, PHP 49,586", "fr": "Barres horizontales : Erlang 100 636, Ruby 90 221, Go 76 433, Rust 76 292, Python 67 723, C# 66 066, TypeScript 65 907, JavaScript 63 694, Java 61 714, PHP 49 586", "zh-CN": "横向条形图。Erlang 100,636，Ruby 90,221，Go 76,433，Rust 76,292，Python 67,723，C# 66,066，TypeScript 65,907，JavaScript 63,694，Java 61,714，PHP 49,586。"},
+  "source": {"en": "Stack Overflow Developer Survey 2024, \"Top paying technologies\", programming languages, median in US dollars. The 2025 edition did not publish this table.", "fr": "Stack Overflow Developer Survey 2024, « Top paying technologies », langages, médiane en dollars. L'édition 2025 n'a pas publié ce tableau.", "zh-CN": "Stack Overflow 2024 年开发者调查，“薪资最高的技术”编程语言部分，中位数以美元计。2025 年未公布此表。"},
+  "note": {"en": "Self-reported, worldwide, not adjusted for country. PHP was the second-lowest of fifty languages listed.", "fr": "Auto-déclaré, mondial, non corrigé du pays. PHP était l'avant-dernier des cinquante langages listés.", "zh-CN": "全球受访者自报，未按国家调整。PHP 在所列五十门语言中排倒数第二。"},
   "unit": "",
   "highlight": ["PHP"],
   "rows": [

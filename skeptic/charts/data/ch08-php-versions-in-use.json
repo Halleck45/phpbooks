@@ -2,19 +2,23 @@
   "type": "stacked",
   "title": {
     "en": "PHP versions in use, three populations",
-    "fr": "Versions de PHP en usage, trois populations"
+    "fr": "Versions de PHP en usage, trois populations",
+    "zh-CN": "三个群体使用的 PHP 版本"
   },
   "desc": {
     "en": "Three stacked bars. Composer installs on Packagist, August 2026: PHP 8 94.2 percent, PHP 7 5.6, PHP 5 0.2. WordPress sites reporting to wordpress.org, September 2026: PHP 8 77.2, PHP 7 20.8, PHP 5 2.1. Websites on W3Techs, September 2026: PHP 8 64.1, PHP 7 28.1, PHP 5 7.9.",
-    "fr": "Trois barres empilées. Installations Composer sur Packagist, août 2026 : PHP 8 94,2 pour cent, PHP 7 5,6, PHP 5 0,2. Sites WordPress remontant à wordpress.org, septembre 2026 : PHP 8 77,2, PHP 7 20,8, PHP 5 2,1. Sites web sur W3Techs, septembre 2026 : PHP 8 64,1, PHP 7 28,1, PHP 5 7,9."
+    "fr": "Trois barres empilées. Installations Composer sur Packagist, août 2026 : PHP 8 94,2 pour cent, PHP 7 5,6, PHP 5 0,2. Sites WordPress remontant à wordpress.org, septembre 2026 : PHP 8 77,2, PHP 7 20,8, PHP 5 2,1. Sites web sur W3Techs, septembre 2026 : PHP 8 64,1, PHP 7 28,1, PHP 5 7,9.",
+    "zh-CN": "三条堆叠条形。2026 年 8 月在 Packagist 上通过 Composer 安装包时，PHP 8 占 94.2%，PHP 7 占 5.6%，PHP 5 占 0.2%。2026 年 9 月向 wordpress.org 上报的 WordPress 站点中，PHP 8 占 77.2%，PHP 7 占 20.8%，PHP 5 占 2.1%。2026 年 9 月 W3Techs 统计的网站中，PHP 8 占 64.1%，PHP 7 占 28.1%，PHP 5 占 7.9%。"
   },
   "source": {
     "en": "Packagist php-statistics, August 2026; api.wordpress.org/stats/php, 17 September 2026; W3Techs, 17 September 2026.",
-    "fr": "Packagist php-statistics, août 2026 ; api.wordpress.org/stats/php, 17 septembre 2026 ; W3Techs, 17 septembre 2026."
+    "fr": "Packagist php-statistics, août 2026 ; api.wordpress.org/stats/php, 17 septembre 2026 ; W3Techs, 17 septembre 2026.",
+    "zh-CN": "Packagist 的 php-statistics，2026 年 8 月。api.wordpress.org/stats/php 和 W3Techs，2026 年 9 月 17 日。"
   },
   "note": {
     "en": "PHP 4 (0.1% of websites) folded into PHP 5.",
-    "fr": "PHP 4 (0,1 % des sites) regroupé avec PHP 5."
+    "fr": "PHP 4 (0,1 % des sites) regroupé avec PHP 5.",
+    "zh-CN": "PHP 4（占网站的 0.1%）并入 PHP 5 统计。"
   },
   "unit": "%",
   "left": 210,
@@ -25,7 +29,8 @@
     {
       "label": {
         "en": "Composer installs (Packagist)",
-        "fr": "Installations Composer (Packagist)"
+        "fr": "Installations Composer (Packagist)",
+        "zh-CN": "Composer 安装（Packagist）"
       },
       "parts": [
         {
@@ -48,7 +53,8 @@
     {
       "label": {
         "en": "WordPress sites (wordpress.org)",
-        "fr": "Sites WordPress (wordpress.org)"
+        "fr": "Sites WordPress (wordpress.org)",
+        "zh-CN": "WordPress（wordpress.org）"
       },
       "parts": [
         {
@@ -71,7 +77,8 @@
     {
       "label": {
         "en": "Websites (W3Techs)",
-        "fr": "Sites web (W3Techs)"
+        "fr": "Sites web (W3Techs)",
+        "zh-CN": "网站（W3Techs）"
       },
       "parts": [
         {

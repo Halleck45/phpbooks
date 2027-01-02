@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 287" width="640" role="img" data-chart="ch06-tooling-adoption" aria-labelledby="ch06-tooling-adoption-t ch06-tooling-adoption-d" style="max-width: 100%; height: auto; font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 13px;">
+<title id="ch06-tooling-adoption-t">PHP 开发者自报的工具使用情况</title>
+<desc id="ch06-tooling-adoption-d">横向条形图，按受访者占比统计。PHPUnit 50%，PHPStan 36%，PHP-CS-Fixer 30%，Pest 17%。32% 不写测试，42% 没有定期使用任何代码质量工具。</desc>
+<text x="0.0" y="18.0" fill="currentColor" fill-opacity="1" text-anchor="start" style="font-size: 15px; font-weight: bold;">PHP 开发者自报的工具使用情况</text>
+<text x="153.0" y="59.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">PHPUnit</text>
+<rect x="163.0" y="44.0" width="407.0" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="578.0" y="59.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">50%</text>
+<text x="153.0" y="87.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">PHPStan</text>
+<rect x="163.0" y="72.0" width="293.0" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="464.0" y="87.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">36%</text>
+<text x="153.0" y="115.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">PHP-CS-Fixer</text>
+<rect x="163.0" y="100.0" width="244.2" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="415.2" y="115.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">30%</text>
+<text x="153.0" y="143.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">Pest</text>
+<rect x="163.0" y="128.0" width="138.4" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="309.4" y="143.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">17%</text>
+<text x="153.0" y="171.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">不写测试</text>
+<rect x="163.0" y="156.0" width="260.5" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="431.5" y="171.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">32%</text>
+<text x="153.0" y="199.0" fill="currentColor" fill-opacity="1" text-anchor="end" style="font-size: 13px; font-weight: normal;">未定期使用代码质量工具</text>
+<rect x="163.0" y="184.0" width="341.9" height="20.0" rx="3" fill="#a5a49f" fill-opacity="1"/>
+<text x="512.9" y="199.0" fill="currentColor" fill-opacity="0.85" text-anchor="start" style="font-size: 12px; font-weight: normal;">42%</text>
+<line x1="163.0" y1="40.0" x2="163.0" y2="208.0" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
+<text x="0.0" y="246.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">来源：JetBrains《2025 年 PHP 现状》（2025 年 10 月）。</text>
+<text x="0.0" y="261.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">开发者生态系统调查中，1,720 名受访者以 PHP 为主要语言。</text>
+<text x="0.0" y="276.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">可多选。样本权重偏向 JetBrains 用户。</text>
+</svg>

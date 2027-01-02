@@ -1,9 +1,9 @@
 {
   "type": "hbar",
-  "title": {"en": "Content management systems, share of all websites", "fr": "Systèmes de gestion de contenu, part de tous les sites web"},
-  "desc": {"en": "Horizontal bars: WordPress 40.2 percent of all websites, Shopify 5.4, Wix 4.2, Squarespace 2.4, Joomla 1.1, Drupal 0.6, PrestaShop 0.5, TYPO3 0.3. Blue bars are written in PHP.", "fr": "Barres horizontales : WordPress 40,2 pour cent de tous les sites, Shopify 5,4, Wix 4,2, Squarespace 2,4, Joomla 1,1, Drupal 0,6, PrestaShop 0,5, TYPO3 0,3. Les barres bleues sont écrites en PHP."},
-  "source": {"en": "W3Techs, 17 September 2026. Blue: written in PHP. 31.5% of sites use no detected CMS.", "fr": "W3Techs, 17 septembre 2026. En bleu : écrit en PHP. 31,5 % des sites n'utilisent aucun CMS détecté."},
-  "note": {"en": "Shopify, Wix and Squarespace are hosted platforms, not installable software.", "fr": "Shopify, Wix et Squarespace sont des plateformes hébergées, pas des logiciels installables."},
+  "title": {"en": "Content management systems, share of all websites", "fr": "Systèmes de gestion de contenu, part de tous les sites web", "zh-CN": "各内容管理系统占全部网站的比例"},
+  "desc": {"en": "Horizontal bars: WordPress 40.2 percent of all websites, Shopify 5.4, Wix 4.2, Squarespace 2.4, Joomla 1.1, Drupal 0.6, PrestaShop 0.5, TYPO3 0.3. Blue bars are written in PHP.", "fr": "Barres horizontales : WordPress 40,2 pour cent de tous les sites, Shopify 5,4, Wix 4,2, Squarespace 2,4, Joomla 1,1, Drupal 0,6, PrestaShop 0,5, TYPO3 0,3. Les barres bleues sont écrites en PHP.", "zh-CN": "横向条形图。WordPress 占全部网站的 40.2%，Shopify 5.4%，Wix 4.2%，Squarespace 2.4%，Joomla 1.1%，Drupal 0.6%，PrestaShop 0.5%，TYPO3 0.3%。蓝色表示用 PHP 编写的系统。"},
+  "source": {"en": "W3Techs, 17 September 2026. Blue: written in PHP. 31.5% of sites use no detected CMS.", "fr": "W3Techs, 17 septembre 2026. En bleu : écrit en PHP. 31,5 % des sites n'utilisent aucun CMS détecté.", "zh-CN": "W3Techs，2026 年 9 月 17 日。蓝色表示用 PHP 编写。31.5% 的网站未检测到 CMS。"},
+  "note": {"en": "Shopify, Wix and Squarespace are hosted platforms, not installable software.", "fr": "Shopify, Wix et Squarespace sont des plateformes hébergées, pas des logiciels installables.", "zh-CN": "Shopify、Wix 和 Squarespace 是托管平台，不能自行安装。"},
   "unit": "%",
   "highlight": ["WordPress", "Joomla", "Drupal", "PrestaShop", "TYPO3"],
   "rows": [

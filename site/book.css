@@ -409,6 +409,8 @@ ul#mdbook-searchresults { font-family: var(--read-sans); }
 @media only screen and (max-width: 620px) {
     :root { --page-padding: 16px; }
     .content main { font-size: 1.8rem; line-height: 1.6; }
+    :lang(zh-CN) .content main li { overflow-wrap: anywhere; }
+    :lang(zh-CN) .content main li > code { white-space: normal; }
     .content main h1 { font-size: 3.3rem; margin-top: 1em; }
     .content main h2 { font-size: 2.5rem; }
     .content main h3 { font-size: 1.9rem; }

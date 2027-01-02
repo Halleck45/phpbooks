@@ -2,8 +2,8 @@
 """Generate the SVG charts of "PHP in 2026, the Facts" from charts/data/*.json.
 
 Every data file describes one chart and carries the source of its figures.
-The script writes src/charts/<name>.svg (English labels) and
-fr/charts/<name>.svg (French labels). Chapters include a chart with
+The script writes charts/<name>.svg under src/, fr/ and zh-CN/.
+Chapters include a chart with
 {{#include charts/<name>.svg}}, so the SVG is inlined by mdBook and its text
 follows the page theme through currentColor.
 
@@ -25,11 +25,12 @@ Only the standard library is used.
 import json
 import math
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "charts" / "data"
-OUT = {"en": ROOT / "src" / "charts", "fr": ROOT / "fr" / "charts"}
+OUT = {"en": ROOT / "src" / "charts", "fr": ROOT / "fr" / "charts", "zh-CN": ROOT / "zh-CN" / "charts"}
 
 BLUE = "#2a78d6"      # the one accent: PHP, or the highlighted series
 GREY = "#a5a49f"      # everything else
@@ -59,14 +60,19 @@ def fmt(value, unit, lang):
 
 
 class Svg:
-    def __init__(self, width, height, title, desc):
+    def __init__(self, width, height, spec, lang):
+        title = label(spec["title"], lang)
+        desc = label(spec.get("desc", spec["title"]), lang)
+        # A page may include several charts. Keep existing editions byte-identical.
+        prefix = spec["_name"] + "-" if lang == "zh-CN" else ""
+        chart = f'data-chart="{spec["_name"]}" ' if prefix else ""
         self.w, self.h = width, height
         self.parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-            f'width="{width}" role="img" aria-labelledby="t d" '
+            f'width="{width}" role="img" {chart}aria-labelledby="{prefix}t {prefix}d" '
             f'style="max-width: 100%; height: auto; {FONT}; font-size: 13px;">',
-            f'<title id="t">{esc(title)}</title>',
-            f'<desc id="d">{esc(desc)}</desc>',
+            f'<title id="{prefix}t">{esc(title)}</title>',
+            f'<desc id="{prefix}d">{esc(desc)}</desc>',
         ]
 
     def text(self, x, y, s, size=13, anchor="start", weight="normal", opacity=1, mono=False):
@@ -143,10 +149,16 @@ def spread(items, gap, top=None, bottom=None):
     return [(y, payload) for y, (_, payload) in zip(ys, items)]
 
 
+def columns(text):
+    return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in text)
+
+
 def wrap(text, width=100):
+    if "。" in text and columns(text) > width:
+        return text.replace("。", "。\n").splitlines()
     words, lines, cur = text.split(), [], ""
     for w in words:
-        if len(cur) + len(w) + 1 > width and cur:
+        if columns(cur) + columns(w) + 1 > width and cur:
             lines.append(cur); cur = w
         else:
             cur = (cur + " " + w).strip()
@@ -165,11 +177,11 @@ def hbar(spec, lang):
     rows = spec["rows"]
     highlight = set(spec.get("highlight", []))
     width = 640
-    left = max(150, 14 + int(6.8 * max(len(label(r["label"], lang)) for r in rows)))
+    left = max(150, 14 + int(6.8 * max(columns(label(r["label"], lang)) for r in rows)))
     bar_h, gap, top = 20, 8, 44
     fh = footer_h(spec, lang)
     height = top + len(rows) * (bar_h + gap) + 30 + fh
-    svg = Svg(width, height, label(spec["title"], lang), label(spec.get("desc", spec["title"]), lang))
+    svg = Svg(width, height, spec, lang)
     svg.text(0, 18, label(spec["title"], lang), size=15, weight="bold")
     vmax = spec.get("max") or max(r["value"] for r in rows)
     scale = (width - left - 70) / vmax
@@ -196,7 +208,7 @@ def line(spec, lang):
     longest = max(len(f'{label(s_["label"], lang)} ({fmt([v for v in s_["values"] if v is not None][-1], unit, lang)})') for s_ in series)
     left, right, top, bottom = 50, max(130, 16 + int(6.6 * longest)), 44, 40 + fh
     plot_w, plot_h = width - left - right, height - top - bottom
-    svg = Svg(width, height, label(spec["title"], lang), label(spec.get("desc", spec["title"]), lang))
+    svg = Svg(width, height, spec, lang)
     svg.text(0, 18, label(spec["title"], lang), size=15, weight="bold")
     raw_max = max(v for s in series for v in s["values"] if v is not None)
     vmin = spec.get("min", 0)
@@ -235,7 +247,7 @@ def stacked(spec, lang):
     bar_h, gap, top = 26, 14, 44
     fh = footer_h(spec, lang)
     height = top + len(rows) * (bar_h + gap) + 50 + fh
-    svg = Svg(width, height, label(spec["title"], lang), label(spec.get("desc", spec["title"]), lang))
+    svg = Svg(width, height, spec, lang)
     svg.text(0, 18, label(spec["title"], lang), size=15, weight="bold")
     plot_w = width - left - 20
     shades = ["#2a78d6", "#5598e7", "#86b6ef", "#b7d3f6"]
@@ -280,7 +292,7 @@ def timeline(spec, lang):
     bar_h, gap, top = 18, 10, 44
     fh = footer_h(spec, lang)
     height = top + len(rows) * (bar_h + gap) + 70 + fh
-    svg = Svg(width, height, label(spec["title"], lang), label(spec.get("desc", spec["title"]), lang))
+    svg = Svg(width, height, spec, lang)
     svg.text(0, 18, label(spec["title"], lang), size=15, weight="bold")
     def ym(s):
         y, m = s.split("-"); return int(y) + (int(m) - 1) / 12
@@ -306,7 +318,7 @@ def timeline(spec, lang):
     svg.rect(left, ly, 12, 12, GREY, rx=2)
     first = label(spec["legend_active"], lang)
     svg.text(left + 17, ly + 10, first, size=12, opacity=0.85)
-    lx2 = left + 17 + int(6.6 * len(first)) + 24
+    lx2 = left + 17 + int(6.6 * columns(first)) + 24
     svg.rect(lx2, ly, 12, 12, GREY, rx=2, opacity=0.35)
     svg.text(lx2 + 17, ly + 10, label(spec["legend_security"], lang), size=12, opacity=0.85)
     svg.footer(height - fh + 4, label(spec["source"], lang), label(spec.get("note", ""), lang))
@@ -329,6 +341,7 @@ def main(names):
             print(f"{f.name}: missing 'source' field, refusing to draw an unsourced chart", file=sys.stderr)
             return 1
         render = RENDERERS[spec["type"]]
+        spec["_name"] = f.stem
         for lang, out in OUT.items():
             out.mkdir(parents=True, exist_ok=True)
             (out / f"{f.stem}.svg").write_text(render(spec, lang) + "\n", encoding="utf-8")

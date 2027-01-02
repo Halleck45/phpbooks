@@ -1,9 +1,9 @@
 {
   "type": "hbar",
-  "title": {"en": "Tools PHP developers report using", "fr": "Outils que les développeurs PHP déclarent utiliser"},
-  "desc": {"en": "Horizontal bars, share of respondents: PHPUnit 50 percent, PHPStan 36, PHP-CS-Fixer 30, Pest 17; 32 percent write no tests and 42 percent use no code quality tool regularly", "fr": "Barres horizontales, part des répondants : PHPUnit 50 pour cent, PHPStan 36, PHP-CS-Fixer 30, Pest 17 ; 32 pour cent n'écrivent pas de tests et 42 pour cent n'utilisent aucun outil qualité régulièrement"},
-  "source": {"en": "JetBrains, The State of PHP 2025 (October 2025), 1,720 respondents with PHP as their main language, from the Developer Ecosystem survey.", "fr": "JetBrains, The State of PHP 2025 (octobre 2025), 1 720 répondants ayant PHP comme langage principal, issus de l'enquête Developer Ecosystem."},
-  "note": {"en": "Several answers per respondent. Sample weighted toward JetBrains users.", "fr": "Plusieurs réponses par répondant. Échantillon orienté vers les utilisateurs JetBrains."},
+  "title": {"en": "Tools PHP developers report using", "fr": "Outils que les développeurs PHP déclarent utiliser", "zh-CN": "PHP 开发者自报的工具使用情况"},
+  "desc": {"en": "Horizontal bars, share of respondents: PHPUnit 50 percent, PHPStan 36, PHP-CS-Fixer 30, Pest 17; 32 percent write no tests and 42 percent use no code quality tool regularly", "fr": "Barres horizontales, part des répondants : PHPUnit 50 pour cent, PHPStan 36, PHP-CS-Fixer 30, Pest 17 ; 32 pour cent n'écrivent pas de tests et 42 pour cent n'utilisent aucun outil qualité régulièrement", "zh-CN": "横向条形图，按受访者占比统计。PHPUnit 50%，PHPStan 36%，PHP-CS-Fixer 30%，Pest 17%。32% 不写测试，42% 没有定期使用任何代码质量工具。"},
+  "source": {"en": "JetBrains, The State of PHP 2025 (October 2025), 1,720 respondents with PHP as their main language, from the Developer Ecosystem survey.", "fr": "JetBrains, The State of PHP 2025 (octobre 2025), 1 720 répondants ayant PHP comme langage principal, issus de l'enquête Developer Ecosystem.", "zh-CN": "来源：JetBrains《2025 年 PHP 现状》（2025 年 10 月）。开发者生态系统调查中，1,720 名受访者以 PHP 为主要语言。"},
+  "note": {"en": "Several answers per respondent. Sample weighted toward JetBrains users.", "fr": "Plusieurs réponses par répondant. Échantillon orienté vers les utilisateurs JetBrains.", "zh-CN": "可多选。样本权重偏向 JetBrains 用户。"},
   "unit": "%",
   "highlight": [],
   "rows": [
@@ -11,8 +11,8 @@
     {"label": "PHPStan", "value": 36},
     {"label": "PHP-CS-Fixer", "value": 30},
     {"label": "Pest", "value": 17},
-    {"label": {"en": "writes no tests", "fr": "n'écrit pas de tests"}, "value": 32},
-    {"label": {"en": "uses no code quality tool regularly", "fr": "aucun outil qualité régulier"}, "value": 42}
+    {"label": {"en": "writes no tests", "fr": "n'écrit pas de tests", "zh-CN": "不写测试"}, "value": 32},
+    {"label": {"en": "uses no code quality tool regularly", "fr": "aucun outil qualité régulier", "zh-CN": "未定期使用代码质量工具"}, "value": 42}
   ],
   "_source_url": "https://blog.jetbrains.com/phpstorm/2025/10/state-of-php-2025/",
   "_checked": "2026-09-17"

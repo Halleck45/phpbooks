@@ -2,19 +2,23 @@
   "type": "hbar",
   "title": {
     "en": "TechEmpower Round 23, Fortunes test, thousands of requests per second",
-    "fr": "TechEmpower Round 23, test Fortunes, milliers de requêtes par seconde"
+    "fr": "TechEmpower Round 23, test Fortunes, milliers de requêtes par seconde",
+    "zh-CN": "TechEmpower 第 23 轮，Fortunes 测试（每秒千次请求）"
   },
   "desc": {
     "en": "Horizontal bars, selected entries: may-minihttp (Rust) 1327, vertx-postgres (Java) 1041, workerman (PHP, Postgres) 743, asp.net core (C#) 446, ubiquity on workerman (PHP, full ORM) 428, fiber (Go) 411, spring (Java) 244, php on PHP-FPM and nginx 146, php on FrankenPHP 129, gin (Go) 111, fastapi (Python) 109, express (Node.js) 78, rails (Ruby) 43, django (Python) 32, symfony on PHP-FPM 26, laravel on PHP-FPM 16",
-    "fr": "Barres horizontales, sélection d'entrées : may-minihttp (Rust) 1327, vertx-postgres (Java) 1041, workerman (PHP, Postgres) 743, asp.net core (C#) 446, ubiquity sur workerman (PHP, ORM complet) 428, fiber (Go) 411, spring (Java) 244, php sur PHP-FPM et nginx 146, php sur FrankenPHP 129, gin (Go) 111, fastapi (Python) 109, express (Node.js) 78, rails (Ruby) 43, django (Python) 32, symfony sur PHP-FPM 26, laravel sur PHP-FPM 16"
+    "fr": "Barres horizontales, sélection d'entrées : may-minihttp (Rust) 1327, vertx-postgres (Java) 1041, workerman (PHP, Postgres) 743, asp.net core (C#) 446, ubiquity sur workerman (PHP, ORM complet) 428, fiber (Go) 411, spring (Java) 244, php sur PHP-FPM et nginx 146, php sur FrankenPHP 129, gin (Go) 111, fastapi (Python) 109, express (Node.js) 78, rails (Ruby) 43, django (Python) 32, symfony sur PHP-FPM 26, laravel sur PHP-FPM 16",
+    "zh-CN": "横向条形图，节选。may-minihttp（Rust）1327，vertx-postgres（Java）1041，workerman（PHP、Postgres）743，asp.net core（C#）446，workerman 上的 ubiquity（PHP，完整 ORM）428，fiber（Go）411，spring（Java）244，PHP-FPM 和 nginx 上的 php 146，FrankenPHP 上的 php 129，gin（Go）111，fastapi（Python）109，express（Node.js）78，rails（Ruby）43，django（Python）32，PHP-FPM 上的 symfony 26，PHP-FPM 上的 laravel 16。"
   },
   "source": {
     "en": "TechEmpower Framework Benchmarks, Round 23 (24 February 2025), Fortunes test, Citrine environment: Xeon Gold 6330 (28 cores, 56 threads), 40 GbE. Selection of 16 entries out of 510.",
-    "fr": "TechEmpower Framework Benchmarks, Round 23 (24 février 2025), test Fortunes, environnement Citrine : Xeon Gold 6330 (28 cœurs, 56 threads), 40 GbE. Sélection de 16 entrées sur 510."
+    "fr": "TechEmpower Framework Benchmarks, Round 23 (24 février 2025), test Fortunes, environnement Citrine : Xeon Gold 6330 (28 cœurs, 56 threads), 40 GbE. Sélection de 16 entrées sur 510.",
+    "zh-CN": "TechEmpower 框架基准测试，第 23 轮（2025 年 2 月 24 日），Fortunes 测试。Citrine 环境，至强金牌 6330（28 核、56 线程），40 GbE。从 510 项中选取 16 项。"
   },
   "note": {
     "en": "Fortunes: one database query, HTML rendering with escaping. Blue: PHP entries. Each bar names the framework and its runtime; the language alone decides nothing here.",
-    "fr": "Fortunes : une requête en base, rendu HTML avec échappement. En bleu : entrées PHP. Chaque barre nomme le framework et son runtime ; le langage seul ne décide rien ici."
+    "fr": "Fortunes : une requête en base, rendu HTML avec échappement. En bleu : entrées PHP. Chaque barre nomme le framework et son runtime ; le langage seul ne décide rien ici.",
+    "zh-CN": "Fortunes 查询一次数据库，渲染 HTML 并做转义。蓝色为 PHP 实现。每一条都标明框架及运行时，单看语言说明不了什么。"
   },
   "unit": "",
   "highlight": [

@@ -1,9 +1,9 @@
 {
   "type": "hbar",
-  "title": {"en": "Same framework, different runtime (Fortunes, thousands of requests per second)", "fr": "Même framework, runtime différent (Fortunes, milliers de requêtes par seconde)"},
-  "desc": {"en": "Horizontal bars. Symfony: PHP-FPM 26, RoadRunner 36, FrankenPHP 74, workerman 108, Swoole 111. Laravel: RoadRunner 8, PHP-FPM 16, Octane on FrankenPHP 34, Swoole 34, workerman 50.", "fr": "Barres horizontales. Symfony : PHP-FPM 26, RoadRunner 36, FrankenPHP 74, workerman 108, Swoole 111. Laravel : RoadRunner 8, PHP-FPM 16, Octane sur FrankenPHP 34, Swoole 34, workerman 50."},
-  "source": {"en": "TechEmpower Framework Benchmarks, Round 23 (24 February 2025), Fortunes test. Blue: the PHP-FPM baseline.", "fr": "TechEmpower Framework Benchmarks, Round 23 (24 février 2025), test Fortunes. En bleu : la référence PHP-FPM."},
-  "note": {"en": "Entries are maintained by volunteers; a slow entry may reflect its configuration rather than the runtime.", "fr": "Les entrées sont maintenues par des volontaires ; une entrée lente peut refléter sa configuration plutôt que le runtime."},
+  "title": {"en": "Same framework, different runtime (Fortunes, thousands of requests per second)", "fr": "Même framework, runtime différent (Fortunes, milliers de requêtes par seconde)", "zh-CN": "同一框架在不同运行时下的表现（Fortunes，每秒千次请求）"},
+  "desc": {"en": "Horizontal bars. Symfony: PHP-FPM 26, RoadRunner 36, FrankenPHP 74, workerman 108, Swoole 111. Laravel: RoadRunner 8, PHP-FPM 16, Octane on FrankenPHP 34, Swoole 34, workerman 50.", "fr": "Barres horizontales. Symfony : PHP-FPM 26, RoadRunner 36, FrankenPHP 74, workerman 108, Swoole 111. Laravel : RoadRunner 8, PHP-FPM 16, Octane sur FrankenPHP 34, Swoole 34, workerman 50.", "zh-CN": "横向条形图。Symfony：PHP-FPM 26，RoadRunner 36，FrankenPHP 74，workerman 108，Swoole 111。Laravel：RoadRunner 8，PHP-FPM 16，FrankenPHP 上的 Octane 34，Swoole 34，workerman 50。"},
+  "source": {"en": "TechEmpower Framework Benchmarks, Round 23 (24 February 2025), Fortunes test. Blue: the PHP-FPM baseline.", "fr": "TechEmpower Framework Benchmarks, Round 23 (24 février 2025), test Fortunes. En bleu : la référence PHP-FPM.", "zh-CN": "TechEmpower 框架基准测试，第 23 轮（2025 年 2 月 24 日），Fortunes 测试。蓝色为 PHP-FPM 基准。"},
+  "note": {"en": "Entries are maintained by volunteers; a slow entry may reflect its configuration rather than the runtime.", "fr": "Les entrées sont maintenues par des volontaires ; une entrée lente peut refléter sa configuration plutôt que le runtime.", "zh-CN": "参测实现由志愿者维护。成绩差可能是配置的缘故，未必是运行时的问题。"},
   "unit": "",
   "highlight": ["sf-fpm", "lv-fpm"],
   "rows": [

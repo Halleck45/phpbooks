@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 335" width="640" role="img" data-chart="ch07-foundation-funding" aria-labelledby="ch07-foundation-funding-t ch07-foundation-funding-d" style="max-width: 100%; height: auto; font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 13px;">
+<title id="ch07-foundation-funding-t">PHP 基金会年度收支（千美元）</title>
+<desc id="ch07-foundation-funding-d">两条折线。收到的捐款：2022 年 712，2023 年 419，2024 年 684，2025 年 731。工程师费用：2022 年 133（4 至 11 月），2023 年 275，2024 年 635，2025 年 784（总支出）。</desc>
+<text x="0.0" y="18.0" fill="currentColor" fill-opacity="1" text-anchor="start" style="font-size: 15px; font-weight: bold;">PHP 基金会年度收支（千美元）</text>
+<line x1="50.0" y1="250.0" x2="510.0" y2="250.0" stroke="currentColor" stroke-width="1" stroke-opacity="0.15"/>
+<text x="42.0" y="254.0" fill="currentColor" fill-opacity="0.7" text-anchor="end" style="font-size: 11px; font-weight: normal;">0</text>
+<line x1="50.0" y1="198.5" x2="510.0" y2="198.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.15"/>
+<text x="42.0" y="202.5" fill="currentColor" fill-opacity="0.7" text-anchor="end" style="font-size: 11px; font-weight: normal;">200</text>
+<line x1="50.0" y1="147.0" x2="510.0" y2="147.0" stroke="currentColor" stroke-width="1" stroke-opacity="0.15"/>
+<text x="42.0" y="151.0" fill="currentColor" fill-opacity="0.7" text-anchor="end" style="font-size: 11px; font-weight: normal;">400</text>
+<line x1="50.0" y1="95.5" x2="510.0" y2="95.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.15"/>
+<text x="42.0" y="99.5" fill="currentColor" fill-opacity="0.7" text-anchor="end" style="font-size: 11px; font-weight: normal;">600</text>
+<line x1="50.0" y1="44.0" x2="510.0" y2="44.0" stroke="currentColor" stroke-width="1" stroke-opacity="0.15"/>
+<text x="42.0" y="48.0" fill="currentColor" fill-opacity="0.7" text-anchor="end" style="font-size: 11px; font-weight: normal;">800</text>
+<text x="50.0" y="268.0" fill="currentColor" fill-opacity="0.7" text-anchor="middle" style="font-size: 11px; font-weight: normal;">2022</text>
+<text x="203.3" y="268.0" fill="currentColor" fill-opacity="0.7" text-anchor="middle" style="font-size: 11px; font-weight: normal;">2023</text>
+<text x="356.7" y="268.0" fill="currentColor" fill-opacity="0.7" text-anchor="middle" style="font-size: 11px; font-weight: normal;">2024</text>
+<text x="510.0" y="268.0" fill="currentColor" fill-opacity="0.7" text-anchor="middle" style="font-size: 11px; font-weight: normal;">2025</text>
+<path d="M50.0,66.7 L203.3,142.1 L356.7,73.9 L510.0,61.8" fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="50.0" cy="66.7" r="3.5" fill="#2a78d6"/>
+<circle cx="203.3" cy="142.1" r="3.5" fill="#2a78d6"/>
+<circle cx="356.7" cy="73.9" r="3.5" fill="#2a78d6"/>
+<circle cx="510.0" cy="61.8" r="3.5" fill="#2a78d6"/>
+<path d="M50.0,215.8 L203.3,179.2 L356.7,86.5 L510.0,48.1" fill="none" stroke="#a5a49f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="50.0" cy="215.8" r="3.5" fill="#a5a49f"/>
+<circle cx="203.3" cy="179.2" r="3.5" fill="#a5a49f"/>
+<circle cx="356.7" cy="86.5" r="3.5" fill="#a5a49f"/>
+<circle cx="510.0" cy="48.1" r="3.5" fill="#a5a49f"/>
+<text x="520.0" y="54.0" fill="currentColor" fill-opacity="0.8" text-anchor="start" style="font-size: 12px; font-weight: normal;">支出 (784)</text>
+<text x="520.0" y="69.0" fill="currentColor" fill-opacity="1" text-anchor="start" style="font-size: 12px; font-weight: bold;">收到的捐款 (731)</text>
+<text x="0.0" y="294.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">PHP 基金会 2022、2023、2024、2025 年透明度报告。</text>
+<text x="0.0" y="309.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">分别于 2022 年 11 月、2024 年 2 月、2025 年 3 月和 2026 年 5 月发布。</text>
+<text x="0.0" y="324.0" fill="currentColor" fill-opacity="0.65" text-anchor="start" style="font-size: 11px; font-weight: normal;">2022 年支出仅含 4 至 11 月。2025 年支出采用报告中的总额，基金会称约 13.9 万美元的赤字是有意安排的。</text>
+</svg>

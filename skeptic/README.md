@@ -4,8 +4,9 @@ A short book (ninety minutes to two hours of reading) for **engineers who have t
 
 - English source: `src/`
 - French version: `fr/` (same files, same structure, shared images)
+- Simplified Chinese version: `zh-CN/` (same files, same structure, shared images)
 - Editorial contract: `WRITING.md` (audience, sourcing rules, neutrality rules)
-- Charts: `charts/build.py` generates every SVG chart in `src/charts/` and `fr/charts/` from the data files in `charts/data/`. Each data file carries the source of its figures.
+- Charts: `charts/build.py` generates every SVG chart in `src/charts/`, `fr/charts/` and `zh-CN/charts/` from the data files in `charts/data/`. Each data file carries the source of its figures.
 - Illustration prompts: `illustrations.md`
 - Sources: `src/appendix-01-sources.md`, one numbered entry per figure used in the book.
 
@@ -16,7 +17,9 @@ The book uses mdBook, like the other books in this repository.
 ```bash
 make en          # serve the English book
 make fr          # serve the French version
-make build       # build both into book/ and book-fr/
+make zh-CN       # serve the Simplified Chinese version
+make build       # build into book/, book-fr/ and book-zh-CN/
+make pdf-zh-CN epub-zh-CN  # needs Chrome with Chinese fonts, Pandoc 3, Beautiful Soup and Pillow
 make pdf         # print the English book to book.pdf (needs Chrome or Chromium)
 make charts      # regenerate the charts from charts/data (needs python3)
 make lint        # syntax-check every PHP code block (needs php)

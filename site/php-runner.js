@@ -24,6 +24,15 @@
         timeout: 'Arrêté après 10 secondes.',
         failed: 'PHP n’a pas pu démarrer dans ce navigateur : ',
         label: 'Sortie, PHP 8.5'
+    } : document.documentElement.lang === 'zh-CN' ? {
+        run: '运行代码（Ctrl+Enter）',
+        reset: '还原书中的代码',
+        loading: '正在浏览器中加载 PHP 8.5（8 MB，仅首次加载）…',
+        running: '正在运行…',
+        empty: '（无输出）',
+        timeout: '已超时，运行 10 秒后停止。',
+        failed: '无法在此浏览器中启动 PHP：',
+        label: '输出，PHP 8.5'
     } : {
         run: 'Run this code (Ctrl+Enter)',
         reset: 'Back to the code in the book',

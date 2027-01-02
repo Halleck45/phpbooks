@@ -51,7 +51,7 @@ jobs:
         run: |
           curl -sSL -o pandoc.deb "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
           sudo apt-get update
-          sudo apt-get install -y ./pandoc.deb python3-bs4 python3-pil
+          sudo apt-get install -y ./pandoc.deb python3-bs4 python3-pil fonts-noto-cjk
           rm pandoc.deb
           pandoc --version | head -1
 
@@ -116,12 +116,13 @@ jobs:
       - name: Name the files after their book
         run: |
           mkdir out
-          for f in editions/*/book.* editions/*/book-fr.*; do
+          for f in editions/*/book.* editions/*/book-fr.* editions/skeptic/book-zh-CN.*; do
             book=$(basename "$(dirname "$f")")
             name=$(basename "$f")
             case "$name" in
               book.*) cp "$f" "out/$book-$GITHUB_REF_NAME.${name#book.}" ;;
               book-fr.*) cp "$f" "out/$book-fr-$GITHUB_REF_NAME.${name#book-fr.}" ;;
+              book-zh-CN.*) cp "$f" "out/$book-zh-CN-$GITHUB_REF_NAME.${name#book-zh-CN.}" ;;
             esac
           done
           ls -l out

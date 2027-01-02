@@ -1,14 +1,14 @@
 {
   "type": "line",
-  "title": {"en": "Package installs through Composer, billions per year", "fr": "Installations de paquets via Composer, milliards par an"},
-  "desc": {"en": "Line: 2016 2.0 billion, 2017 3.6, 2018 5.2, 2019 7.8, 2020 12.3, 2021 18.0, 2022 23.4, 2023 24.6, 2024 31.0, 2025 36.0", "fr": "Courbe : 2016 2,0 milliards, 2017 3,6, 2018 5,2, 2019 7,8, 2020 12,3, 2021 18,0, 2022 23,4, 2023 24,6, 2024 31,0, 2025 36,0"},
-  "source": {"en": "packagist.org/statistics, monthly install counts summed per calendar year. Checked 17 September 2026.", "fr": "packagist.org/statistics, installations mensuelles sommées par année civile. Relevé le 17 septembre 2026."},
-  "note": {"en": "An install is one package installed by Composer and reported to packagist.org; continuous integration and container builds weigh heavily in it.", "fr": "Une installation est un paquet installé par Composer et signalé à packagist.org ; l'intégration continue et les images de conteneurs y pèsent lourd."},
+  "title": {"en": "Package installs through Composer, billions per year", "fr": "Installations de paquets via Composer, milliards par an", "zh-CN": "通过 Composer 安装包的次数（每年，十亿次）"},
+  "desc": {"en": "Line: 2016 2.0 billion, 2017 3.6, 2018 5.2, 2019 7.8, 2020 12.3, 2021 18.0, 2022 23.4, 2023 24.6, 2024 31.0, 2025 36.0", "fr": "Courbe : 2016 2,0 milliards, 2017 3,6, 2018 5,2, 2019 7,8, 2020 12,3, 2021 18,0, 2022 23,4, 2023 24,6, 2024 31,0, 2025 36,0", "zh-CN": "折线图，单位为十亿次。2016 年 2.0，2017 年 3.6，2018 年 5.2，2019 年 7.8，2020 年 12.3，2021 年 18.0，2022 年 23.4，2023 年 24.6，2024 年 31.0，2025 年 36.0。"},
+  "source": {"en": "packagist.org/statistics, monthly install counts summed per calendar year. Checked 17 September 2026.", "fr": "packagist.org/statistics, installations mensuelles sommées par année civile. Relevé le 17 septembre 2026.", "zh-CN": "packagist.org/statistics，将每月安装次数按自然年加总。2026 年 9 月 17 日核查。"},
+  "note": {"en": "An install is one package installed by Composer and reported to packagist.org; continuous integration and container builds weigh heavily in it.", "fr": "Une installation est un paquet installé par Composer et signalé à packagist.org ; l'intégration continue et les images de conteneurs y pèsent lourd.", "zh-CN": "Composer 每安装一个包并向 packagist.org 上报，就算一次。持续集成和容器构建占了很大比重。"},
   "unit": "",
   "highlight": ["installs"],
   "x": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
   "series": [
-    {"key": "installs", "label": {"en": "installs", "fr": "installations"}, "values": [2.0, 3.6, 5.2, 7.8, 12.3, 18.0, 23.4, 24.6, 31.0, 36.0]}
+    {"key": "installs", "label": {"en": "installs", "fr": "installations", "zh-CN": "安装次数"}, "values": [2.0, 3.6, 5.2, 7.8, 12.3, 18.0, 23.4, 24.6, 31.0, 36.0]}
   ],
   "_source_url": "https://packagist.org/statistics",
   "_checked": "2026-09-17"
