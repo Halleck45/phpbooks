@@ -8,7 +8,7 @@
 
 **Fiber（纤程）。** PHP 8.1 加入的有栈协程。它是一种能自行挂起的函数，持有它的一方可以稍后恢复其执行。语言只提供这套机制，调度交给库来做。见[并发](ch04-concurrency.md)。
 
-**FrankenPHP。** 用 Go 在 Caddy Web 服务器之上编写的 PHP 应用服务器。既可以按传统模式为每个请求分配一个进程，也可以用 worker 模式让应用在请求之间保持启动状态。见[运行时](ch02-runtime.md)。
+**FrankenPHP。** 用 Go 在 Caddy Web 服务器之上编写的 PHP 应用服务器。经典模式下，FrankenPHP 通过线程池处理请求，每次请求都会重新初始化应用。使用 worker 模式时，应用会在请求之间保持运行。见[运行时](ch02-runtime.md)。
 
 **Hack 和 HHVM。** Hack 是 Facebook 在 2014 年从 PHP 分支出来的一门语言，HHVM 是它的虚拟机。HHVM 在 2019 年停止支持 PHP 本身。运行 Hack 的机构运行的并非 PHP，我不把它们算作 PHP 用户。
 

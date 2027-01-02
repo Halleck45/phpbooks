@@ -18,7 +18,7 @@ PHP 只有一个依赖管理器，就是 Composer。它读取 `composer.json`，
 
 仍在积极开发的全栈框架有 CakePHP、Laminas、Laravel、Symfony 和 Yii，微框架有 Mezzio 和 Slim，内容平台有 Drupal、Joomla、TYPO3 和 WordPress，电商平台有 Adobe Commerce 及其开源版 Magento Open Source、PrestaShop、Shopware、Sylius 和 WooCommerce。各组都按字母排序，我不推荐其中任何一个。
 
-它们之间的关系有据可查。Symfony 公布了基于其组件构建的项目名单，其中有 Drupal、Joomla、TYPO3、Magento、PrestaShop、Shopware 和 Sylius，甚至还有 Composer 本身。除了 WordPress，在 [PHP 用得有多广](ch01-footprint.md)提到的大多数平台底层，你都会碰到 Symfony 或 Laravel 的组件。因此，PHP 生态并不像这一长串名字看上去那么分散。使用情况的数据来自一项允许多选的调查。在把 PHP 列为主要语言的开发者中，64% 表示使用 Laravel，25% 使用 WordPress，23% 使用 Symfony。样本偏向调查厂商自己的客户，请把这些数字看作受访者的回答，别当成我认可的排名。
+它们之间的关系有据可查。Symfony 公布了基于其组件构建的项目名单，其中有 Drupal、Joomla、TYPO3、Magento、PrestaShop、Shopware 和 Sylius，甚至还有 Composer 本身。除了 WordPress，在[PHP 用得有多广](ch01-footprint.md)提到的大多数平台底层，你都会碰到 Symfony 或 Laravel 的组件。因此，PHP 生态并不像这一长串名字看上去那么分散。使用情况的数据来自一项允许多选的调查。在把 PHP 列为主要语言的开发者中，64% 表示使用 Laravel，25% 使用 WordPress，23% 使用 Symfony。样本偏向调查厂商自己的客户，请把这些数字看作受访者的回答，别当成我认可的排名。
 
 ## 工具
 
@@ -36,7 +36,7 @@ JetBrains 样本中，一半的 PHP 开发者使用 PHPUnit，三分之一使用
 
 最后还要看语言本身如何分发。从 2012 年起，php.net 就提供由发布负责人签名的源码压缩包及校验和。官方 Docker 镜像 `php:8.5-cli` 和 `php:8.5-fpm` 跟进每次发布。主流 Linux 发行版则自行打包、打补丁，选用的版本未必还在 php.net 的支持期内。
 
-> 局限在于，PHP 生态以 Web 为中心。在 HTTP、模板、ORM、队列、支付和内容管理方面，积累都很深。换到数值计算、机器学习、数据流水线、桌面和移动应用，可用的包就少得多，社区也小得多。如果你的产品有这些需求，相应部分就得用别的语言来做。[哪些场合不适合用 PHP](ch09-wrong-choice.md) 会详细讨论。
+> 局限在于，PHP 生态以 Web 为中心。在 HTTP、模板、ORM、队列、支付和内容管理方面，积累都很深。换到数值计算、机器学习、数据流水线、桌面和移动应用，可用的包就少得多，社区也小得多。如果你的产品有这些需求，相应部分就得用别的语言来做。[哪些场合不适合用 PHP](ch09-wrong-choice.md)会详细讨论。
 
 ## 你可以自己核实什么
 
